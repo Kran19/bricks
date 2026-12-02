@@ -62,18 +62,18 @@ namespace AmazingBricks
                     gravity = k.gravity,
                     maxFallSpeed = k.maxFallSpeed,
                     playfieldHalfWidth = config != null ? config.PlayfieldHalfWidth : 2.8125f,
-                    barHeight = config != null ? config.gateBarHeight : 0.62f,
+                    barHeight = config != null ? config.gateBarHeight : 0.54f,
                     brickSize = config != null ? config.smallBrickSize : 0.46f,
-                    brickColliderInset = config != null ? config.brickColliderInset : 0.04f,
-                    minSideBarWidth = config != null ? config.minSideBarWidth : 0.48f,
+                    brickColliderInset = config != null ? config.brickColliderInset : 0.02f,
+                    minSideBarWidth = config != null ? config.minSideBarWidth : 0.50f,
                     playerHalfExtent = playerHalf,
-                    corridorTolerance = config != null ? config.corridorTolerance : 0.52f,
-                    maxPathSlope = config != null ? config.maxPathSlope : 0.68f,
-                    firstGateY = config != null ? config.firstGateY : 2.05f,
-                    minSpawnClearanceAbovePlayer = config != null ? config.minSpawnClearanceAbovePlayer : 2.25f,
+                    corridorTolerance = config != null ? config.corridorTolerance : 0.36f,
+                    maxPathSlope = config != null ? config.maxPathSlope : 0.65f,
+                    firstGateY = config != null ? config.firstGateY : -1.20f,
+                    minSpawnClearanceAbovePlayer = config != null ? config.minSpawnClearanceAbovePlayer : 1.95f,
                     gatesPerColorTheme = config != null ? Mathf.Max(1, config.gatesPerColorTheme) : 2,
                     onboardingOpenGates = config != null ? config.onboardingOpenGates : 0,
-                    maxBrickLinearSpeed = difficulty != null ? difficulty.maxBrickLinearSpeed : 0.90f,
+                    maxBrickLinearSpeed = difficulty != null ? difficulty.maxBrickLinearSpeed : 0.65f,
                     minReactionTime = config != null ? config.minReactionTime : 0.52f,
                     visibleAbovePlayer = ortho + offset - playerHalf,
                     fastTapInterval = config != null ? config.fastTapInterval : 0.12f
@@ -188,7 +188,7 @@ namespace AmazingBricks
             }
 
             GateLayout layout;
-            if (profile.score <= 20)
+            if (profile.score <= 15)
             {
                 int slot = ResolveCuratedSlot(profile.score);
                 layout = BuildCuratedLayout(slot, profile);
@@ -240,22 +240,21 @@ namespace AmazingBricks
 
         private int ResolveCuratedSlot(int score)
         {
-            // Normal progression (score == gateIndex): exact curated Score 0..20 table.
-            if (score <= 10)
+            // Score 0–5 (Easy): 6 curated opening patterns matching the original Amazing Bricks layout.
+            if (score <= 5)
             {
-                if (_gateIndex <= 10 && score == _gateIndex) return _gateIndex;
-                // Fixed-score stress/test mode: cycle all 11 Score 0–10 patterns without repeating.
-                int slot = (_gateIndex + score) % 11;
-                if (slot == _lastArchetype) slot = (slot + 1) % 11;
+                if (_gateIndex <= 5 && score == _gateIndex) return _gateIndex;
+                int slot = (_gateIndex + score) % 6;
+                if (slot == _lastArchetype) slot = (slot + 1) % 6;
                 return slot;
             }
             else
             {
-                if (_gateIndex >= 11 && _gateIndex <= 20 && score == _gateIndex) return _gateIndex;
-                // Fixed-score stress/test mode for Score 11–20: cycle all 10 Score 11–20 patterns.
+                // Score 6–15 (Easy-Medium): 10 distinct static arrangements.
+                if (_gateIndex >= 6 && _gateIndex <= 15 && score == _gateIndex) return _gateIndex;
                 int offset = (_gateIndex + score) % 10;
-                int slot = 11 + offset;
-                if (slot == _lastArchetype) slot = 11 + ((offset + 1) % 10);
+                int slot = 6 + offset;
+                if (slot == _lastArchetype) slot = 6 + ((offset + 1) % 10);
                 return slot;
             }
         }
@@ -277,158 +276,122 @@ namespace AmazingBricks
             bool threeSection = false;
             int threeSectionPrimarySide = -1;
             ObstaclePattern family = ObstaclePattern.WideGap;
-            int smallBrickMode = 1; // 1 = single tucked, 2 = single prominent, 3 = staggered pair
-            bool forceBlue = slot >= 11 && (slot == 11 || slot == 12 || slot == 13 || slot == 14 || slot == 15 || slot == 17 || slot == 18 || slot == 19 || slot == 20);
+            int smallBrickMode = 3; // 1 = single tucked, 2 = single prominent, 3 = staggered pair
+            bool forceBlue = false;
             int preferredBrickSide = 0;
 
             float m = MaxGapCenter(baseGap);
 
             switch (slot)
             {
-                // ---- Score 0–10 (Easy) ----
-                case 0: // Two horizontal bricks, large center gap
-                    gapCenter = 0f;
+                // ---- Score 0–5 (Easy) ----
+                case 0: // Score 0: Opposing pair (short left, long right) + two vertically staggered squares
+                    gap = Mathf.Max(2.58f, baseGap);
+                    gapCenter = -0.35f;
                     family = ObstaclePattern.WideGap;
+                    smallBrickMode = 3;
                     preferredBrickSide = 1;
                     break;
-                case 1: // Two bricks, slightly different positions
-                    gapCenter = m * 0.65f;
+                case 1: // Score 1: Alternating long left brick, right-side opening + staggered squares
+                    gapCenter = 0.62f;
                     family = ObstaclePattern.OffsetBricks;
+                    smallBrickMode = 3;
                     preferredBrickSide = -1;
                     break;
-                case 2: // One long brick and one short brick
-                    gapCenter = -m * 0.90f;
-                    family = ObstaclePattern.WideGap;
-                    preferredBrickSide = 1;
-                    break;
-                case 3: // Two bricks with vertically offset positions
-                    gapCenter = m * 0.45f;
-                    leftOffY = 0.25f;
-                    rightOffY = -0.25f;
-                    family = ObstaclePattern.OffsetBricks;
-                    preferredBrickSide = -1;
-                    break;
-                case 4: // Wide gap with a small square obstacle
-                    gap = Mathf.Min(4.05f, baseGap + 0.18f);
-                    gapCenter = -MaxGapCenter(gap) * 0.35f;
+                case 2: // Score 2: Balanced opposing bricks with central gap + single square
+                    gapCenter = -0.08f;
                     family = ObstaclePattern.WideGap;
                     smallBrickMode = 2;
                     preferredBrickSide = 1;
                     break;
-                case 5: // Two short horizontal bricks (extra-wide welcoming gap)
-                    gap = Mathf.Min(4.24f, baseGap + 0.36f);
-                    gapCenter = 0.08f;
-                    family = ObstaclePattern.OffsetBricks;
-                    preferredBrickSide = -1;
-                    break;
-                case 6: // Left brick longer, right brick shorter
-                    gapCenter = m * 0.92f;
-                    rightH = 0.54f;
-                    family = ObstaclePattern.WideGap;
-                    preferredBrickSide = -1;
-                    break;
-                case 7: // Right brick longer, left brick shorter
-                    gapCenter = -m * 0.92f;
-                    leftH = 0.54f;
-                    family = ObstaclePattern.OffsetBricks;
-                    preferredBrickSide = 1;
-                    break;
-                case 8: // Two bricks with a different vertical distance
-                    spacing = baseSpacing + 0.48f;
-                    gapCenter = m * 0.35f;
-                    leftOffY = -0.20f;
-                    rightOffY = 0.20f;
-                    family = ObstaclePattern.WideGap;
-                    preferredBrickSide = -1;
-                    break;
-                case 9: // Three small brick sections with generous safe gaps (beginner-friendly)
-                    threeSection = true;
-                    threeSectionPrimarySide = -1;
-                    gap = 2.75f;
-                    gapCenter = -0.95f;
-                    family = ObstaclePattern.OffsetBricks;
-                    preferredBrickSide = 1;
-                    break;
-                case 10: // Two large bricks with a slightly narrower gap
-                    gap = Mathf.Max(2.90f, baseGap * 0.92f);
-                    gapCenter = 0f;
-                    leftH = 0.64f;
-                    rightH = 0.64f;
-                    family = ObstaclePattern.WideGap;
-                    preferredBrickSide = 1;
-                    break;
-
-                // ---- Score 11–20 (Easy to Normal) ----
-                case 11: // Offset horizontal bricks
-                    gapCenter = m * 0.45f;
-                    leftOffY = -0.28f;
-                    rightOffY = 0.28f;
-                    family = ObstaclePattern.OffsetBricks;
-                    preferredBrickSide = -1;
-                    break;
-                case 12: // Long left brick, short right brick
-                    gapCenter = m * 0.94f;
-                    family = ObstaclePattern.ShortAndLong;
-                    preferredBrickSide = -1;
-                    break;
-                case 13: // Short left brick, long right brick
-                    gapCenter = -m * 0.94f;
-                    family = ObstaclePattern.OffsetBricks;
-                    preferredBrickSide = 1;
-                    break;
-                case 14: // Three separated brick sections
-                    threeSection = true;
-                    threeSectionPrimarySide = 1;
-                    gap = 2.65f;
-                    gapCenter = 0.98f;
-                    family = ObstaclePattern.ShortAndLong;
-                    preferredBrickSide = -1;
-                    break;
-                case 15: // Two bricks and one small square
-                    gapCenter = -m * 0.28f;
-                    family = ObstaclePattern.WideGap;
-                    smallBrickMode = 2;
-                    preferredBrickSide = 1;
-                    break;
-                case 16: // Narrower central gap
-                    gap = Mathf.Max(2.75f, baseGap * 0.90f);
-                    gapCenter = 0f;
-                    leftH = 0.63f;
-                    rightH = 0.63f;
-                    family = ObstaclePattern.OffsetBricks;
-                    preferredBrickSide = -1;
-                    break;
-                case 17: // Different height and position combinations
-                    gapCenter = m * 0.55f;
-                    leftH = 0.46f;
-                    rightH = 0.62f;
-                    leftOffY = 0.26f;
-                    rightOffY = -0.24f;
-                    family = ObstaclePattern.ShortAndLong;
-                    preferredBrickSide = -1;
-                    break;
-                case 18: // Asymmetric brick arrangement
-                    gapCenter = -m * 0.88f;
+                case 3: // Score 3: Long right brick, left-side opening + staggered squares
+                    gapCenter = -m * 0.85f;
                     family = ObstaclePattern.OffsetBricks;
                     smallBrickMode = 3;
                     preferredBrickSide = 1;
                     break;
-                case 19: // Two bricks with different lengths and gaps
-                    gap = Mathf.Max(2.70f, baseGap * 0.93f);
-                    gapCenter = MaxGapCenter(gap) * 0.88f;
-                    spacing = Mathf.Max(4.50f, baseSpacing - 0.24f);
-                    leftH = 0.62f;
-                    rightH = 0.48f;
+                case 4: // Score 4: Single prominent square obstacle + right-biased opposing pair
+                    gapCenter = m * 0.42f;
                     family = ObstaclePattern.WideGap;
+                    smallBrickMode = 2;
                     preferredBrickSide = -1;
                     break;
-                case 20: // Three-section obstacle pattern
-                default:
-                    threeSection = true;
-                    threeSectionPrimarySide = -1;
-                    gap = 2.62f;
-                    gapCenter = -0.98f;
+                case 5: // Score 5: Mixed asymmetric bricks + two staggered squares
+                    gapCenter = -m * 0.60f;
+                    family = ObstaclePattern.OffsetBricks;
+                    smallBrickMode = 3;
+                    preferredBrickSide = 1;
+                    break;
+
+                // ---- Score 6–15 (Easy-Medium) ----
+                case 6: // Long left brick, short right brick
+                    gapCenter = m * 0.90f;
                     family = ObstaclePattern.ShortAndLong;
+                    smallBrickMode = 3;
+                    preferredBrickSide = -1;
+                    break;
+                case 7: // Short left brick, long right brick
+                    gapCenter = -m * 0.90f;
+                    family = ObstaclePattern.OffsetBricks;
+                    smallBrickMode = 2;
+                    preferredBrickSide = 1;
+                    break;
+                case 8: // Varied vertical spacing + opposing pair
+                    spacing = baseSpacing + 0.25f;
+                    gapCenter = m * 0.35f;
+                    leftOffY = -0.14f;
+                    rightOffY = 0.14f;
+                    family = ObstaclePattern.WideGap;
+                    smallBrickMode = 3;
+                    preferredBrickSide = -1;
+                    break;
+                case 9: // Central gap + staggered squares
+                    gapCenter = 0f;
+                    family = ObstaclePattern.ShortAndLong;
+                    smallBrickMode = 3;
+                    preferredBrickSide = 1;
+                    break;
+                case 10: // Slightly narrower opposing pair + single square
+                    gap = Mathf.Max(2.25f, baseGap * 0.95f);
+                    gapCenter = -m * 0.55f;
+                    family = ObstaclePattern.OffsetBricks;
+                    smallBrickMode = 2;
+                    preferredBrickSide = 1;
+                    break;
+                case 11: // Vertically offset opposing bricks
+                    gapCenter = m * 0.48f;
+                    leftOffY = 0.16f;
+                    rightOffY = -0.16f;
+                    family = ObstaclePattern.ShortAndLong;
+                    smallBrickMode = 3;
+                    preferredBrickSide = -1;
+                    break;
+                case 12: // Long left, right opening
+                    gapCenter = m * 0.92f;
+                    family = ObstaclePattern.WideGap;
+                    smallBrickMode = 2;
+                    preferredBrickSide = -1;
+                    break;
+                case 13: // Long right, left opening
+                    gapCenter = -m * 0.92f;
+                    family = ObstaclePattern.ShortAndLong;
+                    smallBrickMode = 3;
+                    preferredBrickSide = 1;
+                    break;
+                case 14: // Asymmetric offset + staggered squares
+                    gapCenter = m * 0.30f;
+                    leftOffY = -0.15f;
+                    rightOffY = 0.15f;
+                    family = ObstaclePattern.OffsetBricks;
+                    smallBrickMode = 3;
+                    preferredBrickSide = -1;
+                    break;
+                case 15:
+                default: // Tighter central passage + mixed squares
+                    gap = Mathf.Max(2.20f, baseGap * 0.94f);
+                    gapCenter = -m * 0.25f;
+                    family = ObstaclePattern.ShortAndLong;
+                    smallBrickMode = 3;
                     preferredBrickSide = 1;
                     break;
             }
@@ -464,7 +427,8 @@ namespace AmazingBricks
                 rightBarOffsetY = rightOffY,
                 segmentHeight = spacing,
                 nextGapCenterX = nextGap,
-                themeIndex = (_gateIndex / Mathf.Max(1, _settings.gatesPerColorTheme)) % 2,
+                themeIndex = 0,
+                useFlatColor = true,
                 pattern = family,
                 stage = profile.stage,
                 level = profile.score,
@@ -488,26 +452,21 @@ namespace AmazingBricks
             float nextTarget;
             switch (currentSlot + 1)
             {
-                case 1: nextTarget = m * 0.65f; break;
-                case 2: nextTarget = -m * 0.90f; break;
-                case 3: nextTarget = m * 0.45f; break;
-                case 4: nextTarget = -m * 0.35f; break;
-                case 5: nextTarget = 0.08f; break;
-                case 6: nextTarget = m * 0.92f; break;
-                case 7: nextTarget = -m * 0.92f; break;
+                case 1: nextTarget = 0.62f; break;
+                case 2: nextTarget = -0.08f; break;
+                case 3: nextTarget = -m * 0.85f; break;
+                case 4: nextTarget = m * 0.42f; break;
+                case 5: nextTarget = -m * 0.60f; break;
+                case 6: nextTarget = m * 0.90f; break;
+                case 7: nextTarget = -m * 0.90f; break;
                 case 8: nextTarget = m * 0.35f; break;
-                case 9: nextTarget = -0.95f; break;
-                case 10: nextTarget = 0f; break;
-                case 11: nextTarget = m * 0.45f; break;
-                case 12: nextTarget = m * 0.94f; break;
-                case 13: nextTarget = -m * 0.94f; break;
-                case 14: nextTarget = 0.98f; break;
-                case 15: nextTarget = -m * 0.28f; break;
-                case 16: nextTarget = 0f; break;
-                case 17: nextTarget = m * 0.55f; break;
-                case 18: nextTarget = -m * 0.88f; break;
-                case 19: nextTarget = m * 0.88f; break;
-                case 20: nextTarget = -0.98f; break;
+                case 9: nextTarget = 0f; break;
+                case 10: nextTarget = -m * 0.55f; break;
+                case 11: nextTarget = m * 0.48f; break;
+                case 12: nextTarget = m * 0.92f; break;
+                case 13: nextTarget = -m * 0.92f; break;
+                case 14: nextTarget = m * 0.30f; break;
+                case 15: nextTarget = -m * 0.25f; break;
                 default: nextTarget = currentGapCenter >= 0f ? -m * 0.45f : m * 0.45f; break;
             }
 
@@ -582,7 +541,7 @@ namespace AmazingBricks
             else if (archetype == ProceduralArchetype.ThreeSectionDualGap)
             {
                 threeSection = true;
-                gap = Mathf.Clamp(gap, 2.10f, 2.34f);
+                gap = Mathf.Clamp(gap, 2.02f, 2.22f);
             }
 
             // Moving horizontal gate bars (unlocked Score 41+ Hard).
@@ -613,8 +572,7 @@ namespace AmazingBricks
             if (threeSection)
             {
                 int primarySide = gapCenter >= 0f ? 1 : -1;
-                gapCenter = primarySide * 1.04f;
-                gapCenter = ClampGapCenter(gapCenter, gap);
+                gapCenter = ClampGapCenter(primarySide * 0.92f, gap);
             }
 
             float nextGap = ChooseNextGapCenter(gapCenter, gap, spacing, profile, family);
@@ -642,7 +600,8 @@ namespace AmazingBricks
                 barDynamicTiming = profile.allowDynamicTiming && barDriftAmp > 0.01f,
                 segmentHeight = spacing,
                 nextGapCenterX = nextGap,
-                themeIndex = (_gateIndex / Mathf.Max(1, _settings.gatesPerColorTheme)) % 2,
+                themeIndex = 0,
+                useFlatColor = true,
                 pattern = family,
                 stage = profile.stage,
                 level = profile.score,
@@ -777,7 +736,7 @@ namespace AmazingBricks
             float rowMid = (freeBottom + freeTop) * 0.5f;
 
             // Varied vertical brick height within safe bounds.
-            float minVert = 2f * _settings.playerHalfExtent + 0.34f;
+            float minVert = 2f * _settings.playerHalfExtent + 0.22f;
             float safeHalf = b * 0.5f;
             float minSingleY = barTop + minVert + safeHalf;
             float maxSingleY = spacing - Mathf.Max(barTop, 0.36f) - minVert - safeHalf;
@@ -808,8 +767,8 @@ namespace AmazingBricks
                 case ProceduralArchetype.MasterDynamicComplex:
                 {
                     int side = PreferredSide(layout, rowA);
-                    bool allowRotTwoRows = (freeTop - freeBottom) >= 3f * (2f * _settings.playerHalfExtent + 0.31f) + 4f * (b * 0.70710678f);
-                    bool canFitTwoRows = (freeTop - freeBottom) >= 3f * (2f * _settings.playerHalfExtent + 0.31f) + 2f * b;
+                    bool allowRotTwoRows = (freeTop - freeBottom) >= 3f * (2f * _settings.playerHalfExtent + 0.22f) + 4f * (b * 0.70710678f);
+                    bool canFitTwoRows = (freeTop - freeBottom) >= 3f * (2f * _settings.playerHalfExtent + 0.22f) + 2f * b;
                     layout.smallBrickLower = BuildBrick(layout, profile, canFitTwoRows ? rowA : rowMid, side, false, drift, amp, phase,
                         canDisappear, canDisappear && allowRotTwoRows, false);
                     if (canFitTwoRows)
@@ -985,7 +944,7 @@ namespace AmazingBricks
 
             float bias;
             if (hugCorridor) bias = side < 0 ? 0.88f : 0.12f;
-            else if (profile.score <= 10) bias = side < 0 ? Range(0.12f, 0.42f) : Range(0.58f, 0.88f);
+            else if (profile.score <= 5) bias = side < 0 ? Range(0.55f, 0.90f) : Range(0.10f, 0.45f);
             else bias = Range(0.15f, 0.85f);
 
             float width = regionMax - regionMin;

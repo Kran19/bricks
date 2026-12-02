@@ -28,9 +28,10 @@ namespace AmazingBricks
         public Color cardSurfaceColor = Color.white;                                // #FFFFFF Elevated Card
         public Color cardBorderColor = new Color(0.898f, 0.886f, 0.929f, 1f);       // #E5E2ED Hairline Border
         public Color playerColor = new Color(0.078f, 0.078f, 0.094f, 1f);           // #141418 Crisp Black Diamond
-        public Color pastelPurpleColor = new Color(0.780f, 0.576f, 0.769f, 1f);     // #C793C4 Pastel Purple
-        public Color lightMintGreenColor = new Color(0.706f, 0.941f, 0.816f, 1f);   // #B4F0D0 Pastel Mint
-        public Color smallBlueBrickColor = new Color(0.541f, 0.706f, 0.973f, 1f);   // #8AB4F8 Pastel Blue
+        public Color obstaclePurpleColor = new Color(0.365f, 0.282f, 0.451f, 1f);   // #5D4873 Original Dark Muted Purple
+        public Color pastelPurpleColor = new Color(0.365f, 0.282f, 0.451f, 1f);     // #5D4873 Dark Muted Purple
+        public Color lightMintGreenColor = new Color(0.365f, 0.282f, 0.451f, 1f);   // Synced to Dark Muted Purple in gameplay
+        public Color smallBlueBrickColor = new Color(0.365f, 0.282f, 0.451f, 1f);   // Synced to Dark Muted Purple in gameplay
         public Color playButtonColor = new Color(0.471f, 0.784f, 0.392f, 1f);       // #78C864 Fresh Green
         public Color playButtonShadowColor = new Color(0.333f, 0.643f, 0.267f, 1f); // #55A444
         public Color rateButtonColor = new Color(0.933f, 0.424f, 0.231f, 1f);       // #EE6C3B Vibrant Orange
@@ -60,24 +61,24 @@ namespace AmazingBricks
         public float jumpHorizontalVelocity = 3.35f;
         public float gravityScale = 2.95f;
         public float maxFallSpeed = 13.5f;
-        public Vector2 playerStartPosition = new Vector2(0f, -0.35f);
+        public Vector2 playerStartPosition = new Vector2(0f, -3.20f);
 
         [Header("Obstacle Layout & Spawning")]
-        [Tooltip("Height of the very first gate above origin (visible right on screen at Score 0 with safe jump clearance).")]
-        public float firstGateY = 2.05f;
-        public float gateBarHeight = 0.50f;
-        public float smallBrickSize = 0.42f;
-        [Tooltip("Collider inset on rounded brick corners (world units) so grazing transparent corner pixels never kills.")]
-        [Range(0f, 0.08f)] public float brickColliderInset = 0.04f;
-        public float baseVerticalGateSpacing = 5.10f;
-        public float minVerticalGateSpacing = 4.45f;
-        public float baseGapWidth = 3.82f;
-        public float minGapWidth = 2.0f;
-        public float minSideBarWidth = 0.48f;
+        [Tooltip("Height of the very first gate so two horizontal pairs and multiple small squares appear immediately at Score 0.")]
+        public float firstGateY = -1.20f;
+        public float gateBarHeight = 0.54f;
+        public float smallBrickSize = 0.46f;
+        [Tooltip("Crisp micro collider inset (world units) for accurate flat-rectangle hitboxes.")]
+        [Range(0f, 0.08f)] public float brickColliderInset = 0.02f;
+        public float baseVerticalGateSpacing = 4.52f;
+        public float minVerticalGateSpacing = 4.22f;
+        public float baseGapWidth = 2.56f;
+        public float minGapWidth = 2.00f;
+        public float minSideBarWidth = 0.50f;
         [Tooltip("Minimum vertical clearance above the player's current Y before a gate may spawn (never spawns on player).")]
-        public float minSpawnClearanceAbovePlayer = 2.25f;
+        public float minSpawnClearanceAbovePlayer = 1.95f;
         public int gatesPerColorTheme = 2;
-        public float spawnAheadBuffer = 12.0f;
+        public float spawnAheadBuffer = 14.0f;
         public float despawnBelowBuffer = 7.5f;
 
         [Header("Difficulty Progression (legacy linear curve — superseded by DifficultyConfig)")]
@@ -88,9 +89,9 @@ namespace AmazingBricks
 
         [Header("Fairness & Pattern Validation")]
         [Tooltip("Extra half-width (beyond the player's own half-extent) of the guaranteed flight corridor between consecutive gaps.")]
-        public float corridorTolerance = 0.52f;
+        public float corridorTolerance = 0.36f;
         [Tooltip("Maximum horizontal shift between consecutive gap centres per unit of vertical gate spacing.")]
-        public float maxPathSlope = 0.68f;
+        public float maxPathSlope = 0.65f;
         [Tooltip("Optional number of initial brick-free gates. 0 = static bricks appear right from Score 0.")]
         public int onboardingOpenGates = 0;
         [Tooltip("Minimum seconds between an obstacle appearing on screen and the player reaching it at fast tapping.")]
@@ -109,7 +110,7 @@ namespace AmazingBricks
 
         [Header("Performance")]
         [Tooltip("Obstacle gates created up-front so no GameObjects are instantiated during active gameplay.")]
-        public int obstaclePoolPrewarm = 10;
+        public int obstaclePoolPrewarm = 12;
         public int targetFrameRate = 60;
 
         [Header("Feedback")]
@@ -169,7 +170,7 @@ namespace AmazingBricks
 
         public Color GetObstacleColorForGateIndex(int gateIndex)
         {
-            return GetObstacleThemeIndex(gateIndex) == 0 ? pastelPurpleColor : lightMintGreenColor;
+            return obstaclePurpleColor.a > 0.01f ? obstaclePurpleColor : BrickPatternConfig.DefaultObstaclePurple;
         }
 
         /// <summary>0 = purple band, 1 = mint band.</summary>

@@ -714,10 +714,7 @@ namespace AmazingBricks
 
         private void HandleBandChanged(DifficultyTier previous, DifficultyTier current)
         {
-            if (stateManager == null || !stateManager.IsPlaying || current <= previous) return;
-            gameplayHudController?.ShowToast(DifficultyConfig.GetBandToast(current));
-            audioManager?.PlayLevelUp();
-            hapticsManager?.Pulse(HapticKind.Medium);
+            // Keep gameplay HUD clean and minimalist on every score (no intrusive coarse band pop-up banners).
         }
 
         private void HandleNewRecord(int best)

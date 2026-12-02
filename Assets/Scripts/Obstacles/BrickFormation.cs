@@ -2,6 +2,23 @@ using UnityEngine;
 
 namespace AmazingBricks
 {
+    /// <summary>Six predefined procedural obstacle pattern families for original Amazing Bricks.</summary>
+    public enum BrickPatternFamily
+    {
+        /// <summary>Long left-side horizontal brick with a clear right-side opening (+ short opposing right brick).</summary>
+        LeftBrickRightOpening = 0,
+        /// <summary>Long right-side horizontal brick with a clear left-side opening (+ short opposing left brick).</summary>
+        RightBrickLeftOpening = 1,
+        /// <summary>Opposing left and right horizontal bricks extending toward the centre with a central gap.</summary>
+        OpposingCenterGap = 2,
+        /// <summary>Opposing horizontal pair paired with a single prominent small square obstacle between rows.</summary>
+        SingleSquareObstacle = 3,
+        /// <summary>Opposing horizontal pair paired with two vertically staggered small square obstacles.</summary>
+        TwoStaggeredSquares = 4,
+        /// <summary>Mixed asymmetric horizontal bricks combined with multiple small square obstacles.</summary>
+        MixedSquareAndHorizontal = 5
+    }
+
     /// <summary>Staggered reference-accurate formation style placed on the virtual grid.</summary>
     public enum BrickFormationStyle
     {
@@ -60,7 +77,9 @@ namespace AmazingBricks
         public int score;
         public int level;
         public int signature;
+        public BrickPatternFamily patternFamily;
         public BrickFormationStyle style;
+        public bool useFlatColor;
         public float worldY;
         public float playfieldHalfWidth;
         public float verticalSpacing;
@@ -189,8 +208,8 @@ namespace AmazingBricks
                 center.x = leftEdge + size.x * 0.5f;
             }
 
-            Sprite sprite = ResolveSprite(slot.themeIndex);
-            Color tint = config != null ? config.GetThemeColor(slot.themeIndex) : new Color(0.78f, 0.58f, 0.77f, 1f);
+            Sprite sprite = (config == null || config.useFlatMinimalistVisuals) ? null : ResolveSprite(slot.themeIndex);
+            Color tint = config != null ? config.GetThemeColor(slot.themeIndex) : BrickPatternConfig.DefaultObstaclePurple;
             float minX = slot.driftAmplitude > 0.001f ? center.x - slot.driftAmplitude : slot.minLocalX;
             float maxX = slot.driftAmplitude > 0.001f ? center.x + slot.driftAmplitude : slot.maxLocalX;
 

@@ -33,12 +33,12 @@ namespace AmazingBricks.Tests.EditMode
         // ------------------------------------------------------------------ difficulty
 
         [TestCase(0, DifficultyTier.VeryEasy, DifficultyStage.Beginner)]
-        [TestCase(10, DifficultyTier.VeryEasy, DifficultyStage.Beginner)]
-        [TestCase(11, DifficultyTier.Easy, DifficultyStage.Learning)]
-        [TestCase(20, DifficultyTier.Easy, DifficultyStage.Learning)]
-        [TestCase(21, DifficultyTier.Normal, DifficultyStage.Intermediate)]
-        [TestCase(40, DifficultyTier.Normal, DifficultyStage.Intermediate)]
-        [TestCase(41, DifficultyTier.Intermediate, DifficultyStage.Advanced)]
+        [TestCase(5, DifficultyTier.VeryEasy, DifficultyStage.Beginner)]
+        [TestCase(6, DifficultyTier.Easy, DifficultyStage.Learning)]
+        [TestCase(15, DifficultyTier.Easy, DifficultyStage.Learning)]
+        [TestCase(16, DifficultyTier.Normal, DifficultyStage.Intermediate)]
+        [TestCase(30, DifficultyTier.Normal, DifficultyStage.Intermediate)]
+        [TestCase(31, DifficultyTier.Intermediate, DifficultyStage.Advanced)]
         [TestCase(60, DifficultyTier.Intermediate, DifficultyStage.Advanced)]
         [TestCase(61, DifficultyTier.HardExpert, DifficultyStage.Expert)]
         [TestCase(100, DifficultyTier.HardExpert, DifficultyStage.Expert)]
@@ -210,12 +210,13 @@ namespace AmazingBricks.Tests.EditMode
         [Test]
         public void Patterns_StagesUseExpectedFamiliesAndAreDeterministic()
         {
+            // Score 0–5: static patterns only, zero moving / narrow / disappearing
             var settings = ObstaclePatternGenerator.Settings.FromConfig(_config);
             var counts = new int[6];
             var gen = new ObstaclePatternGenerator(settings, 99);
             for (int i = 0; i < 200; i++) counts[(int)gen.Next(_curve.Evaluate(5), _curve).pattern]++;
             Assert.AreEqual(0, counts[(int)ObstaclePattern.MovingBricks] + counts[(int)ObstaclePattern.NarrowPassages] + counts[(int)ObstaclePattern.MovingAndDisappearing],
-                "Score 0–10 uses only simple static patterns.");
+                "Score 0–5 uses only simple static patterns.");
 
             counts = new int[6];
             gen = new ObstaclePatternGenerator(settings, 99);

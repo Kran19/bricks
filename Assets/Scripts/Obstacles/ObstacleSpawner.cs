@@ -59,13 +59,18 @@ namespace AmazingBricks
             if (container != null) obstacleContainer = container;
             if (obstacleContainer == null) obstacleContainer = transform;
 
+            if (useReferenceGridPlacement && patternConfig == null)
+            {
+                patternConfig = Resources.Load<BrickPatternConfig>(BrickPatternConfig.ResourcePath);
+            }
+
             int seed = NewSeed();
             _generator = new ObstaclePatternGenerator(ObstaclePatternGenerator.Settings.FromConfig(config), seed);
             if (useReferenceGridPlacement && patternConfig != null)
             {
                 _gridGenerator = new BrickPatternGenerator(patternConfig, config, seed);
             }
-            Prewarm(config != null ? config.obstaclePoolPrewarm : 10);
+            Prewarm(config != null ? config.obstaclePoolPrewarm : 12);
             ResetSpawner();
         }
 
@@ -145,12 +150,12 @@ namespace AmazingBricks
             }
 
             GateLayout layout = _generator.Next(profile, difficultyConfig, playerY);
-            layout.color = config != null
-                ? (layout.themeIndex == 0 ? config.pastelPurpleColor : config.lightMintGreenColor)
-                : new Color(0.78f, 0.58f, 0.77f, 1f);
-            layout.smallBlueColor = config != null
-                ? config.smallBlueBrickColor
-                : new Color(0.478f, 0.608f, 0.961f, 1f);
+            Color purple = config != null
+                ? config.GetObstacleColorForGateIndex(layout.gateIndex)
+                : BrickPatternConfig.DefaultObstaclePurple;
+            layout.color = purple;
+            layout.smallBlueColor = purple;
+            layout.useFlatColor = true;
             return layout;
         }
 

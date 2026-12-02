@@ -278,25 +278,25 @@ namespace AmazingBricks.Editor
             ianim.Configure(icg, new[] { header, illus, body.rectTransform, cont.GetComponent<RectTransform>() });
             ianim.ConfigureTiming(Theme.motion.panelFade, Theme.motion.panelStagger, Theme.motion.panelElementDuration);
 
-            // ---- Phase 2: ready cue over gameplay (non-blocking)
+            // ---- Phase 2: ready cue over gameplay (non-blocking, aligned with playerStartPosition y = -3.20)
             GameObject ready = UIFactory.Obj("ReadyCue", root.transform);
             UIFactory.Stretch(UIFactory.Rect(ready));
             CanvasGroup rcg = ready.AddComponent<CanvasGroup>();
             rcg.blocksRaycasts = false;
             rcg.interactable = false;
 
-            RectTransform cue = Group("Cue", ready.transform, new Vector2(0f, -67f), new Vector2(900f, 700f));
+            RectTransform cue = Group("Cue", ready.transform, new Vector2(0f, -614f), new Vector2(900f, 520f));
             Image rgL = UIFactory.Img("GhostLeft", cue, Art.diamondShape, ColorToken.TextSecondary, 0.22f);
-            UIFactory.Place(rgL.rectTransform, Center, new Vector2(-270f, 190f), new Vector2(66f, 66f));
+            UIFactory.Place(rgL.rectTransform, Center, new Vector2(-240f, 165f), new Vector2(60f, 60f));
             Image rgR = UIFactory.Img("GhostRight", cue, Art.diamondShape, ColorToken.TextSecondary, 0.22f);
-            UIFactory.Place(rgR.rectTransform, Center, new Vector2(270f, 190f), new Vector2(66f, 66f));
-            Image[] rl = UIFactory.DottedArc(cue, "LeftArc", ColorToken.BrickPurpleDeep, new Vector2(-18f, 64f), new Vector2(-120f, 420f), new Vector2(-262f, 222f), 15, 8f, 12f);
-            Image[] rr = UIFactory.DottedArc(cue, "RightArc", ColorToken.BrickMintDeep, new Vector2(18f, 64f), new Vector2(120f, 420f), new Vector2(262f, 222f), 15, 8f, 12f);
+            UIFactory.Place(rgR.rectTransform, Center, new Vector2(240f, 165f), new Vector2(60f, 60f));
+            Image[] rl = UIFactory.DottedArc(cue, "LeftArc", ColorToken.BrickPurpleDeep, new Vector2(-18f, 56f), new Vector2(-110f, 320f), new Vector2(-232f, 192f), 13, 8f, 12f);
+            Image[] rr = UIFactory.DottedArc(cue, "RightArc", ColorToken.BrickPurpleDeep, new Vector2(18f, 56f), new Vector2(110f, 320f), new Vector2(232f, 192f), 13, 8f, 12f);
             cue.gameObject.AddComponent<TrajectoryDotsAnimator>().Configure(rl, rr, null, null);
 
-            BuildDirectionRow(cue, new Vector2(0f, -150f), false, out RectTransform leftArrow, out RectTransform rightArrow);
+            BuildDirectionRow(cue, new Vector2(0f, -124f), false, out RectTransform leftArrow, out RectTransform rightArrow);
             TextMeshProUGUI hint = UIFactory.Text("Hint", cue, "TAP LEFT OR RIGHT TO JUMP", TextStyleToken.Caption, ColorToken.TextSecondary);
-            UIFactory.Place(hint.rectTransform, Center, new Vector2(0f, -236f), new Vector2(700f, 40f));
+            UIFactory.Place(hint.rectTransform, Center, new Vector2(0f, -204f), new Vector2(700f, 40f));
             ready.SetActive(false);
 
             TutorialController ctrl = root.AddComponent<TutorialController>();

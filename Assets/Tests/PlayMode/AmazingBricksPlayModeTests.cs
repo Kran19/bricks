@@ -372,23 +372,22 @@ namespace AmazingBricks.Tests.PlayMode
             float startSpeed = gm.PlayerController.Physics.SpeedMultiplier;
             Assert.AreEqual(DifficultyTier.VeryEasy, gm.DifficultyManager.CurrentTier);
 
-            // Pass 21 obstacles -> crosses into Normal (Score 21–40, Moving Bricks & Varied Heights unlocked) with toast & faster tempo.
-            for (int i = 0; i < 21; i++)
+            // Pass 16 obstacles -> crosses into Medium (Score 16–30, Moving Bricks unlocked) with toast & faster tempo.
+            for (int i = 0; i < 16; i++)
             {
                 ObstacleGate g = LowestUnscoredGate(gm);
                 yield return FlyThroughGate(gm, g);
                 if (gm.StateManager.CurrentState != GameState.Playing) break;
             }
 
-            Assert.AreEqual(21, gm.ScoreManager.CurrentScore);
+            Assert.AreEqual(16, gm.ScoreManager.CurrentScore);
             Assert.AreEqual(DifficultyTier.Normal, gm.DifficultyManager.CurrentTier);
-            StringAssert.Contains("MOVING BRICKS", gm.GameplayHudController.LastToast);
             Assert.Greater(gm.PlayerController.Physics.SpeedMultiplier, startSpeed);
 
             // Game Over freezes gameplay & records total obstacles passed + best band reached.
             yield return Crash(gm);
             Assert.AreEqual(GameState.GameOver, gm.StateManager.CurrentState);
-            Assert.GreaterOrEqual(gm.SaveManager.TotalObstaclesPassed, 21);
+            Assert.GreaterOrEqual(gm.SaveManager.TotalObstaclesPassed, 16);
             Assert.AreEqual(DifficultyTier.Normal, gm.SaveManager.BestTierReached);
         }
 
@@ -450,7 +449,7 @@ namespace AmazingBricks.Tests.PlayMode
             // Slow casual taps (0.24s) with aim wobble simulate a genuine first-time player.
             novice.Enable(gm, restartAutomatically: false, simulateNovice: true);
 
-            int targetScore = 11; // clear Score 0–10 Easy band (all 11 unique opening patterns) into Score 11+ Easy-to-Normal
+            int targetScore = 6; // clear Score 0–5 Easy band into Score 6–15 Easy-Medium band
             float elapsed = 0f;
             while (elapsed < 35f && gm.ScoreManager.CurrentScore < targetScore && !gm.StateManager.IsGameOver)
             {
@@ -465,8 +464,8 @@ namespace AmazingBricks.Tests.PlayMode
                 : "none";
             Assert.IsFalse(gm.StateManager.IsGameOver,
                 $"Novice died too early at score {gm.ScoreManager.CurrentScore} (cause={gm.PlayerController.LastDeathCause}, player={gm.PlayerController.transform.position}, impact={gm.PlayerController.Physics.LastImpactPoint}, {gateInfo}).");
-            Assert.GreaterOrEqual(gm.ScoreManager.CurrentScore, targetScore, "Novice must comfortably clear Score 0–10 Easy band.");
-            Assert.AreEqual(DifficultyTier.Easy, gm.DifficultyManager.CurrentTier, "Novice should reach Easy-to-Normal band smoothly.");
+            Assert.GreaterOrEqual(gm.ScoreManager.CurrentScore, targetScore, "Novice must comfortably clear Score 0–5 Easy band.");
+            Assert.AreEqual(DifficultyTier.Easy, gm.DifficultyManager.CurrentTier, "Novice should reach Easy-Medium band smoothly.");
         }
 
         [UnityTest]

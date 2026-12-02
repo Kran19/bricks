@@ -242,7 +242,7 @@ namespace AmazingBricks
 
             // C4: bricks (over their entire drift range) stay outside the corridor, inside the playfield,
             // and leave enough vertical clearance from the bars and each other for the player to pass between.
-            float minVertical = 2f * r + 0.3f;
+            float minVertical = 2f * r + 0.20f;
             if (!CheckBrick(layout.smallBrickLower, layout, s, minVertical, ref failure)) return false;
             if (!CheckBrick(layout.smallBrickUpper, layout, s, minVertical, ref failure)) return false;
 

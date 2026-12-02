@@ -100,7 +100,7 @@ namespace AmazingBricks
             LastDeathCause = DeathCause.None;
             LastImpactPoint = Vector2.zero;
             SetSimulated(false);
-            Vector2 startPos = config != null ? config.playerStartPosition : new Vector2(0f, -0.35f);
+            Vector2 startPos = config != null ? config.playerStartPosition : new Vector2(0f, -3.20f);
             transform.position = new Vector3(startPos.x, startPos.y, 0f);
             transform.rotation = Quaternion.Euler(0f, 0f, 45f);
             if (_rb != null)

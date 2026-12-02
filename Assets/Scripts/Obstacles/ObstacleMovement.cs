@@ -3,9 +3,10 @@ using UnityEngine;
 namespace AmazingBricks
 {
     /// <summary>
-    /// Zero-allocation obstacle behavior controller supporting smooth horizontal drift (Lv 11+),
-    /// telegraphed disappearing/blinking bricks (Lv 35+), smooth rotation (Lv 45+), and Master
-    /// dual-harmonic dynamic timing (Lv 101+). Every behavior stays strictly inside its validated envelope.
+    /// Zero-allocation, frame-rate-independent obstacle behavior controller supporting smooth horizontal drift,
+    /// telegraphed disappearing/blinking, smooth rotation, and dual-harmonic Master timing.
+    /// Uses Kinematic Rigidbody2D.MovePosition in FixedUpdate (with Interpolate) when a kinematic body is attached
+    /// so moving colliders never rebuild Box2D static trees on Android and stay 100% collision-reliable.
     /// </summary>
     public class ObstacleMovement : MonoBehaviour
     {
@@ -14,6 +15,7 @@ namespace AmazingBricks
 
         private SpriteRenderer _renderer;
         private BoxCollider2D _collider;
+        private Rigidbody2D _rb;
 
         private Vector3 _originLocalPosition;
         private float _driftSpeed;
@@ -21,6 +23,7 @@ namespace AmazingBricks
         private float _phaseOffset;
         private float _minLocalX;
         private float _maxLocalX;
+        private float _elapsed;
         private bool _movementEnabled;
         private bool _dynamicTiming;
 
@@ -38,10 +41,18 @@ namespace AmazingBricks
         public bool IsRotating => _rotationEnabled;
         public bool IsSolid => _collider == null || _collider.enabled;
 
+        private bool UseKinematicBody => _rb != null && _rb.bodyType == RigidbodyType2D.Kinematic;
+
         private void Awake()
         {
-            _renderer = GetComponent<SpriteRenderer>();
-            _collider = GetComponent<BoxCollider2D>();
+            CacheComponents();
+        }
+
+        private void CacheComponents()
+        {
+            if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();
+            if (_collider == null) _collider = GetComponent<BoxCollider2D>();
+            if (_rb == null) _rb = GetComponent<Rigidbody2D>();
         }
 
         public void ConfigureDrift(
@@ -69,8 +80,7 @@ namespace AmazingBricks
             float rotationSpeedDeg,
             bool dynamicTiming)
         {
-            if (_renderer == null) _renderer = GetComponent<SpriteRenderer>();
-            if (_collider == null) _collider = GetComponent<BoxCollider2D>();
+            CacheComponents();
 
             _originLocalPosition = originLocalPosition;
             _driftSpeed = Mathf.Max(0f, driftSpeed);
@@ -78,6 +88,7 @@ namespace AmazingBricks
             _phaseOffset = phaseOffset;
             _minLocalX = minLocalX;
             _maxLocalX = maxLocalX;
+            _elapsed = 0f;
             _dynamicTiming = dynamicTiming;
             _movementEnabled = _driftSpeed > 0.001f && _driftAmplitude > 0.001f;
 
@@ -92,7 +103,32 @@ namespace AmazingBricks
 
             transform.localPosition = _originLocalPosition;
             transform.localRotation = Quaternion.identity;
+
+            if (UseKinematicBody)
+            {
+                // Disable interpolation while snapping to a recycled pooled position so it never streaks across screen.
+                _rb.interpolation = RigidbodyInterpolation2D.None;
+                _rb.position = transform.position;
+                _rb.rotation = 0f;
+                if (_movementEnabled)
+                {
+                    _rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+                }
+            }
+
             RestoreSolidVisual();
+        }
+
+        /// <summary>Snaps a static kinematic body to its freshly configured pooled transform with zero interpolation ghosting.</summary>
+        public void SyncStaticBodyPosition()
+        {
+            CacheComponents();
+            if (UseKinematicBody)
+            {
+                _rb.interpolation = RigidbodyInterpolation2D.None;
+                _rb.position = transform.position;
+                _rb.rotation = 0f;
+            }
         }
 
         /// <summary>Freezes movement, rotation, and blinking in place on Game Over without altering visuals.</summary>
@@ -101,6 +137,10 @@ namespace AmazingBricks
             _movementEnabled = false;
             _blinkEnabled = false;
             _rotationEnabled = false;
+            if (UseKinematicBody)
+            {
+                _rb.interpolation = RigidbodyInterpolation2D.None;
+            }
         }
 
         public void StopAndReset()
@@ -111,10 +151,15 @@ namespace AmazingBricks
             _dynamicTiming = false;
             _driftSpeed = 0f;
             _driftAmplitude = 0f;
+            _elapsed = 0f;
             _blinkPeriod = 0f;
             _rotationSpeedDeg = 0f;
             _currentAngle = 0f;
             transform.localRotation = Quaternion.identity;
+            if (UseKinematicBody)
+            {
+                _rb.interpolation = RigidbodyInterpolation2D.None;
+            }
             RestoreSolidVisual();
         }
 
@@ -132,39 +177,54 @@ namespace AmazingBricks
             }
         }
 
+        private float EvaluateOffsetX(float t)
+        {
+            float wave = _dynamicTiming
+                ? (Mathf.Sin(t * _driftSpeed + _phaseOffset)
+                   + 0.25f * Mathf.Sin(t * _driftSpeed * 1.65f + _phaseOffset * 1.3f)) / 1.25f
+                : Mathf.Sin(t * _driftSpeed + _phaseOffset);
+
+            return Mathf.Clamp(_originLocalPosition.x + wave * _driftAmplitude, _minLocalX, _maxLocalX);
+        }
+
+        private void FixedUpdate()
+        {
+            if (!_movementEnabled || !UseKinematicBody) return;
+
+            _elapsed += Time.fixedDeltaTime;
+            float nextLocalX = EvaluateOffsetX(_elapsed);
+            Vector3 localPos = new Vector3(nextLocalX, _originLocalPosition.y, _originLocalPosition.z);
+            Vector3 worldPos = transform.parent != null ? transform.parent.TransformPoint(localPos) : localPos;
+            _rb.MovePosition(new Vector2(worldPos.x, worldPos.y));
+        }
+
         private void Update()
         {
             if (!_movementEnabled && !_blinkEnabled && !_rotationEnabled) return;
 
-            float t = Time.time;
+            float dt = Time.deltaTime;
+            if (dt <= 0f) return;
 
-            if (_movementEnabled)
+            if (_movementEnabled && !UseKinematicBody)
             {
-                float wave;
-                if (_dynamicTiming)
-                {
-                    // Smooth dual-harmonic wave normalized to [-1, 1] for dynamic Master patterns.
-                    wave = (Mathf.Sin(t * _driftSpeed + _phaseOffset)
-                          + 0.25f * Mathf.Sin(t * _driftSpeed * 1.65f + _phaseOffset * 1.3f)) / 1.25f;
-                }
-                else
-                {
-                    wave = Mathf.Sin(t * _driftSpeed + _phaseOffset);
-                }
-
-                float nextX = Mathf.Clamp(_originLocalPosition.x + wave * _driftAmplitude, _minLocalX, _maxLocalX);
+                _elapsed += dt;
+                float nextX = EvaluateOffsetX(_elapsed);
                 transform.localPosition = new Vector3(nextX, _originLocalPosition.y, _originLocalPosition.z);
+            }
+            else if (!_movementEnabled && (_blinkEnabled || _rotationEnabled))
+            {
+                _elapsed += dt;
             }
 
             if (_rotationEnabled)
             {
-                _currentAngle = (_currentAngle + _rotationSpeedDeg * Time.deltaTime) % 360f;
+                _currentAngle = (_currentAngle + _rotationSpeedDeg * dt) % 360f;
                 transform.localRotation = Quaternion.Euler(0f, 0f, _currentAngle);
             }
 
             if (_blinkEnabled)
             {
-                UpdateDisappearing(t);
+                UpdateDisappearing(_elapsed);
             }
         }
 
@@ -187,7 +247,6 @@ namespace AmazingBricks
                 float timeUntilFade = solidDuration - cycleTime;
                 if (timeUntilFade < TelegraphSeconds)
                 {
-                    // Clear visual pulse warning before the brick fades out.
                     alpha = Mathf.Lerp(0.55f, 0.95f, 0.5f + 0.5f * Mathf.Sin(timeUntilFade * 24f));
                 }
                 else
@@ -200,7 +259,6 @@ namespace AmazingBricks
                 float timeUntilSolid = _blinkPeriod - cycleTime;
                 if (timeUntilSolid < TelegraphSeconds)
                 {
-                    // Clear visual telegraph warning before collision turns back on.
                     float ramp = 1f - (timeUntilSolid / TelegraphSeconds);
                     alpha = Mathf.Lerp(GhostAlpha, 0.65f, ramp) * (0.85f + 0.15f * Mathf.Sin(timeUntilSolid * 28f));
                 }

@@ -55,13 +55,13 @@ namespace AmazingBricks
                 {
                     playfieldHalfWidth = patternConfig != null ? patternConfig.PlayfieldHalfWidth : (gameConfig != null ? gameConfig.PlayfieldHalfWidth : 2.8125f),
                     playerRadius = playerHalf,
-                    corridorTolerance = gameConfig != null ? gameConfig.corridorTolerance : 0.50f,
-                    maxPathSlope = patternConfig != null ? patternConfig.maxPathSlope : 0.68f,
-                    minPassageWidth = patternConfig != null ? patternConfig.minSafePassageWidth : 2.0f,
+                    corridorTolerance = gameConfig != null ? gameConfig.corridorTolerance : 0.36f,
+                    maxPathSlope = patternConfig != null ? patternConfig.maxPathSlope : 0.65f,
+                    minPassageWidth = patternConfig != null ? patternConfig.minSafePassageWidth : 2.00f,
                     safetyMargin = patternConfig != null ? patternConfig.safetyMargin : 0.14f,
-                    minVerticalClearance = patternConfig != null ? patternConfig.minVerticalClearance : 0.78f,
+                    minVerticalClearance = patternConfig != null ? patternConfig.minVerticalClearance : 0.68f,
                     minReactionTime = patternConfig != null ? patternConfig.minReactionTime : 0.52f,
-                    maxObstacleLinearSpeed = patternConfig != null ? patternConfig.maxObstacleLinearSpeed : 0.90f,
+                    maxObstacleLinearSpeed = patternConfig != null ? patternConfig.maxObstacleLinearSpeed : 0.65f,
                     visibleAbovePlayer = ortho + offset - playerHalf,
                     fastTapInterval = gameConfig != null ? gameConfig.fastTapInterval : 0.12f,
                     kinematics = JumpKinematics.FromConfig(gameConfig, speedMultiplier)
@@ -240,7 +240,10 @@ namespace AmazingBricks
                 return false;
             }
 
-            float barHalf = f.horizontalThickness * 0.5f;
+            float barMaxOffset = Mathf.Max(
+                f.leftRect.active ? Mathf.Abs(f.leftRect.localCenter.y) : 0f,
+                f.rightRect.active ? Mathf.Abs(f.rightRect.localCenter.y) : 0f);
+            float barHalf = f.horizontalThickness * 0.5f + barMaxOffset;
             float below = bot - barHalf;
             float above = (f.verticalSpacing - barHalf) - top;
             if (below < ctx.minVerticalClearance - 0.05f || above < ctx.minVerticalClearance - 0.05f)
@@ -255,7 +258,10 @@ namespace AmazingBricks
         private static bool HasValidEscapeDirection(in BrickFormationData f, in ValidationContext ctx)
         {
             float r = ctx.playerRadius;
-            float barHalf = f.horizontalThickness * 0.5f;
+            float barMaxOffset = Mathf.Max(
+                f.leftRect.active ? Mathf.Abs(f.leftRect.localCenter.y) : 0f,
+                f.rightRect.active ? Mathf.Abs(f.rightRect.localCenter.y) : 0f);
+            float barHalf = f.horizontalThickness * 0.5f + barMaxOffset;
             float wallLimit = ctx.playfieldHalfWidth - r;
             JumpKinematics k = ctx.kinematics;
 

@@ -175,15 +175,14 @@ namespace AmazingBricks.Tests.EditMode
                 GateLayout gate1 = spawner.BuildNextGateLayout(diff);
                 GateLayout gate2 = spawner.BuildNextGateLayout(diff);
 
-                Assert.AreEqual(0f, gate0.gapCenterX, 0.05f, "Score 0 opens with a large centered gap.");
-                Assert.Greater(gate1.gapCenterX, 0.1f, "Score 1 shifts gap to a slightly different position.");
-                Assert.Less(gate2.gapCenterX, -0.1f, "Score 2 creates a long/short asymmetric opening.");
-                Assert.AreEqual(config.pastelPurpleColor, gate0.color);
-                Assert.AreEqual(config.pastelPurpleColor, gate1.color);
-                Assert.AreEqual(config.lightMintGreenColor, gate2.color);
+                Assert.Less(gate0.gapCenterX, -0.1f, "Score 0 opens with left-biased opposing horizontal bricks matching reference.");
+                Assert.Greater(gate1.gapCenterX, 0.2f, "Score 1 alternates to a right-side opening.");
+                Assert.AreEqual(config.obstaclePurpleColor, gate0.color);
+                Assert.AreEqual(config.obstaclePurpleColor, gate1.color);
+                Assert.AreEqual(config.obstaclePurpleColor, gate2.color);
+                Assert.IsTrue(gate0.useFlatColor && gate1.useFlatColor && gate2.useFlatColor);
                 Assert.Greater(gate1.worldY, gate0.worldY);
-                Assert.AreEqual(ObstaclePattern.WideGap, gate0.pattern, "Gate 0 spawns Pattern 0 (wide center gap + static brick) right from Score 0.");
-                Assert.IsTrue(gate0.smallBrickLower.active, "Floating brick appears right from Score 0.");
+                Assert.IsTrue(gate0.smallBrickLower.active && gate0.smallBrickUpper.active, "Multiple small squares appear right from Score 0.");
                 Assert.AreEqual(0f, gate0.smallBrickLower.driftSpeed, "Score 0 bricks are completely static.");
                 Assert.AreNotEqual(gate0.arrangementSignature, gate1.arrangementSignature, "Score 1 must differ from Score 0.");
                 Assert.AreNotEqual(gate1.arrangementSignature, gate2.arrangementSignature, "Score 2 must differ from Score 1.");

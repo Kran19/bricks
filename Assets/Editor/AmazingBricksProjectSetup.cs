@@ -361,27 +361,32 @@ namespace AmazingBricks.Editor
             CreateOrLoadDifficulty();
             CreateOrLoadBrickPatternConfig();
 
-            // Pure white minimalist gameplay backdrop + pastel purple, mint, and blue obstacles.
+            // Pure white minimalist gameplay backdrop + original dark muted purple obstacles (#5D4873).
+            Color darkPurple = BrickPatternConfig.DefaultObstaclePurple;
             config.backgroundColor = Color.white;
             config.playerColor = new Color(0.137f, 0.129f, 0.161f, 1f);
-            config.pastelPurpleColor = new Color(0.780f, 0.576f, 0.769f, 1f);
-            config.lightMintGreenColor = new Color(0.706f, 0.941f, 0.816f, 1f);
-            config.smallBlueBrickColor = new Color(0.541f, 0.706f, 0.973f, 1f);
+            config.obstaclePurpleColor = darkPurple;
+            config.pastelPurpleColor = darkPurple;
+            config.lightMintGreenColor = darkPurple;
+            config.smallBlueBrickColor = darkPurple;
 
-            // Player-friendly fairness, thin horizontal bars, and immediate Score-0 obstacle defaults.
+            // Original Amazing Bricks geometry, Score 0 layout, and fairness guards.
+            config.playerStartPosition = new Vector2(0f, -3.20f);
             config.playerColliderScale = 0.78f;
-            config.brickColliderInset = 0.04f;
-            config.firstGateY = 2.05f;
-            config.gateBarHeight = 0.50f;
-            config.smallBrickSize = 0.42f;
-            config.baseVerticalGateSpacing = 5.10f;
-            config.minVerticalGateSpacing = 4.45f;
-            config.baseGapWidth = 3.82f;
-            config.minGapWidth = 2.0f;
-            config.minSideBarWidth = 0.48f;
-            config.minSpawnClearanceAbovePlayer = 2.25f;
-            config.corridorTolerance = 0.52f;
-            config.maxPathSlope = 0.68f;
+            config.brickColliderInset = 0.02f;
+            config.firstGateY = -1.20f;
+            config.gateBarHeight = 0.54f;
+            config.smallBrickSize = 0.46f;
+            config.baseVerticalGateSpacing = 4.52f;
+            config.minVerticalGateSpacing = 4.22f;
+            config.baseGapWidth = 2.56f;
+            config.minGapWidth = 2.00f;
+            config.minSideBarWidth = 0.50f;
+            config.minSpawnClearanceAbovePlayer = 1.95f;
+            config.corridorTolerance = 0.36f;
+            config.maxPathSlope = 0.65f;
+            config.spawnAheadBuffer = 14.0f;
+            config.obstaclePoolPrewarm = 12;
             config.onboardingOpenGates = 0;
             config.minReactionTime = 0.52f;
             EditorUtility.SetDirty(config);
@@ -710,7 +715,7 @@ namespace AmazingBricks.Editor
 
             GameObject player = new GameObject("PlayerDiamond");
             player.transform.SetParent(world.transform, false);
-            player.transform.position = new Vector3(withObstacles ? -0.45f : 0f, withObstacles ? -3.0f : -0.35f, 0f);
+            player.transform.position = new Vector3(0f, -3.20f, 0f);
             player.transform.localScale = Vector3.one * 0.42f * 1.56f;
             SpriteRenderer pr = player.AddComponent<SpriteRenderer>();
             pr.sprite = art.diamond;
@@ -719,30 +724,34 @@ namespace AmazingBricks.Editor
             if (!withObstacles) return;
 
             const float half = 2.8125f + 24f;
-            void Block(string name, float x, float y, float w, float h, Sprite sprite)
+            Color darkPurple = BrickPatternConfig.DefaultObstaclePurple;
+            void Block(string name, float x, float y, float w, float h)
             {
                 GameObject b = new GameObject(name);
                 b.transform.SetParent(world.transform, false);
                 b.transform.position = new Vector3(x, y, 0f);
+                b.transform.localScale = new Vector3(w, h, 1f);
                 SpriteRenderer sr = b.AddComponent<SpriteRenderer>();
-                sr.sprite = sprite;
-                sr.drawMode = SpriteDrawMode.Sliced;
-                sr.size = new Vector2(w, h);
+                sr.sprite = art.whiteSquare;
+                sr.drawMode = SpriteDrawMode.Simple;
+                sr.color = darkPurple;
                 sr.sortingOrder = 1;
             }
 
-            // Reference-accurate staggered showcase: thin clean flat pastel bars (left, center, right) + compact squares.
-            const float thinH = 0.50f;
-            // Formation 0 (bottom): Left-positioned pastel purple horizontal rectangular brick (wide right avoidance space)
-            Block("Form0_LeftPurple", (-half + (-0.35f)) * 0.5f, -1.65f, (-0.35f) + half, thinH, art.purpleBrick);
-            // Compact small square between formations
-            Block("Square_BlueMid", 1.55f, -0.15f, 0.42f, 0.42f, art.blueBrick != null ? art.blueBrick : art.purpleBrick);
-            // Formation 1 (mid): Center-positioned pastel mint horizontal rectangular brick (open left & right passages)
-            Block("Form1_CenterMint", -0.25f, 1.15f, 1.75f, thinH, art.mintBrick);
-            // Compact small square between formations
-            Block("Square_PurpleTop", -1.65f, 2.05f, 0.42f, 0.42f, art.purpleBrick);
-            // Formation 2 (upper, cleanly below HUD BEST pill): Right-positioned pastel blue horizontal rectangular brick
-            Block("Form2_RightBlue", (0.35f + half) * 0.5f, 2.82f, half - 0.35f, thinH, art.blueBrick != null ? art.blueBrick : art.mintBrick);
+            // Original Amazing Bricks Score-0 showcase: flat dark muted purple opposing horizontal pairs + staggered small squares.
+            const float barH = 0.54f;
+            const float sq = 0.46f;
+            // Gate 0 (y = -1.20): short left brick + long right brick -> left-center passage (-0.35, width 2.60)
+            Block("Gate0_Left", (-half + (-1.65f)) * 0.5f, -1.20f, (-1.65f) + half, barH);
+            Block("Gate0_Right", (0.95f + half) * 0.5f, -1.20f, half - 0.95f, barH);
+            // Two vertically staggered small purple squares between Gate 0 and Gate 1
+            Block("Square_0a_Lower", 0.86f, 0.02f, sq, sq);
+            Block("Square_0b_Upper", -0.62f, 2.13f, sq, sq);
+            // Gate 1 (y = +3.35): alternating long left brick + short right brick -> right-center passage (+0.62, width 2.56)
+            Block("Gate1_Left", (-half + (-0.66f)) * 0.5f, 3.35f, (-0.66f) + half, barH);
+            Block("Gate1_Right", (1.90f + half) * 0.5f, 3.35f, half - 1.90f, barH);
+            // Upper small square above Gate 1
+            Block("Square_1a_Top", -0.82f, 4.57f, sq, sq);
         }
     }
 }

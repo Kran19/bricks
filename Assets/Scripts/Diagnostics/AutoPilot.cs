@@ -137,9 +137,9 @@ namespace AmazingBricks
             GateLayout l = below.Layout;
             if (above != null && above != below)
             {
-                // Aim smoothly into the upcoming gate's safe passage well before reaching its bar underside.
+                // Follow the validated diagonal flight corridor cleanly between staggered squares toward the next gate.
                 float span = Mathf.Max(0.01f, above.WorldY - below.WorldY);
-                float t = Mathf.Clamp01((y + 2.2f - below.WorldY) / span);
+                float t = Mathf.Clamp01((y + 0.55f - below.WorldY) / span);
                 return Mathf.Lerp(l.gapCenterX, above.Layout.gapCenterX, t);
             }
             return ObstaclePatternGenerator.PathX(l, y - l.worldY);

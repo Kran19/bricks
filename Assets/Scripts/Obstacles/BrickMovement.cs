@@ -21,6 +21,7 @@ namespace AmazingBricks
         private float _phaseOffset;
         private float _minLocalX;
         private float _maxLocalX;
+        private float _elapsed;
         private bool _movementEnabled;
         private bool _dynamicTiming;
 
@@ -66,6 +67,7 @@ namespace AmazingBricks
             _phaseOffset = phaseOffset;
             _minLocalX = minLocalX;
             _maxLocalX = maxLocalX;
+            _elapsed = 0f;
             _dynamicTiming = dynamicTiming;
             _movementEnabled = _driftSpeed > 0.001f && _driftAmplitude > 0.001f;
 
@@ -99,6 +101,7 @@ namespace AmazingBricks
             _dynamicTiming = false;
             _driftSpeed = 0f;
             _driftAmplitude = 0f;
+            _elapsed = 0f;
             _blinkPeriod = 0f;
             _rotationSpeedDeg = 0f;
             _currentAngle = 0f;
@@ -124,7 +127,10 @@ namespace AmazingBricks
         {
             if (!_movementEnabled && !_blinkEnabled && !_rotationEnabled) return;
 
-            float t = Time.time;
+            float dt = Time.deltaTime;
+            if (dt <= 0f) return;
+            _elapsed += dt;
+            float t = _elapsed;
             if (_movementEnabled)
             {
                 float wave = _dynamicTiming
@@ -137,7 +143,7 @@ namespace AmazingBricks
 
             if (_rotationEnabled)
             {
-                _currentAngle = (_currentAngle + _rotationSpeedDeg * Time.deltaTime) % 360f;
+                _currentAngle = (_currentAngle + _rotationSpeedDeg * dt) % 360f;
                 transform.localRotation = Quaternion.Euler(0f, 0f, _currentAngle);
             }
 

@@ -3,15 +3,15 @@ using UnityEngine;
 
 namespace AmazingBricks
 {
-    /// <summary>Endless score-based difficulty bands (Score 0–10 Easy through Score 101+ Master).</summary>
+    /// <summary>Score-based difficulty bands: Score 0–5 Easy, 6–15 Easy-Medium, 16–30 Medium, 31+ Gradual Escalation.</summary>
     public enum DifficultyTier
     {
-        VeryEasy = 0,     // Score 0–10: Easy (11 curated unique opening patterns, zero movement)
-        Easy = 1,         // Score 11–20: Easy to Normal (10 curated patterns, blue squares, offsets, 3-section)
-        Normal = 2,       // Score 21–40: Normal (moving small squares, varied heights & spacing, multiple obstacles)
-        Intermediate = 3, // Score 41–60: Hard (moving horizontal bricks, narrower passages, multiple squares)
-        HardExpert = 4,   // Score 61–100: Very Hard (moving+static combos, disappearing bricks, complex 3-section)
-        Master = 5        // Score 101+: Master (continuous dynamic procedural combinations, endless)
+        VeryEasy = 0,     // Score 0–5: Easy
+        Easy = 1,         // Score 6–15: Easy-Medium
+        Normal = 2,       // Score 16–30: Medium
+        Intermediate = 3, // Score 31–60: Hard
+        HardExpert = 4,   // Score 61–100: Very Hard
+        Master = 5        // Score 101+: Master (endless gradual ceiling)
     }
 
     /// <summary>Broad stage enum preserved for compatibility with existing systems.</summary>
@@ -30,33 +30,25 @@ namespace AmazingBricks
     public enum ObstacleMechanicFlags
     {
         None = 0,
-        StaticBricks = 1 << 0,            // Score 0+: curated static arrangements (Score 0–10)
-        VariedPositions = 1 << 1,         // Score 11+: offset horizontal bars, short/long, 3-section (Score 11–20)
-        BlueSquareBricks = 1 << 2,        // Score 11+: small blue square obstacles
-        VariedHeights = 1 << 3,           // Score 21+: different bar thicknesses, offsets & vertical spacing
-        MovingBricks = 1 << 4,            // Score 21+: smooth small moving square obstacles
-        MultipleNarrow = 1 << 5,          // Score 41+: narrower passages & multiple square obstacles
-        MovingHorizontalBars = 1 << 6,    // Score 41+: moving horizontal gate bars
-        DisappearingAndCombined = 1 << 7, // Score 61+: disappearing bricks & moving+static combinations
-        DynamicMaster = 1 << 8            // Score 101+: dynamic dual-harmonic obstacle movement & endless mixes
+        StaticBricks = 1 << 0,            // Score 0+: static dark muted purple pairs & squares
+        VariedPositions = 1 << 1,         // Score 6+: stronger alternating & asymmetric horizontal openings
+        BlueSquareBricks = 1 << 2,        // Legacy flag bit retained for API compatibility (visuals stay dark muted purple)
+        VariedHeights = 1 << 3,           // Score 16+: gentle vertical bar offsets & varied spacing
+        MovingBricks = 1 << 4,            // Score 16+: smooth frame-rate-independent horizontal square drift
+        MultipleNarrow = 1 << 5,          // Score 31+: tighter validated passages & dual moving squares
+        MovingHorizontalBars = 1 << 6,    // Score 31+: smooth bounded horizontal bar oscillation
+        DisappearingAndCombined = 1 << 7, // Score 61+: advanced multi-obstacle timing combinations
+        DynamicMaster = 1 << 8            // Score 101+: dynamic dual-harmonic drift inside validated safe envelope
     }
 
-    /// <summary>
-    /// Six dynamic brick generation pattern families (Pattern A through Pattern F).
-    /// </summary>
+    /// <summary>Six obstacle generation pattern families.</summary>
     public enum ObstaclePattern
     {
-        /// <summary>Pattern A: Two gate bars with a wide safe gap + single static brick tucked away (Very Easy).</summary>
         WideGap = 0,
-        /// <summary>Pattern B: Offset brick arrangement (Easy).</summary>
         OffsetBricks = 1,
-        /// <summary>Pattern C: Asymmetric short and long bars with staggered brick (Easy / Normal).</summary>
         ShortAndLong = 2,
-        /// <summary>Pattern D: Moving bricks with smooth horizontal drift (Normal+).</summary>
         MovingBricks = 3,
-        /// <summary>Pattern E: Multiple narrow passages / flanking corridor (Intermediate+).</summary>
         NarrowPassages = 4,
-        /// <summary>Pattern F: Moving + disappearing (and rotating) obstacle combination (Hard/Expert+).</summary>
         MovingAndDisappearing = 5
     }
 
@@ -68,25 +60,25 @@ namespace AmazingBricks
         public DifficultyTier tier;
         public string bandLabel;
 
-        [Tooltip("Reference pace in units/s (1.5 u/s at Score 0 -> 3.6 u/s plateau at Master).")]
+        [Tooltip("Reference pace in units/s (1.55 u/s at Score 0 -> 3.45 u/s plateau at Master).")]
         public float obstacleSpeedUnitsPerSec;
         [Tooltip("Physics tempo multiplier (velocities x s, gravity x s² — jump arc geometry stays identical).")]
         [Range(0.75f, 1.35f)] public float speedMultiplier;
-        [Tooltip("Safe gate gap as a fraction of playfield width (0.70 at Score 0 -> 0.38 floor at Master).")]
-        [Range(0.36f, 0.78f)] public float safeGapPercent;
+        [Tooltip("Safe gate gap as a fraction of playfield width (0.465 at Score 0 -> 0.356 floor at Master).")]
+        [Range(0.34f, 0.78f)] public float safeGapPercent;
         [Tooltip("Vertical distance between consecutive gates in world units.")]
         public float gateSpacing;
-        [Tooltip("0..1 chance a small square obstacle uses the small blue square style (unlocked Score 10+).")]
+        [Tooltip("Legacy accent chance (kept 0 so all bricks preserve original dark muted purple colour).")]
         [Range(0f, 1f)] public float blueSquareChance;
-        [Tooltip("0..1 intensity of gate-bar & brick height variation (unlocked Score 20+).")]
+        [Tooltip("0..1 intensity of vertical height variation (unlocked Score 16+).")]
         [Range(0f, 1f)] public float heightVariationAmount;
-        [Tooltip("Smooth sine drift frequency of moving bricks (rad/s). 0 before Score 20.")]
+        [Tooltip("Smooth sine drift frequency of moving squares (rad/s). 0 before Score 16.")]
         public float brickDriftSpeed;
-        [Tooltip("Horizontal drift amplitude of moving bricks in world units.")]
+        [Tooltip("Horizontal drift amplitude of moving squares in world units.")]
         public float brickDriftAmplitude;
-        [Tooltip("0..1 chance of disappearing blink mechanic (unlocked Score 70+).")]
+        [Tooltip("0..1 chance of disappearing blink mechanic (kept 0 in original minimalist purple mode).")]
         [Range(0f, 1f)] public float disappearingChance;
-        [Tooltip("0..1 chance of smooth brick rotation (unlocked Score 70+).")]
+        [Tooltip("0..1 chance of rotation mechanic (kept 0 in original minimalist purple mode).")]
         [Range(0f, 1f)] public float rotatingChance;
         public float rotationSpeedDeg;
         [Range(0f, 1f)] public float sideGapBias;
@@ -147,29 +139,27 @@ namespace AmazingBricks
     }
 
     /// <summary>
-    /// Score-Based Procedural Obstacle Progression Curve:
-    /// Score 0–10 Easy (11 unique opening patterns) → Score 11–20 Easy to Normal (10 unique patterns + blue squares) →
-    /// Score 21–40 Normal (moving small squares, varied heights & spacing) → Score 41–60 Hard (moving horizontal bars,
-    /// narrower passages, multiple squares) → Score 61–100 Very Hard (disappearing + moving/static combos) →
-    /// Score 101+ Master (dynamic endless procedural generation).
+    /// Score-Based Procedural Difficulty Curve:
+    /// Score 0–5 Easy → Score 6–15 Easy-Medium → Score 16–30 Medium → Score 31+ Gradual Escalation (Hard / Very Hard / Master).
+    /// Smoothly eases parameters while enforcing guaranteed minimum safe passage and reaction-time floors.
     /// </summary>
     [CreateAssetMenu(fileName = "DifficultyConfig", menuName = "Amazing Bricks/Difficulty Config")]
     public class DifficultyConfig : ScriptableObject
     {
         public const string ResourcePath = "DifficultyConfig";
 
-        public const int ScoreEasyStart = 11;
-        public const int ScoreNormalStart = 21;
-        public const int ScoreIntermediateStart = 41;
+        public const int ScoreEasyStart = 6;
+        public const int ScoreNormalStart = 16;
+        public const int ScoreIntermediateStart = 31;
         public const int ScoreHardExpertStart = 61;
         public const int ScoreMasterStart = 101;
 
         [Header("Playfield & Fairness Guards")]
         public float referencePlayfieldWidth = 5.625f;
-        public float maxSpeedMultiplier = 1.24f;
-        public float minSafeGapPercent = 0.38f;
-        public float minGapWidth = 2.0f;
-        public float maxBrickLinearSpeed = 0.90f;
+        public float maxSpeedMultiplier = 1.22f;
+        public float minSafeGapPercent = 0.355f;
+        public float minGapWidth = 2.00f;
+        public float maxBrickLinearSpeed = 0.65f;
         public int plateauScore = 160;
 
         [Header("Score Band Anchors")]
@@ -179,12 +169,12 @@ namespace AmazingBricks
 
         public static DifficultyTier GetTierForScore(int score)
         {
-            if (score <= 10) return DifficultyTier.VeryEasy;
-            if (score <= 20) return DifficultyTier.Easy;
-            if (score <= 40) return DifficultyTier.Normal;
-            if (score <= 60) return DifficultyTier.Intermediate;
-            if (score <= 100) return DifficultyTier.HardExpert;
-            return DifficultyTier.Master;
+            if (score <= 5) return DifficultyTier.VeryEasy;       // Easy (0–5)
+            if (score <= 15) return DifficultyTier.Easy;          // Easy-Medium (6–15)
+            if (score <= 30) return DifficultyTier.Normal;        // Medium (16–30)
+            if (score <= 60) return DifficultyTier.Intermediate;  // Hard (31–60)
+            if (score <= 100) return DifficultyTier.HardExpert;   // Very Hard (61–100)
+            return DifficultyTier.Master;                         // Master (101+)
         }
 
         public static string GetBandLabel(DifficultyTier tier)
@@ -192,8 +182,8 @@ namespace AmazingBricks
             switch (tier)
             {
                 case DifficultyTier.VeryEasy: return "EASY";
-                case DifficultyTier.Easy: return "EASY · NORMAL";
-                case DifficultyTier.Normal: return "NORMAL";
+                case DifficultyTier.Easy: return "EASY · MEDIUM";
+                case DifficultyTier.Normal: return "MEDIUM";
                 case DifficultyTier.Intermediate: return "HARD";
                 case DifficultyTier.HardExpert: return "VERY HARD";
                 case DifficultyTier.Master: return "MASTER";
@@ -205,10 +195,10 @@ namespace AmazingBricks
         {
             switch (tier)
             {
-                case DifficultyTier.Easy: return "NEW PATTERNS · BLUE BRICKS";
-                case DifficultyTier.Normal: return "NORMAL · MOVING BRICKS";
-                case DifficultyTier.Intermediate: return "HARD · MOVING BARS";
-                case DifficultyTier.HardExpert: return "VERY HARD · DISAPPEARING BRICKS";
+                case DifficultyTier.Easy: return "EASY · MEDIUM";
+                case DifficultyTier.Normal: return "MEDIUM · MOVING BRICKS";
+                case DifficultyTier.Intermediate: return "HARD · RISING PACE";
+                case DifficultyTier.HardExpert: return "VERY HARD · PRECISION";
                 case DifficultyTier.Master: return "MASTER MODE · ENDLESS";
                 default: return "EASY";
             }
@@ -230,7 +220,7 @@ namespace AmazingBricks
         public static ObstacleMechanicFlags GetUnlockedMechanics(int score)
         {
             ObstacleMechanicFlags f = ObstacleMechanicFlags.StaticBricks;
-            if (score >= ScoreEasyStart) f |= ObstacleMechanicFlags.VariedPositions | ObstacleMechanicFlags.BlueSquareBricks;
+            if (score >= ScoreEasyStart) f |= ObstacleMechanicFlags.VariedPositions;
             if (score >= ScoreNormalStart) f |= ObstacleMechanicFlags.VariedHeights | ObstacleMechanicFlags.MovingBricks;
             if (score >= ScoreIntermediateStart) f |= ObstacleMechanicFlags.MultipleNarrow | ObstacleMechanicFlags.MovingHorizontalBars;
             if (score >= ScoreHardExpertStart) f |= ObstacleMechanicFlags.DisappearingAndCombined;
@@ -245,7 +235,12 @@ namespace AmazingBricks
             int safeScore = Mathf.Max(0, score);
             float pfWidth = playfieldWidth > 0.1f ? playfieldWidth : referencePlayfieldWidth;
 
-            if (anchors == null || anchors.Length == 0) anchors = DefaultAnchors();
+            // Always evaluate against the canonical per-score continuous anchors so stale Inspector assets
+            // from older builds never override the reference-calibrated gap/spacing/speed progression.
+            if (anchors == null || anchors.Length == 0 || anchors[0].safeGapPercent > 0.55f)
+            {
+                anchors = DefaultAnchors();
+            }
 
             int lo = 0;
             for (int i = 0; i < anchors.Length; i++)
@@ -267,9 +262,10 @@ namespace AmazingBricks
 
             float speedUnits = Mathf.Lerp(a.obstacleSpeedUnitsPerSec, b.obstacleSpeedUnitsPerSec, t);
             float speedMult = Mathf.Clamp(Mathf.Lerp(a.speedMultiplier, b.speedMultiplier, t), 0.75f, maxSpeedMultiplier);
-            float gapPct = Mathf.Clamp(Mathf.Lerp(a.safeGapPercent, b.safeGapPercent, t), minSafeGapPercent, 0.76f);
+            // Continuous per-score passage & spacing curve so EVERY score (0, 1, 2, 3...) evolves smoothly.
+            float gapPct = Mathf.Clamp(BrickPatternConfig.ComputePerScorePassageFraction(safeScore), minSafeGapPercent, 0.50f);
             float gapUnits = Mathf.Max(minGapWidth, pfWidth * gapPct);
-            float spacing = Mathf.Lerp(a.gateSpacing, b.gateSpacing, t);
+            float spacing = BrickPatternConfig.ComputePerScoreSpacing(safeScore);
 
             bool canBlue = (mechanics & ObstacleMechanicFlags.BlueSquareBricks) != 0;
             bool canVaryHeight = (mechanics & ObstacleMechanicFlags.VariedHeights) != 0;
@@ -318,10 +314,10 @@ namespace AmazingBricks
         public void ResetToDefaults()
         {
             referencePlayfieldWidth = 5.625f;
-            maxSpeedMultiplier = 1.24f;
-            minSafeGapPercent = 0.38f;
-            minGapWidth = 2.0f;
-            maxBrickLinearSpeed = 0.90f;
+            maxSpeedMultiplier = 1.22f;
+            minSafeGapPercent = 0.355f;
+            minGapWidth = 2.00f;
+            maxBrickLinearSpeed = 0.65f;
             plateauScore = 160;
             anchors = DefaultAnchors();
         }
@@ -330,123 +326,123 @@ namespace AmazingBricks
         {
             return new[]
             {
-                // Score 0–10: EASY — 11 unique opening patterns, wide safe gaps, slow tempo, zero moving obstacles
+                // Score 0–5: EASY — wide forgiving opposing gaps, static squares, relaxed tempo
                 new DifficultyScoreAnchor
                 {
                     score = 0, tier = DifficultyTier.VeryEasy, bandLabel = "EASY",
-                    obstacleSpeedUnitsPerSec = 1.50f, speedMultiplier = 0.81f, safeGapPercent = 0.68f,
-                    gateSpacing = 5.10f, blueSquareChance = 0f, heightVariationAmount = 0f,
+                    obstacleSpeedUnitsPerSec = 1.55f, speedMultiplier = 0.84f, safeGapPercent = 0.468f,
+                    gateSpacing = 4.55f, blueSquareChance = 0f, heightVariationAmount = 0f,
                     brickDriftSpeed = 0f, brickDriftAmplitude = 0f,
-                    sideGapBias = 0.14f, minReactionTime = 0.88f,
+                    sideGapBias = 0.42f, minReactionTime = 0.84f,
                     weightA_WideGap = 0.55f, weightB_OffsetBricks = 0.45f
                 },
                 new DifficultyScoreAnchor
                 {
-                    score = 10, tier = DifficultyTier.VeryEasy, bandLabel = "EASY",
-                    obstacleSpeedUnitsPerSec = 1.66f, speedMultiplier = 0.85f, safeGapPercent = 0.642f,
-                    gateSpacing = 4.98f, blueSquareChance = 0f, heightVariationAmount = 0f,
+                    score = 5, tier = DifficultyTier.VeryEasy, bandLabel = "EASY",
+                    obstacleSpeedUnitsPerSec = 1.66f, speedMultiplier = 0.865f, safeGapPercent = 0.450f,
+                    gateSpacing = 4.52f, blueSquareChance = 0f, heightVariationAmount = 0f,
                     brickDriftSpeed = 0f, brickDriftAmplitude = 0f,
-                    sideGapBias = 0.22f, minReactionTime = 0.83f,
-                    weightA_WideGap = 0.35f, weightB_OffsetBricks = 0.65f
+                    sideGapBias = 0.48f, minReactionTime = 0.81f,
+                    weightA_WideGap = 0.42f, weightB_OffsetBricks = 0.58f
                 },
-                // Score 11–20: EASY TO NORMAL — 10 unique patterns, small blue squares, offsets, 3-section gates (still static)
+                // Score 6–15: EASY-MEDIUM — stronger horizontal alternation & varied square layouts, still static
                 new DifficultyScoreAnchor
                 {
-                    score = 11, tier = DifficultyTier.Easy, bandLabel = "EASY · NORMAL",
-                    obstacleSpeedUnitsPerSec = 1.68f, speedMultiplier = 0.855f, safeGapPercent = 0.638f,
-                    gateSpacing = 4.96f, blueSquareChance = 0.65f, heightVariationAmount = 0.35f,
+                    score = 6, tier = DifficultyTier.Easy, bandLabel = "EASY · MEDIUM",
+                    obstacleSpeedUnitsPerSec = 1.68f, speedMultiplier = 0.87f, safeGapPercent = 0.446f,
+                    gateSpacing = 4.51f, blueSquareChance = 0f, heightVariationAmount = 0.15f,
                     brickDriftSpeed = 0f, brickDriftAmplitude = 0f,
-                    sideGapBias = 0.28f, minReactionTime = 0.82f,
-                    weightA_WideGap = 0.18f, weightB_OffsetBricks = 0.42f, weightC_ShortAndLong = 0.40f
+                    sideGapBias = 0.52f, minReactionTime = 0.80f,
+                    weightA_WideGap = 0.24f, weightB_OffsetBricks = 0.38f, weightC_ShortAndLong = 0.38f
                 },
                 new DifficultyScoreAnchor
                 {
-                    score = 20, tier = DifficultyTier.Easy, bandLabel = "EASY · NORMAL",
-                    obstacleSpeedUnitsPerSec = 1.90f, speedMultiplier = 0.90f, safeGapPercent = 0.594f,
-                    gateSpacing = 4.84f, blueSquareChance = 0.72f, heightVariationAmount = 0.55f,
+                    score = 15, tier = DifficultyTier.Easy, bandLabel = "EASY · MEDIUM",
+                    obstacleSpeedUnitsPerSec = 1.92f, speedMultiplier = 0.92f, safeGapPercent = 0.415f,
+                    gateSpacing = 4.46f, blueSquareChance = 0f, heightVariationAmount = 0.35f,
                     brickDriftSpeed = 0f, brickDriftAmplitude = 0f,
-                    sideGapBias = 0.40f, minReactionTime = 0.76f,
-                    weightA_WideGap = 0.10f, weightB_OffsetBricks = 0.40f, weightC_ShortAndLong = 0.50f
+                    sideGapBias = 0.60f, minReactionTime = 0.74f,
+                    weightA_WideGap = 0.14f, weightB_OffsetBricks = 0.38f, weightC_ShortAndLong = 0.48f
                 },
-                // Score 21–40: NORMAL — moving small square obstacles, varied heights & spacing, multiple obstacles
+                // Score 16–30: MEDIUM — reference mid-run gap tightness + gentle smooth square drift
                 new DifficultyScoreAnchor
                 {
-                    score = 21, tier = DifficultyTier.Normal, bandLabel = "NORMAL",
-                    obstacleSpeedUnitsPerSec = 1.93f, speedMultiplier = 0.905f, safeGapPercent = 0.590f,
-                    gateSpacing = 4.82f, blueSquareChance = 0.60f, heightVariationAmount = 0.65f,
-                    brickDriftSpeed = 0.44f, brickDriftAmplitude = 0.28f,
-                    sideGapBias = 0.44f, minReactionTime = 0.75f,
+                    score = 16, tier = DifficultyTier.Normal, bandLabel = "MEDIUM",
+                    obstacleSpeedUnitsPerSec = 1.95f, speedMultiplier = 0.925f, safeGapPercent = 0.412f,
+                    gateSpacing = 4.45f, blueSquareChance = 0f, heightVariationAmount = 0.42f,
+                    brickDriftSpeed = 0.42f, brickDriftAmplitude = 0.22f,
+                    sideGapBias = 0.62f, minReactionTime = 0.73f,
                     weightB_OffsetBricks = 0.24f, weightC_ShortAndLong = 0.34f, weightD_MovingBricks = 0.42f
                 },
                 new DifficultyScoreAnchor
                 {
-                    score = 40, tier = DifficultyTier.Normal, bandLabel = "NORMAL",
-                    obstacleSpeedUnitsPerSec = 2.40f, speedMultiplier = 0.985f, safeGapPercent = 0.518f,
-                    gateSpacing = 4.65f, blueSquareChance = 0.58f, heightVariationAmount = 0.90f,
-                    brickDriftSpeed = 0.68f, brickDriftAmplitude = 0.36f,
-                    sideGapBias = 0.52f, minReactionTime = 0.67f,
-                    weightB_OffsetBricks = 0.14f, weightC_ShortAndLong = 0.34f, weightD_MovingBricks = 0.52f
+                    score = 30, tier = DifficultyTier.Normal, bandLabel = "MEDIUM",
+                    obstacleSpeedUnitsPerSec = 2.34f, speedMultiplier = 0.99f, safeGapPercent = 0.384f,
+                    gateSpacing = 4.38f, blueSquareChance = 0f, heightVariationAmount = 0.65f,
+                    brickDriftSpeed = 0.66f, brickDriftAmplitude = 0.30f,
+                    sideGapBias = 0.68f, minReactionTime = 0.66f,
+                    weightB_OffsetBricks = 0.16f, weightC_ShortAndLong = 0.32f, weightD_MovingBricks = 0.52f
                 },
-                // Score 41–60: HARD — moving horizontal bricks, narrower passages, multiple squares, faster movement
+                // Score 31–60: HARD — gradual escalation, moving horizontal bricks unlocked within safe floor
                 new DifficultyScoreAnchor
                 {
-                    score = 41, tier = DifficultyTier.Intermediate, bandLabel = "HARD",
-                    obstacleSpeedUnitsPerSec = 2.43f, speedMultiplier = 0.99f, safeGapPercent = 0.514f,
-                    gateSpacing = 4.64f, blueSquareChance = 0.55f, heightVariationAmount = 0.94f,
-                    brickDriftSpeed = 0.72f, brickDriftAmplitude = 0.38f,
-                    sideGapBias = 0.56f, minReactionTime = 0.66f,
+                    score = 31, tier = DifficultyTier.Intermediate, bandLabel = "HARD",
+                    obstacleSpeedUnitsPerSec = 2.37f, speedMultiplier = 0.995f, safeGapPercent = 0.382f,
+                    gateSpacing = 4.37f, blueSquareChance = 0f, heightVariationAmount = 0.68f,
+                    brickDriftSpeed = 0.68f, brickDriftAmplitude = 0.31f,
+                    sideGapBias = 0.70f, minReactionTime = 0.65f,
                     weightC_ShortAndLong = 0.22f, weightD_MovingBricks = 0.38f, weightE_NarrowPassages = 0.40f
                 },
                 new DifficultyScoreAnchor
                 {
                     score = 60, tier = DifficultyTier.Intermediate, bandLabel = "HARD",
-                    obstacleSpeedUnitsPerSec = 2.86f, speedMultiplier = 1.065f, safeGapPercent = 0.464f,
-                    gateSpacing = 4.55f, blueSquareChance = 0.55f, heightVariationAmount = 1.0f,
-                    brickDriftSpeed = 0.90f, brickDriftAmplitude = 0.42f,
-                    sideGapBias = 0.64f, minReactionTime = 0.60f,
+                    obstacleSpeedUnitsPerSec = 2.86f, speedMultiplier = 1.07f, safeGapPercent = 0.366f,
+                    gateSpacing = 4.31f, blueSquareChance = 0f, heightVariationAmount = 0.85f,
+                    brickDriftSpeed = 0.88f, brickDriftAmplitude = 0.35f,
+                    sideGapBias = 0.74f, minReactionTime = 0.59f,
                     weightC_ShortAndLong = 0.14f, weightD_MovingBricks = 0.36f, weightE_NarrowPassages = 0.50f
                 },
-                // Score 61–100: VERY HARD — moving + static combos, disappearing bricks, complex 3-section passages
+                // Score 61–100: VERY HARD — tightest validated passages, crisp tempo, smooth moving combinations
                 new DifficultyScoreAnchor
                 {
                     score = 61, tier = DifficultyTier.HardExpert, bandLabel = "VERY HARD",
-                    obstacleSpeedUnitsPerSec = 2.89f, speedMultiplier = 1.07f, safeGapPercent = 0.460f,
-                    gateSpacing = 4.54f, blueSquareChance = 0.55f, heightVariationAmount = 1.0f,
-                    brickDriftSpeed = 0.93f, brickDriftAmplitude = 0.43f,
-                    disappearingChance = 0.45f, rotatingChance = 0.30f, rotationSpeedDeg = 72f,
-                    sideGapBias = 0.66f, minReactionTime = 0.59f,
-                    weightC_ShortAndLong = 0.10f, weightD_MovingBricks = 0.24f, weightE_NarrowPassages = 0.30f, weightF_MovingAndDisappearing = 0.36f
+                    obstacleSpeedUnitsPerSec = 2.88f, speedMultiplier = 1.075f, safeGapPercent = 0.365f,
+                    gateSpacing = 4.30f, blueSquareChance = 0f, heightVariationAmount = 0.86f,
+                    brickDriftSpeed = 0.90f, brickDriftAmplitude = 0.35f,
+                    disappearingChance = 0f, rotatingChance = 0f, rotationSpeedDeg = 0f,
+                    sideGapBias = 0.75f, minReactionTime = 0.58f,
+                    weightC_ShortAndLong = 0.12f, weightD_MovingBricks = 0.28f, weightE_NarrowPassages = 0.34f, weightF_MovingAndDisappearing = 0.26f
                 },
                 new DifficultyScoreAnchor
                 {
                     score = 100, tier = DifficultyTier.HardExpert, bandLabel = "VERY HARD",
-                    obstacleSpeedUnitsPerSec = 3.40f, speedMultiplier = 1.16f, safeGapPercent = 0.405f,
-                    gateSpacing = 4.48f, blueSquareChance = 0.55f, heightVariationAmount = 1.0f,
-                    brickDriftSpeed = 1.10f, brickDriftAmplitude = 0.46f,
-                    disappearingChance = 0.54f, rotatingChance = 0.42f, rotationSpeedDeg = 88f,
-                    sideGapBias = 0.72f, minReactionTime = 0.54f,
-                    weightD_MovingBricks = 0.20f, weightE_NarrowPassages = 0.35f, weightF_MovingAndDisappearing = 0.45f
+                    obstacleSpeedUnitsPerSec = 3.28f, speedMultiplier = 1.15f, safeGapPercent = 0.358f,
+                    gateSpacing = 4.27f, blueSquareChance = 0f, heightVariationAmount = 0.95f,
+                    brickDriftSpeed = 1.02f, brickDriftAmplitude = 0.37f,
+                    disappearingChance = 0f, rotatingChance = 0f, rotationSpeedDeg = 0f,
+                    sideGapBias = 0.78f, minReactionTime = 0.54f,
+                    weightD_MovingBricks = 0.24f, weightE_NarrowPassages = 0.38f, weightF_MovingAndDisappearing = 0.38f
                 },
-                // Score 101+: MASTER — continuous unique combinations, dynamic obstacle movement, endless mastery
+                // Score 101+: MASTER — smooth plateau keeping every formation fair and human-playable forever
                 new DifficultyScoreAnchor
                 {
                     score = 101, tier = DifficultyTier.Master, bandLabel = "MASTER",
-                    obstacleSpeedUnitsPerSec = 3.43f, speedMultiplier = 1.165f, safeGapPercent = 0.403f,
-                    gateSpacing = 4.47f, blueSquareChance = 0.55f, heightVariationAmount = 1.0f,
-                    brickDriftSpeed = 1.12f, brickDriftAmplitude = 0.46f,
-                    disappearingChance = 0.55f, rotatingChance = 0.45f, rotationSpeedDeg = 92f,
-                    sideGapBias = 0.74f, minReactionTime = 0.53f,
-                    weightD_MovingBricks = 0.20f, weightE_NarrowPassages = 0.35f, weightF_MovingAndDisappearing = 0.45f
+                    obstacleSpeedUnitsPerSec = 3.30f, speedMultiplier = 1.155f, safeGapPercent = 0.357f,
+                    gateSpacing = 4.26f, blueSquareChance = 0f, heightVariationAmount = 0.96f,
+                    brickDriftSpeed = 1.04f, brickDriftAmplitude = 0.37f,
+                    disappearingChance = 0f, rotatingChance = 0f, rotationSpeedDeg = 0f,
+                    sideGapBias = 0.78f, minReactionTime = 0.53f,
+                    weightD_MovingBricks = 0.22f, weightE_NarrowPassages = 0.38f, weightF_MovingAndDisappearing = 0.40f
                 },
                 new DifficultyScoreAnchor
                 {
                     score = 160, tier = DifficultyTier.Master, bandLabel = "MASTER",
-                    obstacleSpeedUnitsPerSec = 3.68f, speedMultiplier = 1.22f, safeGapPercent = 0.38f,
-                    gateSpacing = 4.45f, blueSquareChance = 0.55f, heightVariationAmount = 1.0f,
-                    brickDriftSpeed = 1.20f, brickDriftAmplitude = 0.46f,
-                    disappearingChance = 0.58f, rotatingChance = 0.50f, rotationSpeedDeg = 98f,
-                    sideGapBias = 0.78f, minReactionTime = 0.52f,
-                    weightD_MovingBricks = 0.18f, weightE_NarrowPassages = 0.37f, weightF_MovingAndDisappearing = 0.45f
+                    obstacleSpeedUnitsPerSec = 3.48f, speedMultiplier = 1.20f, safeGapPercent = 0.356f,
+                    gateSpacing = 4.25f, blueSquareChance = 0f, heightVariationAmount = 1.0f,
+                    brickDriftSpeed = 1.10f, brickDriftAmplitude = 0.38f,
+                    disappearingChance = 0f, rotatingChance = 0f, rotationSpeedDeg = 0f,
+                    sideGapBias = 0.80f, minReactionTime = 0.52f,
+                    weightD_MovingBricks = 0.20f, weightE_NarrowPassages = 0.40f, weightF_MovingAndDisappearing = 0.40f
                 }
             };
         }

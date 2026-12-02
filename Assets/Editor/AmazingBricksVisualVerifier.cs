@@ -3,6 +3,7 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace AmazingBricks.Editor
@@ -70,8 +71,106 @@ namespace AmazingBricks.Editor
             string runtime = Path.Combine(outDir, "00_RuntimeScene_AmazingBricks_Phone_1080x1920.png");
             if (CaptureOpenScene(Devices[0], runtime)) written.Add(runtime);
 
+            CaptureOriginalScoreProgressionFrames(outDir, written);
+
             Debug.Log($"[VisualVerifier] Captured {written.Count} verification screenshots to {outDir}");
             return written;
+        }
+
+        /// <summary>
+        /// Renders real pooled ObstacleGate formations from BrickPatternGenerator across Score 0, 1, 2, 3, 5, 10, 20, 35
+        /// in the real AmazingBricks runtime scene camera so every score layout can be compared frame-by-frame against reference.
+        /// </summary>
+        public static void CaptureOriginalScoreProgressionFrames(string outDir, List<string> written)
+        {
+            GameConfig config = AssetDatabase.LoadAssetAtPath<GameConfig>(AmazingBricksProjectSetup.ConfigAssetPath);
+            DifficultyConfig diffConfig = AssetDatabase.LoadAssetAtPath<DifficultyConfig>(AmazingBricksProjectSetup.DifficultyAssetPath);
+            BrickPatternConfig patternConfig = AssetDatabase.LoadAssetAtPath<BrickPatternConfig>(AmazingBricksProjectSetup.BrickPatternAssetPath);
+            Sprite whiteSquare = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Gameplay/WhiteSquare.png");
+            Sprite diamond = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Gameplay/Diamond.png");
+            if (config == null || diffConfig == null || patternConfig == null) return;
+
+            string prevPath = EditorSceneManager.GetActiveScene().path;
+            EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            try
+            {
+                GameObject camObj = new GameObject("Main Camera");
+                camObj.tag = "MainCamera";
+                camObj.transform.position = new Vector3(0f, 0f, -10f);
+                Camera cam = camObj.AddComponent<Camera>();
+                cam.orthographic = true;
+                cam.orthographicSize = config.baseOrthographicSize;
+                cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = Color.white;
+
+                GameObject canvasObj = new GameObject("ScoreCanvas", typeof(RectTransform));
+                Canvas canvas = canvasObj.AddComponent<Canvas>();
+                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+                GameObject scoreObj = new GameObject("Score", typeof(RectTransform));
+                scoreObj.transform.SetParent(canvasObj.transform, false);
+                TMPro.TextMeshProUGUI scoreTmp = scoreObj.AddComponent<TMPro.TextMeshProUGUI>();
+                scoreTmp.alignment = TMPro.TextAlignmentOptions.TopRight;
+                scoreTmp.fontSize = 84f;
+                scoreTmp.color = new Color(0.137f, 0.129f, 0.161f, 1f);
+                RectTransform srt = scoreTmp.rectTransform;
+                srt.anchorMin = new Vector2(1f, 1f);
+                srt.anchorMax = new Vector2(1f, 1f);
+                srt.pivot = new Vector2(1f, 1f);
+                srt.anchoredPosition = new Vector2(-48f, -40f);
+                srt.sizeDelta = new Vector2(300f, 120f);
+
+                GameObject playerObj = new GameObject("Player");
+                playerObj.transform.position = new Vector3(config.playerStartPosition.x, config.playerStartPosition.y, 0f);
+                playerObj.transform.localScale = Vector3.one * config.playerSquareSize * 1.56f;
+                SpriteRenderer pr = playerObj.AddComponent<SpriteRenderer>();
+                pr.sprite = diamond;
+                pr.sortingOrder = 10;
+
+                GameObject container = new GameObject("Obstacles");
+                var gen = new BrickPatternGenerator(patternConfig, config, 42);
+                var layouts = new List<GateLayout>(42);
+                for (int i = 0; i <= 38; i++)
+                {
+                    DifficultyProfile p = diffConfig.Evaluate(i, config.playfieldWidth);
+                    BrickFormationData f = gen.NextFormation(p);
+                    layouts.Add(BrickPatternGenerator.ToGateLayout(f, patternConfig));
+                }
+
+                var gates = new List<ObstacleGate>(layouts.Count);
+                foreach (GateLayout l in layouts)
+                {
+                    GameObject gObj = new GameObject($"Gate_{l.gateIndex:00}");
+                    gObj.transform.SetParent(container.transform, false);
+                    ObstacleGate gate = gObj.AddComponent<ObstacleGate>();
+                    gate.BuildParts(whiteSquare, null);
+                    gate.Configure(l);
+                    gates.Add(gate);
+                }
+
+                int[] captureScores = { 0, 1, 2, 3, 5, 10, 20, 35 };
+                Device phone = Devices[0];
+                foreach (int s in captureScores)
+                {
+                    if (s >= layouts.Count) continue;
+                    GateLayout cur = layouts[s];
+                    float camY = s == 0 ? 0f : cur.worldY + 1.15f;
+                    camObj.transform.position = new Vector3(0f, camY, -10f);
+                    playerObj.transform.position = s == 0
+                        ? new Vector3(config.playerStartPosition.x, config.playerStartPosition.y, 0f)
+                        : new Vector3(cur.gapCenterX, cur.worldY - 1.35f, 0f);
+                    scoreTmp.text = s.ToString();
+
+                    string file = Path.Combine(outDir, $"Score_{s:00}_{cur.patternFamily}_Phone_1080x1920.png");
+                    if (CaptureOpenScene(phone, file)) written.Add(file);
+                }
+            }
+            finally
+            {
+                if (!string.IsNullOrEmpty(prevPath))
+                {
+                    EditorSceneManager.OpenScene(prevPath, OpenSceneMode.Single);
+                }
+            }
         }
 
         private static bool CaptureOpenScene(Device device, string filePath)

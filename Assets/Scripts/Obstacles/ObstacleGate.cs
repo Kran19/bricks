@@ -83,6 +83,9 @@ namespace AmazingBricks
         public Color color;
         public Color smallBlueColor;
         public int themeIndex;
+        /// <summary>When true, renders crisp flat sharp-cornered dark muted purple bricks (original Amazing Brick look).</summary>
+        public bool useFlatColor;
+        public BrickPatternFamily patternFamily;
         public ObstaclePattern pattern;
         public DifficultyStage stage;
         public int level;
@@ -113,6 +116,7 @@ namespace AmazingBricks
         [SerializeField] private Transform smallBrickUpper;
         [SerializeField] private ObstacleGateScoreZone scoreZone;
         [SerializeField] private Sprite[] themedBrickSprites;
+        [SerializeField] private Sprite flatSquareSprite;
 
         private SpriteRenderer _leftBarRenderer;
         private SpriteRenderer _rightBarRenderer;
@@ -138,6 +142,7 @@ namespace AmazingBricks
 
         public void BuildParts(Sprite squareSprite, Sprite[] themedSprites = null)
         {
+            flatSquareSprite = squareSprite;
             themedBrickSprites = themedSprites;
 
             if (leftBar == null) leftBar = CreateObstacleBlock("LeftBar", squareSprite, false, true).transform;
@@ -171,6 +176,15 @@ namespace AmazingBricks
 
             BoxCollider2D col = go.AddComponent<BoxCollider2D>();
             col.size = Vector2.one;
+
+            // Kinematic Rigidbody2D sleeps when static (zero Android CPU) and moves cleanly via FixedUpdate MovePosition
+            // when drift is active (preventing Box2D static collider tree rebuilds and ensuring reliable continuous hits).
+            Rigidbody2D rb = go.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Kinematic;
+            rb.gravityScale = 0f;
+            rb.freezeRotation = true;
+            rb.sleepMode = RigidbodySleepMode2D.StartAsleep;
+            rb.interpolation = RigidbodyInterpolation2D.None;
 
             ObstacleHazard hazard = go.AddComponent<ObstacleHazard>();
             hazard.isSmallBrick = isSmallBrick;
@@ -213,12 +227,12 @@ namespace AmazingBricks
         /// Sizes a block. Bordered (9-slice) brick sprites render in Sliced mode so their rounded corners
         /// and bevel never stretch; plain sprites fall back to transform scaling with a colour tint.
         /// </summary>
-        private static void SizeBlock(Transform block, SpriteRenderer renderer, BoxCollider2D col, Sprite themed, Color tint, Vector2 size, float inset)
+        private static void SizeBlock(Transform block, SpriteRenderer renderer, BoxCollider2D col, Sprite flatSprite, Sprite themed, bool useFlatColor, Color tint, Vector2 size, float inset)
         {
             float colW = Mathf.Max(0.08f, size.x - inset * 2f);
             float colH = Mathf.Max(0.08f, size.y - inset * 2f);
 
-            if (renderer != null && themed != null && themed.border.sqrMagnitude > 0f)
+            if (!useFlatColor && renderer != null && themed != null && themed.border.sqrMagnitude > 0f)
             {
                 renderer.sprite = themed;
                 renderer.drawMode = SpriteDrawMode.Sliced;
@@ -231,6 +245,7 @@ namespace AmazingBricks
             {
                 if (renderer != null)
                 {
+                    if (flatSprite != null) renderer.sprite = flatSprite;
                     renderer.drawMode = SpriteDrawMode.Simple;
                     renderer.color = tint;
                 }
@@ -267,7 +282,9 @@ namespace AmazingBricks
                 visibleHalfWidth = Mathf.Max(visibleHalfWidth, mainCam.orthographicSize * mainCam.aspect);
             }
             float edgeOvershoot = Mathf.Max(24.0f, visibleHalfWidth - halfWidth + 8.0f);
-            Sprite themed = ThemedSprite(layout.themeIndex);
+            bool flatVisuals = layout.useFlatColor;
+            Sprite themed = flatVisuals ? null : ThemedSprite(layout.themeIndex);
+            Color obstacleTint = layout.color.a > 0.01f ? layout.color : BrickPatternConfig.DefaultObstaclePurple;
 
             float inset = Mathf.Clamp(layout.colliderInset, 0f, 0.08f);
             float leftH = layout.EffectiveLeftBarHeight;
@@ -305,7 +322,7 @@ namespace AmazingBricks
                 {
                     Vector3 leftOrigin = new Vector3(leftOuterEdge + leftWidth * 0.5f, layout.leftBarOffsetY, 0f);
                     leftBar.localPosition = leftOrigin;
-                    SizeBlock(leftBar, _leftBarRenderer, _leftBarCollider, themed, layout.color, new Vector2(leftWidth, leftH), inset);
+                    SizeBlock(leftBar, _leftBarRenderer, _leftBarCollider, flatSquareSprite, themed, flatVisuals, obstacleTint, new Vector2(leftWidth, leftH), inset);
                     ConfigureBarMovement(_leftBarMovement, leftOrigin, moveBars, layout);
                 }
                 else
@@ -324,7 +341,7 @@ namespace AmazingBricks
                 {
                     Vector3 rightOrigin = new Vector3(rightGapEdge + rightWidth * 0.5f, layout.rightBarOffsetY, 0f);
                     rightBar.localPosition = rightOrigin;
-                    SizeBlock(rightBar, _rightBarRenderer, _rightBarCollider, themed, layout.color, new Vector2(rightWidth, rightH), inset);
+                    SizeBlock(rightBar, _rightBarRenderer, _rightBarCollider, flatSquareSprite, themed, flatVisuals, obstacleTint, new Vector2(rightWidth, rightH), inset);
                     ConfigureBarMovement(_rightBarMovement, rightOrigin, moveBars, layout);
                 }
                 else
@@ -342,7 +359,7 @@ namespace AmazingBricks
                     float centerH = layout.EffectiveCenterBarHeight;
                     Vector3 centerOrigin = new Vector3(layout.centerBarX, layout.centerBarOffsetY, 0f);
                     centerBar.localPosition = centerOrigin;
-                    SizeBlock(centerBar, _centerBarRenderer, _centerBarCollider, themed, layout.color,
+                    SizeBlock(centerBar, _centerBarRenderer, _centerBarCollider, flatSquareSprite, themed, flatVisuals, obstacleTint,
                         new Vector2(layout.centerBarWidth, centerH), inset);
                     ConfigureBarMovement(_centerBarMovement, centerOrigin, moveBars, layout);
                 }
@@ -352,11 +369,13 @@ namespace AmazingBricks
                 }
             }
 
-            Color blueColor = layout.smallBlueColor.a > 0.01f ? layout.smallBlueColor : new Color(0.478f, 0.608f, 0.961f, 1f);
+            Color blueColor = flatVisuals
+                ? obstacleTint
+                : (layout.smallBlueColor.a > 0.01f ? layout.smallBlueColor : obstacleTint);
             ConfigureSmallBrick(smallBrickLower, _lowerBrickRenderer, _lowerBrickCollider, _lowerBrickMovement,
-                layout.smallBrickLower, layout.color, blueColor, themed, inset);
+                layout.smallBrickLower, obstacleTint, blueColor, themed, flatVisuals, inset);
             ConfigureSmallBrick(smallBrickUpper, _upperBrickRenderer, _upperBrickCollider, _upperBrickMovement,
-                layout.smallBrickUpper, layout.color, blueColor, themed, inset);
+                layout.smallBrickUpper, obstacleTint, blueColor, themed, flatVisuals, inset);
 
             if (scoreZone != null && _scoreZoneCollider != null)
             {
@@ -364,6 +383,8 @@ namespace AmazingBricks
                 _scoreZoneCollider.size = new Vector2(halfWidth * 2.2f, 0.28f);
                 scoreZone.gameObject.SetActive(true);
             }
+
+            Physics2D.SyncTransforms();
         }
 
         private static void ConfigureBarMovement(ObstacleMovement movement, Vector3 origin, bool enabled, in GateLayout layout)
@@ -372,6 +393,7 @@ namespace AmazingBricks
             if (!enabled)
             {
                 movement.StopAndReset();
+                movement.SyncStaticBodyPosition();
                 return;
             }
 
@@ -395,6 +417,7 @@ namespace AmazingBricks
             Color gateColor,
             Color blueColor,
             Sprite gateThemed,
+            bool flatVisuals,
             float inset)
         {
             if (brickTransform == null)
@@ -409,14 +432,16 @@ namespace AmazingBricks
                 return;
             }
 
-            bool isBlueSquare = brickLayout.themeIndexOverride == 2;
-            Sprite brickSprite = isBlueSquare && themedBrickSprites != null && themedBrickSprites.Length > 2
-                ? themedBrickSprites[2]
-                : (brickLayout.themeIndexOverride > 0 ? ThemedSprite(brickLayout.themeIndexOverride) : gateThemed);
+            bool isBlueSquare = !flatVisuals && brickLayout.themeIndexOverride == 2;
+            Sprite brickSprite = flatVisuals
+                ? null
+                : (isBlueSquare && themedBrickSprites != null && themedBrickSprites.Length > 2
+                    ? themedBrickSprites[2]
+                    : (brickLayout.themeIndexOverride > 0 ? ThemedSprite(brickLayout.themeIndexOverride) : gateThemed));
             Color brickTint = isBlueSquare ? blueColor : gateColor;
 
             brickTransform.localPosition = new Vector3(brickLayout.localPosition.x, brickLayout.localPosition.y, 0f);
-            SizeBlock(brickTransform, renderer, col, brickSprite, brickTint, new Vector2(brickLayout.size, brickLayout.size), inset);
+            SizeBlock(brickTransform, renderer, col, flatSquareSprite, brickSprite, flatVisuals, brickTint, new Vector2(brickLayout.size, brickLayout.size), inset);
 
             if (movement != null)
             {
