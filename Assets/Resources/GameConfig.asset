@@ -16,9 +16,10 @@ MonoBehaviour:
   cardSurfaceColor: {r: 1, g: 1, b: 1, a: 1}
   cardBorderColor: {r: 0.898, g: 0.886, b: 0.929, a: 1}
   playerColor: {r: 0.137, g: 0.129, b: 0.161, a: 1}
-  pastelPurpleColor: {r: 0.78, g: 0.576, b: 0.769, a: 1}
-  lightMintGreenColor: {r: 0.706, g: 0.941, b: 0.816, a: 1}
-  smallBlueBrickColor: {r: 0.541, g: 0.706, b: 0.973, a: 1}
+  obstaclePurpleColor: {r: 0.365, g: 0.282, b: 0.451, a: 1}
+  pastelPurpleColor: {r: 0.365, g: 0.282, b: 0.451, a: 1}
+  lightMintGreenColor: {r: 0.365, g: 0.282, b: 0.451, a: 1}
+  smallBlueBrickColor: {r: 0.365, g: 0.282, b: 0.451, a: 1}
   playButtonColor: {r: 0.471, g: 0.784, b: 0.392, a: 1}
   playButtonShadowColor: {r: 0.333, g: 0.643, b: 0.267, a: 1}
   rateButtonColor: {r: 0.933, g: 0.424, b: 0.231, a: 1}
@@ -42,32 +43,32 @@ MonoBehaviour:
   jumpHorizontalVelocity: 3.35
   gravityScale: 2.95
   maxFallSpeed: 13.5
-  playerStartPosition: {x: 0, y: -0.35}
-  firstGateY: 2.05
-  gateBarHeight: 0.5
-  smallBrickSize: 0.42
-  brickColliderInset: 0.04
-  baseVerticalGateSpacing: 5.1
-  minVerticalGateSpacing: 4.45
-  baseGapWidth: 3.82
+  playerStartPosition: {x: 0, y: -3.2}
+  firstGateY: -1.2
+  gateBarHeight: 0.54
+  smallBrickSize: 0.46
+  brickColliderInset: 0.02
+  baseVerticalGateSpacing: 4.52
+  minVerticalGateSpacing: 4.22
+  baseGapWidth: 2.56
   minGapWidth: 2
-  minSideBarWidth: 0.48
-  minSpawnClearanceAbovePlayer: 2.25
+  minSideBarWidth: 0.5
+  minSpawnClearanceAbovePlayer: 1.95
   gatesPerColorTheme: 2
-  spawnAheadBuffer: 12
+  spawnAheadBuffer: 14
   despawnBelowBuffer: 7.5
   maxDifficultyScore: 40
   movingBrickUnlockScore: 12
   maxSmallBrickDriftSpeed: 1.05
   smallBrickDriftAmplitude: 0.55
-  corridorTolerance: 0.52
-  maxPathSlope: 0.68
+  corridorTolerance: 0.36
+  maxPathSlope: 0.65
   onboardingOpenGates: 0
   minReactionTime: 0.52
   fastTapInterval: 0.12
   obstacleSeed: 0
   minInputInterval: 0.045
-  obstaclePoolPrewarm: 10
+  obstaclePoolPrewarm: 12
   targetFrameRate: 60
   hapticsDefaultEnabled: 1
   sfxVolume: 0.85

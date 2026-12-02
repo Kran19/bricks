@@ -741,17 +741,17 @@ namespace AmazingBricks.Editor
             // Original Amazing Bricks Score-0 showcase: flat dark muted purple opposing horizontal pairs + staggered small squares.
             const float barH = 0.54f;
             const float sq = 0.46f;
-            // Gate 0 (y = -1.20): short left brick + long right brick -> left-center passage (-0.35, width 2.60)
-            Block("Gate0_Left", (-half + (-1.65f)) * 0.5f, -1.20f, (-1.65f) + half, barH);
-            Block("Gate0_Right", (0.95f + half) * 0.5f, -1.20f, half - 0.95f, barH);
+            // Gate 0 (y = -1.20): opposing horizontal bricks -> safe straddling passage (-0.18, width 2.66)
+            Block("Gate0_Left", (-half + (-1.51f)) * 0.5f, -1.20f, (-1.51f) + half, barH);
+            Block("Gate0_Right", (1.15f + half) * 0.5f, -1.20f, half - 1.15f, barH);
             // Two vertically staggered small purple squares between Gate 0 and Gate 1
             Block("Square_0a_Lower", 0.86f, 0.02f, sq, sq);
             Block("Square_0b_Upper", -0.62f, 2.13f, sq, sq);
-            // Gate 1 (y = +3.35): alternating long left brick + short right brick -> right-center passage (+0.62, width 2.56)
-            Block("Gate1_Left", (-half + (-0.66f)) * 0.5f, 3.35f, (-0.66f) + half, barH);
-            Block("Gate1_Right", (1.90f + half) * 0.5f, 3.35f, half - 1.90f, barH);
+            // Gate 1 (y = +3.32): alternating left brick + right opening -> passage (+0.66, width 2.52)
+            Block("Gate1_Left", (-half + (-0.60f)) * 0.5f, 3.32f, (-0.60f) + half, barH);
+            Block("Gate1_Right", (1.92f + half) * 0.5f, 3.32f, half - 1.92f, barH);
             // Upper small square above Gate 1
-            Block("Square_1a_Top", -0.82f, 4.57f, sq, sq);
+            Block("Square_1a_Top", -0.82f, 4.54f, sq, sq);
         }
     }
 }

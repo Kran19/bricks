@@ -15,79 +15,34 @@ MonoBehaviour:
   gridColumns: 8
   gridRowsPerFormation: 3
   playfieldWidth: 5.625
-  horizontalBrickThickness: 0.5
-  smallSquareSize: 0.42
-  minHorizontalWidthColumns: 2
+  horizontalBrickThickness: 0.54
+  smallSquareSize: 0.46
+  minSideBarWidth: 0.5
+  minHorizontalWidthColumns: 1
   maxHorizontalWidthColumns: 5
-  colliderInset: 0.04
-  pastelPurple: {r: 0.78, g: 0.576, b: 0.769, a: 1}
-  pastelMint: {r: 0.706, g: 0.941, b: 0.816, a: 1}
-  pastelBlue: {r: 0.541, g: 0.706, b: 0.973, a: 1}
-  formationsPerTheme: 2
+  colliderInset: 0.02
+  useFlatMinimalistVisuals: 1
+  obstaclePurple: {r: 0.365, g: 0.282, b: 0.451, a: 1}
+  pastelPurple: {r: 0.365, g: 0.282, b: 0.451, a: 1}
+  pastelMint: {r: 0.365, g: 0.282, b: 0.451, a: 1}
+  pastelBlue: {r: 0.365, g: 0.282, b: 0.451, a: 1}
+  formationsPerTheme: 1
   minSafePassageWidth: 2
   safetyMargin: 0.14
-  maxPathSlope: 0.68
-  minVerticalClearance: 0.78
+  maxPathSlope: 0.65
+  minVerticalClearance: 0.68
   minReactionTime: 0.52
-  maxObstacleLinearSpeed: 0.9
+  maxObstacleLinearSpeed: 0.65
   levelRules:
-  - label: "Level 1 \xB7 Easy Staggered"
+  - label: Per-Score Continuous (0+)
     minScore: 0
-    minPassageFraction: 0.62
-    maxPassageFraction: 0.72
-    verticalSpacing: 5.1
-    allowSmallSquares: 0
-    allowDualSquares: 0
+    minPassageFraction: 0.356
+    maxPassageFraction: 0.455
+    verticalSpacing: 4.52
+    allowSmallSquares: 1
+    allowDualSquares: 1
     allowCenterBricks: 0
-    allowAlternatingWidths: 0
-    allowMovingSquares: 0
-    allowMovingRectangles: 0
-    allowDisappearing: 0
-  - label: "Level 2\u20133 \xB7 Squares Introduced"
-    minScore: 3
-    minPassageFraction: 0.58
-    maxPassageFraction: 0.68
-    verticalSpacing: 5
-    allowSmallSquares: 1
-    allowDualSquares: 0
-    allowCenterBricks: 1
-    allowAlternatingWidths: 0
-    allowMovingSquares: 0
-    allowMovingRectangles: 0
-    allowDisappearing: 0
-  - label: "Level 4\u20136 \xB7 Alternating Widths"
-    minScore: 7
-    minPassageFraction: 0.54
-    maxPassageFraction: 0.64
-    verticalSpacing: 4.9
-    allowSmallSquares: 1
-    allowDualSquares: 0
-    allowCenterBricks: 1
-    allowAlternatingWidths: 1
-    allowMovingSquares: 0
-    allowMovingRectangles: 0
-    allowDisappearing: 0
-  - label: "Level 7\u201310 \xB7 Combined Formations"
-    minScore: 15
-    minPassageFraction: 0.48
-    maxPassageFraction: 0.58
-    verticalSpacing: 4.74
-    allowSmallSquares: 1
-    allowDualSquares: 1
-    allowCenterBricks: 1
-    allowAlternatingWidths: 1
-    allowMovingSquares: 0
-    allowMovingRectangles: 0
-    allowDisappearing: 0
-  - label: "Level 11+ \xB7 Progressive Challenge"
-    minScore: 25
-    minPassageFraction: 0.38
-    maxPassageFraction: 0.52
-    verticalSpacing: 4.55
-    allowSmallSquares: 1
-    allowDualSquares: 1
-    allowCenterBricks: 1
     allowAlternatingWidths: 1
     allowMovingSquares: 1
     allowMovingRectangles: 1
-    allowDisappearing: 1
+    allowDisappearing: 0

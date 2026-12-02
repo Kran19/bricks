@@ -240,10 +240,11 @@ namespace AmazingBricks
 
         private int ResolveCuratedSlot(int score)
         {
+            bool sequential = _gateIndex == 0 || _lastArchetype == _gateIndex - 1;
             // Score 0–5 (Easy): 6 curated opening patterns matching the original Amazing Bricks layout.
             if (score <= 5)
             {
-                if (_gateIndex <= 5 && score == _gateIndex) return _gateIndex;
+                if (sequential && _gateIndex <= 5 && score == _gateIndex) return _gateIndex;
                 int slot = (_gateIndex + score) % 6;
                 if (slot == _lastArchetype) slot = (slot + 1) % 6;
                 return slot;
@@ -251,7 +252,7 @@ namespace AmazingBricks
             else
             {
                 // Score 6–15 (Easy-Medium): 10 distinct static arrangements.
-                if (_gateIndex >= 6 && _gateIndex <= 15 && score == _gateIndex) return _gateIndex;
+                if (sequential && _gateIndex >= 6 && _gateIndex <= 15 && score == _gateIndex) return _gateIndex;
                 int offset = (_gateIndex + score) % 10;
                 int slot = 6 + offset;
                 if (slot == _lastArchetype) slot = 6 + ((offset + 1) % 10);
@@ -519,24 +520,24 @@ namespace AmazingBricks
             float barDriftAmp = 0f;
             ObstaclePattern family = MapArchetypeToFamily(archetype);
 
-            // Vary spacing & bar heights gently per score so consecutive gates feel fresh and rhythmic.
+            // Vary bar heights subtly within single-jump clearable envelope.
             if ((profile.unlockedMechanics & ObstacleMechanicFlags.VariedHeights) != 0)
             {
                 float hVar = Mathf.Clamp01(profile.heightVariationAmount);
-                leftH = Mathf.Clamp(baseH + Range(-0.08f, 0.14f) * hVar, 0.42f, 0.64f);
-                rightH = Mathf.Clamp(baseH + Range(-0.08f, 0.14f) * hVar, 0.42f, 0.64f);
+                leftH = Mathf.Clamp(baseH + Range(-0.06f, 0.04f) * hVar, 0.46f, 0.56f);
+                rightH = Mathf.Clamp(baseH + Range(-0.06f, 0.04f) * hVar, 0.46f, 0.56f);
             }
 
             if (archetype == ProceduralArchetype.VariedSpacingMulti)
             {
-                spacing = Mathf.Clamp(spacing + (Next01() < 0.5f ? -0.22f : 0.36f), 4.45f, 5.45f);
+                spacing = Mathf.Clamp(spacing + (Next01() < 0.5f ? -0.14f : 0.24f), 4.22f, 5.20f);
             }
             else if (archetype == ProceduralArchetype.OffsetBars || archetype == ProceduralArchetype.MasterDynamicComplex)
             {
                 float sign = (_gateIndex % 2 == 0) ? 1f : -1f;
-                float maxOff = archetype == ProceduralArchetype.MasterDynamicComplex ? 0.16f : 0.24f;
-                leftOffY = sign * Range(0.12f, maxOff);
-                rightOffY = -sign * Range(0.12f, maxOff);
+                float maxOff = archetype == ProceduralArchetype.MasterDynamicComplex ? 0.07f : 0.08f;
+                leftOffY = sign * Range(0.05f, maxOff);
+                rightOffY = -sign * Range(0.05f, maxOff);
             }
             else if (archetype == ProceduralArchetype.ThreeSectionDualGap)
             {
@@ -544,7 +545,7 @@ namespace AmazingBricks
                 gap = Mathf.Clamp(gap, 2.02f, 2.22f);
             }
 
-            // Moving horizontal gate bars (unlocked Score 41+ Hard).
+            // Moving horizontal gate bars (unlocked Score 31+ Hard).
             bool allowMovingBars = (profile.unlockedMechanics & ObstacleMechanicFlags.MovingHorizontalBars) != 0;
             bool wantsMovingBars = allowMovingBars &&
                 (archetype == ProceduralArchetype.MovingHorizontalBars ||
@@ -554,14 +555,14 @@ namespace AmazingBricks
             {
                 JumpKinematics k = _settings.BaseKinematics;
                 float crossDx = k.HorizontalTravelThroughBand(Mathf.Max(leftH, rightH) + 2f * _settings.playerHalfExtent);
-                float minRequiredGap = Mathf.Min(2f * _settings.playerHalfExtent + crossDx, 2f * _settings.CorridorHalfWidth)
-                                       + ObstaclePatternValidator.SafetyMargin + 0.16f;
-                float maxSafeAmp = Mathf.Min(0.28f, (gap - minRequiredGap) * 0.5f);
-                if (maxSafeAmp >= 0.10f)
+                float minRequiredGap = Mathf.Max(2f * _settings.playerHalfExtent + crossDx, 2f * _settings.CorridorHalfWidth)
+                                       + ObstaclePatternValidator.SafetyMargin + 0.34f;
+                float maxSafeAmp = Mathf.Min(0.18f, (gap - minRequiredGap) * 0.5f);
+                if (maxSafeAmp >= 0.08f)
                 {
-                    barDriftAmp = Range(0.10f, maxSafeAmp);
+                    barDriftAmp = Range(0.08f, maxSafeAmp);
                     float maxSpeed = (_settings.maxBrickLinearSpeed * 0.72f) / barDriftAmp;
-                    barDriftSpeed = Mathf.Min(Mathf.Max(0.45f, profile.brickDriftSpeed * 0.85f), maxSpeed);
+                    barDriftSpeed = Mathf.Min(Mathf.Max(0.42f, profile.brickDriftSpeed * 0.80f), maxSpeed);
                 }
             }
 
@@ -849,10 +850,10 @@ namespace AmazingBricks
         private void MutateToBreakSignature(ref GateLayout layout, in DifficultyProfile profile)
         {
             // Flip subtle vertical bar offset or small brick blue accent to guarantee visual & structural distinctness.
-            if (Mathf.Abs(layout.leftBarOffsetY) < 0.05f)
+            if (Mathf.Abs(layout.leftBarOffsetY) < 0.04f)
             {
-                layout.leftBarOffsetY = 0.22f;
-                layout.rightBarOffsetY = -0.22f;
+                layout.leftBarOffsetY = 0.07f;
+                layout.rightBarOffsetY = -0.07f;
             }
             else
             {

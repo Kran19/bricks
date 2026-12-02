@@ -13,19 +13,19 @@ MonoBehaviour:
   m_Name: DifficultyConfig
   m_EditorClassIdentifier: AmazingBricks::AmazingBricks.DifficultyConfig
   referencePlayfieldWidth: 5.625
-  maxSpeedMultiplier: 1.24
-  minSafeGapPercent: 0.38
+  maxSpeedMultiplier: 1.22
+  minSafeGapPercent: 0.355
   minGapWidth: 2
-  maxBrickLinearSpeed: 0.9
+  maxBrickLinearSpeed: 0.65
   plateauScore: 160
   anchors:
   - score: 0
     tier: 0
     bandLabel: EASY
-    obstacleSpeedUnitsPerSec: 1.5
-    speedMultiplier: 0.81
-    safeGapPercent: 0.68
-    gateSpacing: 5.1
+    obstacleSpeedUnitsPerSec: 1.55
+    speedMultiplier: 0.84
+    safeGapPercent: 0.468
+    gateSpacing: 4.55
     blueSquareChance: 0
     heightVariationAmount: 0
     brickDriftSpeed: 0
@@ -33,21 +33,21 @@ MonoBehaviour:
     disappearingChance: 0
     rotatingChance: 0
     rotationSpeedDeg: 0
-    sideGapBias: 0.14
-    minReactionTime: 0.88
+    sideGapBias: 0.42
+    minReactionTime: 0.84
     weightA_WideGap: 0.55
     weightB_OffsetBricks: 0.45
     weightC_ShortAndLong: 0
     weightD_MovingBricks: 0
     weightE_NarrowPassages: 0
     weightF_MovingAndDisappearing: 0
-  - score: 10
+  - score: 5
     tier: 0
     bandLabel: EASY
     obstacleSpeedUnitsPerSec: 1.66
-    speedMultiplier: 0.85
-    safeGapPercent: 0.642
-    gateSpacing: 4.98
+    speedMultiplier: 0.865
+    safeGapPercent: 0.45
+    gateSpacing: 4.52
     blueSquareChance: 0
     heightVariationAmount: 0
     brickDriftSpeed: 0
@@ -55,118 +55,118 @@ MonoBehaviour:
     disappearingChance: 0
     rotatingChance: 0
     rotationSpeedDeg: 0
-    sideGapBias: 0.22
-    minReactionTime: 0.83
-    weightA_WideGap: 0.35
-    weightB_OffsetBricks: 0.65
+    sideGapBias: 0.48
+    minReactionTime: 0.81
+    weightA_WideGap: 0.42
+    weightB_OffsetBricks: 0.58
     weightC_ShortAndLong: 0
     weightD_MovingBricks: 0
     weightE_NarrowPassages: 0
     weightF_MovingAndDisappearing: 0
-  - score: 11
+  - score: 6
     tier: 1
-    bandLabel: "EASY \xB7 NORMAL"
+    bandLabel: "EASY \xB7 MEDIUM"
     obstacleSpeedUnitsPerSec: 1.68
-    speedMultiplier: 0.855
-    safeGapPercent: 0.638
-    gateSpacing: 4.96
-    blueSquareChance: 0.65
+    speedMultiplier: 0.87
+    safeGapPercent: 0.446
+    gateSpacing: 4.51
+    blueSquareChance: 0
+    heightVariationAmount: 0.15
+    brickDriftSpeed: 0
+    brickDriftAmplitude: 0
+    disappearingChance: 0
+    rotatingChance: 0
+    rotationSpeedDeg: 0
+    sideGapBias: 0.52
+    minReactionTime: 0.8
+    weightA_WideGap: 0.24
+    weightB_OffsetBricks: 0.38
+    weightC_ShortAndLong: 0.38
+    weightD_MovingBricks: 0
+    weightE_NarrowPassages: 0
+    weightF_MovingAndDisappearing: 0
+  - score: 15
+    tier: 1
+    bandLabel: "EASY \xB7 MEDIUM"
+    obstacleSpeedUnitsPerSec: 1.92
+    speedMultiplier: 0.92
+    safeGapPercent: 0.415
+    gateSpacing: 4.46
+    blueSquareChance: 0
     heightVariationAmount: 0.35
     brickDriftSpeed: 0
     brickDriftAmplitude: 0
     disappearingChance: 0
     rotatingChance: 0
     rotationSpeedDeg: 0
-    sideGapBias: 0.28
-    minReactionTime: 0.82
-    weightA_WideGap: 0.18
-    weightB_OffsetBricks: 0.42
-    weightC_ShortAndLong: 0.4
+    sideGapBias: 0.6
+    minReactionTime: 0.74
+    weightA_WideGap: 0.14
+    weightB_OffsetBricks: 0.38
+    weightC_ShortAndLong: 0.48
     weightD_MovingBricks: 0
     weightE_NarrowPassages: 0
     weightF_MovingAndDisappearing: 0
-  - score: 20
-    tier: 1
-    bandLabel: "EASY \xB7 NORMAL"
-    obstacleSpeedUnitsPerSec: 1.9
-    speedMultiplier: 0.9
-    safeGapPercent: 0.594
-    gateSpacing: 4.84
-    blueSquareChance: 0.72
-    heightVariationAmount: 0.55
-    brickDriftSpeed: 0
-    brickDriftAmplitude: 0
-    disappearingChance: 0
-    rotatingChance: 0
-    rotationSpeedDeg: 0
-    sideGapBias: 0.4
-    minReactionTime: 0.76
-    weightA_WideGap: 0.1
-    weightB_OffsetBricks: 0.4
-    weightC_ShortAndLong: 0.5
-    weightD_MovingBricks: 0
-    weightE_NarrowPassages: 0
-    weightF_MovingAndDisappearing: 0
-  - score: 21
+  - score: 16
     tier: 2
-    bandLabel: NORMAL
-    obstacleSpeedUnitsPerSec: 1.93
-    speedMultiplier: 0.905
-    safeGapPercent: 0.59
-    gateSpacing: 4.82
-    blueSquareChance: 0.6
-    heightVariationAmount: 0.65
-    brickDriftSpeed: 0.44
-    brickDriftAmplitude: 0.28
+    bandLabel: MEDIUM
+    obstacleSpeedUnitsPerSec: 1.95
+    speedMultiplier: 0.925
+    safeGapPercent: 0.412
+    gateSpacing: 4.45
+    blueSquareChance: 0
+    heightVariationAmount: 0.42
+    brickDriftSpeed: 0.42
+    brickDriftAmplitude: 0.22
     disappearingChance: 0
     rotatingChance: 0
     rotationSpeedDeg: 0
-    sideGapBias: 0.44
-    minReactionTime: 0.75
+    sideGapBias: 0.62
+    minReactionTime: 0.73
     weightA_WideGap: 0
     weightB_OffsetBricks: 0.24
     weightC_ShortAndLong: 0.34
     weightD_MovingBricks: 0.42
     weightE_NarrowPassages: 0
     weightF_MovingAndDisappearing: 0
-  - score: 40
+  - score: 30
     tier: 2
-    bandLabel: NORMAL
-    obstacleSpeedUnitsPerSec: 2.4
-    speedMultiplier: 0.985
-    safeGapPercent: 0.518
-    gateSpacing: 4.65
-    blueSquareChance: 0.58
-    heightVariationAmount: 0.9
-    brickDriftSpeed: 0.68
-    brickDriftAmplitude: 0.36
+    bandLabel: MEDIUM
+    obstacleSpeedUnitsPerSec: 2.34
+    speedMultiplier: 0.99
+    safeGapPercent: 0.384
+    gateSpacing: 4.38
+    blueSquareChance: 0
+    heightVariationAmount: 0.65
+    brickDriftSpeed: 0.66
+    brickDriftAmplitude: 0.3
     disappearingChance: 0
     rotatingChance: 0
     rotationSpeedDeg: 0
-    sideGapBias: 0.52
-    minReactionTime: 0.67
+    sideGapBias: 0.68
+    minReactionTime: 0.66
     weightA_WideGap: 0
-    weightB_OffsetBricks: 0.14
-    weightC_ShortAndLong: 0.34
+    weightB_OffsetBricks: 0.16
+    weightC_ShortAndLong: 0.32
     weightD_MovingBricks: 0.52
     weightE_NarrowPassages: 0
     weightF_MovingAndDisappearing: 0
-  - score: 41
+  - score: 31
     tier: 3
     bandLabel: HARD
-    obstacleSpeedUnitsPerSec: 2.43
-    speedMultiplier: 0.99
-    safeGapPercent: 0.514
-    gateSpacing: 4.64
-    blueSquareChance: 0.55
-    heightVariationAmount: 0.94
-    brickDriftSpeed: 0.72
-    brickDriftAmplitude: 0.38
+    obstacleSpeedUnitsPerSec: 2.37
+    speedMultiplier: 0.995
+    safeGapPercent: 0.382
+    gateSpacing: 4.37
+    blueSquareChance: 0
+    heightVariationAmount: 0.68
+    brickDriftSpeed: 0.68
+    brickDriftAmplitude: 0.31
     disappearingChance: 0
     rotatingChance: 0
     rotationSpeedDeg: 0
-    sideGapBias: 0.56
-    minReactionTime: 0.66
+    sideGapBias: 0.7
+    minReactionTime: 0.65
     weightA_WideGap: 0
     weightB_OffsetBricks: 0
     weightC_ShortAndLong: 0.22
@@ -177,18 +177,18 @@ MonoBehaviour:
     tier: 3
     bandLabel: HARD
     obstacleSpeedUnitsPerSec: 2.86
-    speedMultiplier: 1.065
-    safeGapPercent: 0.464
-    gateSpacing: 4.55
-    blueSquareChance: 0.55
-    heightVariationAmount: 1
-    brickDriftSpeed: 0.9
-    brickDriftAmplitude: 0.42
+    speedMultiplier: 1.07
+    safeGapPercent: 0.366
+    gateSpacing: 4.31
+    blueSquareChance: 0
+    heightVariationAmount: 0.85
+    brickDriftSpeed: 0.88
+    brickDriftAmplitude: 0.35
     disappearingChance: 0
     rotatingChance: 0
     rotationSpeedDeg: 0
-    sideGapBias: 0.64
-    minReactionTime: 0.6
+    sideGapBias: 0.74
+    minReactionTime: 0.59
     weightA_WideGap: 0
     weightB_OffsetBricks: 0
     weightC_ShortAndLong: 0.14
@@ -198,88 +198,88 @@ MonoBehaviour:
   - score: 61
     tier: 4
     bandLabel: VERY HARD
-    obstacleSpeedUnitsPerSec: 2.89
-    speedMultiplier: 1.07
-    safeGapPercent: 0.46
-    gateSpacing: 4.54
-    blueSquareChance: 0.55
-    heightVariationAmount: 1
-    brickDriftSpeed: 0.93
-    brickDriftAmplitude: 0.43
-    disappearingChance: 0.45
-    rotatingChance: 0.3
-    rotationSpeedDeg: 72
-    sideGapBias: 0.66
-    minReactionTime: 0.59
+    obstacleSpeedUnitsPerSec: 2.88
+    speedMultiplier: 1.075
+    safeGapPercent: 0.365
+    gateSpacing: 4.3
+    blueSquareChance: 0
+    heightVariationAmount: 0.86
+    brickDriftSpeed: 0.9
+    brickDriftAmplitude: 0.35
+    disappearingChance: 0
+    rotatingChance: 0
+    rotationSpeedDeg: 0
+    sideGapBias: 0.75
+    minReactionTime: 0.58
     weightA_WideGap: 0
     weightB_OffsetBricks: 0
-    weightC_ShortAndLong: 0.1
-    weightD_MovingBricks: 0.24
-    weightE_NarrowPassages: 0.3
-    weightF_MovingAndDisappearing: 0.36
+    weightC_ShortAndLong: 0.12
+    weightD_MovingBricks: 0.28
+    weightE_NarrowPassages: 0.34
+    weightF_MovingAndDisappearing: 0.26
   - score: 100
     tier: 4
     bandLabel: VERY HARD
-    obstacleSpeedUnitsPerSec: 3.4
-    speedMultiplier: 1.16
-    safeGapPercent: 0.405
-    gateSpacing: 4.48
-    blueSquareChance: 0.55
-    heightVariationAmount: 1
-    brickDriftSpeed: 1.1
-    brickDriftAmplitude: 0.46
-    disappearingChance: 0.54
-    rotatingChance: 0.42
-    rotationSpeedDeg: 88
-    sideGapBias: 0.72
+    obstacleSpeedUnitsPerSec: 3.28
+    speedMultiplier: 1.15
+    safeGapPercent: 0.358
+    gateSpacing: 4.27
+    blueSquareChance: 0
+    heightVariationAmount: 0.95
+    brickDriftSpeed: 1.02
+    brickDriftAmplitude: 0.37
+    disappearingChance: 0
+    rotatingChance: 0
+    rotationSpeedDeg: 0
+    sideGapBias: 0.78
     minReactionTime: 0.54
     weightA_WideGap: 0
     weightB_OffsetBricks: 0
     weightC_ShortAndLong: 0
-    weightD_MovingBricks: 0.2
-    weightE_NarrowPassages: 0.35
-    weightF_MovingAndDisappearing: 0.45
+    weightD_MovingBricks: 0.24
+    weightE_NarrowPassages: 0.38
+    weightF_MovingAndDisappearing: 0.38
   - score: 101
     tier: 5
     bandLabel: MASTER
-    obstacleSpeedUnitsPerSec: 3.43
-    speedMultiplier: 1.165
-    safeGapPercent: 0.403
-    gateSpacing: 4.47
-    blueSquareChance: 0.55
-    heightVariationAmount: 1
-    brickDriftSpeed: 1.12
-    brickDriftAmplitude: 0.46
-    disappearingChance: 0.55
-    rotatingChance: 0.45
-    rotationSpeedDeg: 92
-    sideGapBias: 0.74
+    obstacleSpeedUnitsPerSec: 3.3
+    speedMultiplier: 1.155
+    safeGapPercent: 0.357
+    gateSpacing: 4.26
+    blueSquareChance: 0
+    heightVariationAmount: 0.96
+    brickDriftSpeed: 1.04
+    brickDriftAmplitude: 0.37
+    disappearingChance: 0
+    rotatingChance: 0
+    rotationSpeedDeg: 0
+    sideGapBias: 0.78
     minReactionTime: 0.53
     weightA_WideGap: 0
     weightB_OffsetBricks: 0
     weightC_ShortAndLong: 0
-    weightD_MovingBricks: 0.2
-    weightE_NarrowPassages: 0.35
-    weightF_MovingAndDisappearing: 0.45
+    weightD_MovingBricks: 0.22
+    weightE_NarrowPassages: 0.38
+    weightF_MovingAndDisappearing: 0.4
   - score: 160
     tier: 5
     bandLabel: MASTER
-    obstacleSpeedUnitsPerSec: 3.68
-    speedMultiplier: 1.22
-    safeGapPercent: 0.38
-    gateSpacing: 4.45
-    blueSquareChance: 0.55
+    obstacleSpeedUnitsPerSec: 3.48
+    speedMultiplier: 1.2
+    safeGapPercent: 0.356
+    gateSpacing: 4.25
+    blueSquareChance: 0
     heightVariationAmount: 1
-    brickDriftSpeed: 1.2
-    brickDriftAmplitude: 0.46
-    disappearingChance: 0.58
-    rotatingChance: 0.5
-    rotationSpeedDeg: 98
-    sideGapBias: 0.78
+    brickDriftSpeed: 1.1
+    brickDriftAmplitude: 0.38
+    disappearingChance: 0
+    rotatingChance: 0
+    rotationSpeedDeg: 0
+    sideGapBias: 0.8
     minReactionTime: 0.52
     weightA_WideGap: 0
     weightB_OffsetBricks: 0
     weightC_ShortAndLong: 0
-    weightD_MovingBricks: 0.18
-    weightE_NarrowPassages: 0.37
-    weightF_MovingAndDisappearing: 0.45
+    weightD_MovingBricks: 0.2
+    weightE_NarrowPassages: 0.4
+    weightF_MovingAndDisappearing: 0.4

@@ -51,7 +51,12 @@ namespace AmazingBricks
                     if (gameManager.TutorialController != null)
                     {
                         if (gameManager.TutorialController.IsInstructionsVisible) gameManager.TutorialController.Continue();
-                        else gameManager.TutorialController.SimulateDirectionalTap(1);
+                        else
+                        {
+                            float firstTarget = TargetX(gameManager.PlayerController != null ? gameManager.PlayerController.transform.position.y : -3.2f,
+                                out _, out _, out _);
+                            gameManager.TutorialController.SimulateDirectionalTap(firstTarget < 0f ? -1 : 1);
+                        }
                     }
                     break;
 
@@ -88,21 +93,23 @@ namespace AmazingBricks
 
             // Below a gate and not lined up with its gap: hold off tapping unless we are about to drop off-screen.
             CameraFollow cam = gameManager.CameraFollow;
-            float floor = cam != null ? cam.CameraBottomY + 1.2f : pos.y - 3f;
-            bool nearBar = nextBarBottom - pos.y < 1.65f;
-            bool aligned = Mathf.Abs(pos.x - gapCenter) < Mathf.Max(0.25f, gapHalf - 0.55f);
+            float floor = cam != null ? cam.CameraBottomY + 1.35f : pos.y - 3f;
+            bool nearBar = nextBarBottom - pos.y < 1.85f;
+            bool aligned = Mathf.Abs(pos.x - gapCenter) < Mathf.Max(0.28f, gapHalf - 0.58f);
 
-            bool shouldTap = vel.y < 1.2f || pos.y < floor;
-            if (nearBar && !aligned && pos.y > floor) shouldTap = vel.y < -4.5f || (nextBarBottom - pos.y > 1.30f && vel.y < -2.0f);
+            bool shouldTap = vel.y < (noviceMode ? 0.4f : 0.8f) || pos.y < floor;
+            if (nearBar && !aligned && pos.y > floor) shouldTap = vel.y < -3.8f || (nextBarBottom - pos.y > 1.35f && vel.y < -2.0f);
             if (!shouldTap) return;
 
-            float wobble = noviceMode ? Mathf.Sin(_tapCounter * 1.7f) * 0.25f : 0f;
-            float dx = (targetX + wobble) - pos.x;
-            int dir = Mathf.Abs(dx) < (noviceMode ? 0.30f : 0.18f) ? -_lastDir : (dx < 0f ? -1 : 1);
+            // Always steer into the corridor / gap centre (never away into a bar edge).
+            float wobble = noviceMode ? Mathf.Sin(_tapCounter * 1.7f) * 0.14f : 0f;
+            float aimX = nearBar ? gapCenter : (targetX + wobble);
+            float dx = aimX - pos.x;
+            int dir = Mathf.Abs(dx) < 0.06f ? -_lastDir : (dx < 0f ? -1 : 1);
             _lastDir = dir;
             _tapCounter++;
             player.TriggerJump(dir);
-            _nextTapTime = Time.time + (noviceMode ? 0.24f : 0.12f);
+            _nextTapTime = Time.time + (noviceMode ? 0.20f : 0.12f);
         }
 
         private float TargetX(float y, out float nextBarBottom, out float gapHalf, out float gapCenter)

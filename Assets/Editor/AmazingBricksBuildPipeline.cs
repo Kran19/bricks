@@ -10,6 +10,30 @@ namespace AmazingBricks.Editor
     {
         private static readonly string[] BuildScenes = { "Assets/Scenes/AmazingBricks.unity" };
 
+        [MenuItem("Amazing Bricks/Build/Android APK (Playable)")]
+        public static void BuildAndroidPlayableApk()
+        {
+            EnsureScenePrepared();
+            AmazingBricksProjectSetup.ConfigureMobilePlayerSettings();
+
+            EditorUserBuildSettings.buildAppBundle = false;
+            EditorUserBuildSettings.development = false;
+
+            string outputDir = Path.GetFullPath("Builds/Android");
+            Directory.CreateDirectory(outputDir);
+            string outputPath = Path.Combine(outputDir, "AmazingBricks.apk");
+
+            BuildPlayerOptions options = new BuildPlayerOptions
+            {
+                scenes = BuildScenes,
+                locationPathName = outputPath,
+                target = BuildTarget.Android,
+                options = BuildOptions.None
+            };
+
+            ExecuteBuild(options, "Android Playable APK");
+        }
+
         [MenuItem("Amazing Bricks/Build/Android Development APK")]
         public static void BuildAndroidDevApk()
         {

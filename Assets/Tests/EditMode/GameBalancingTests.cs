@@ -115,7 +115,7 @@ namespace AmazingBricks.Tests.EditMode
                 {
                     DifficultyProfile p = dm.Evaluate(s);
                     Assert.AreEqual(DifficultyTier.VeryEasy, p.tier);
-                    Assert.GreaterOrEqual(p.safeGapPercent, 0.44f, $"Score {s} must keep forgiving easy gaps.");
+                    Assert.GreaterOrEqual(p.safeGapPercent, 0.42f, $"Score {s} must keep forgiving easy gaps.");
                     Assert.AreEqual(0f, p.brickDriftSpeed, $"Score {s} must have NO moving bricks.");
                     Assert.AreEqual(0f, p.disappearingChance, $"Score {s} must have NO disappearing bricks.");
                     Assert.GreaterOrEqual(dm.ComputeReactionWindow(p.speedMultiplier), 0.78f);

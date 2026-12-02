@@ -168,10 +168,10 @@ namespace AmazingBricks
             {
                 switch (_formationIndex)
                 {
-                    case 0: // Score 0: Short left + long right (left-center opening) + 2 vertically staggered squares
+                    case 0: // Score 0: Short left + long right (asymmetric left-center opening straddling x=0 for safe left/right first tap) + 2 staggered squares
                         family = BrickPatternFamily.TwoStaggeredSquares;
-                        gapWidth = Mathf.Clamp(baseGap, valCtx.minPassageWidth + 0.30f, 2.58f);
-                        passageX = ClampPassageCenter(-0.35f, gapWidth, halfW, minSideW);
+                        gapWidth = Mathf.Clamp(baseGap + 0.08f, valCtx.minPassageWidth + 0.34f, 2.66f);
+                        passageX = ClampPassageCenter(-0.18f, gapWidth, halfW, minSideW);
                         return;
                     case 1: // Score 1 (visible at top of Score 0!): Long left brick + right-side opening + staggered squares
                         family = BrickPatternFamily.LeftBrickRightOpening;
@@ -430,13 +430,14 @@ namespace AmazingBricks
             float actualGap = Mathf.Max(valCtx.minPassageWidth, rightInner - leftInner);
             float actualCenter = (leftInner + rightInner) * 0.5f;
 
-            // Optional subtle vertical offset on opposing horizontal bars in Mixed family at Medium+ (Score 16+).
+            // Optional subtle vertical offset on opposing horizontal bars in Mixed family at Medium+ (Score 16+),
+            // strictly bounded (<= 0.08u) so the combined bar band always clears cleanly in a single jump arc.
             float leftOffY = 0f;
             float rightOffY = 0f;
             if (family == BrickPatternFamily.MixedSquareAndHorizontal && score >= DifficultyConfig.ScoreNormalStart && Next01() < 0.45f)
             {
                 float sign = (_formationIndex % 2 == 0) ? 1f : -1f;
-                float off = Range(0.10f, 0.18f);
+                float off = Range(0.05f, 0.08f);
                 leftOffY = sign * off;
                 rightOffY = -sign * off;
             }
