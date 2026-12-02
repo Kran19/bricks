@@ -1,0 +1,160 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb47c4ad884c3074e8fca892cc4e348c, type: 3}
+  m_Name: UITheme
+  m_EditorClassIdentifier: AmazingBricks::AmazingBricks.UIThemeConfig
+  colors:
+  - token: 0
+    color: {r: 0.9882353, g: 0.9843137, b: 0.99215686, a: 1}
+  - token: 1
+    color: {r: 0.9607843, g: 0.94509804, b: 0.972549, a: 1}
+  - token: 2
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - token: 3
+    color: {r: 0.9254902, g: 0.9098039, b: 0.94509804, a: 1}
+  - token: 4
+    color: {r: 0.13725491, g: 0.12941177, b: 0.16078432, a: 1}
+  - token: 5
+    color: {r: 0.53333336, g: 0.5137255, b: 0.5686275, a: 1}
+  - token: 6
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - token: 7
+    color: {r: 0.78039217, g: 0.5764706, b: 0.76862746, a: 1}
+  - token: 8
+    color: {r: 0.6901961, g: 0.49019608, b: 0.6784314, a: 1}
+  - token: 9
+    color: {r: 0.7058824, g: 0.9411765, b: 0.8156863, a: 1}
+  - token: 10
+    color: {r: 0.56078434, g: 0.8666667, b: 0.7137255, a: 1}
+  - token: 11
+    color: {r: 0.9411765, g: 0.39215687, b: 0.38431373, a: 1}
+  - token: 12
+    color: {r: 0.8117647, g: 0.29411766, b: 0.2901961, a: 1}
+  - token: 13
+    color: {r: 0.47058824, g: 0.78431374, b: 0.39215687, a: 1}
+  - token: 14
+    color: {r: 0.3529412, g: 0.65882355, b: 0.2901961, a: 1}
+  - token: 15
+    color: {r: 0.47843137, g: 0.60784316, b: 0.9607843, a: 1}
+  - token: 16
+    color: {r: 0.3529412, g: 0.47843137, b: 0.84705883, a: 1}
+  - token: 17
+    color: {r: 0.36862746, g: 0.7607843, b: 0.9490196, a: 1}
+  - token: 18
+    color: {r: 0.23137255, g: 0.62352943, b: 0.81960785, a: 1}
+  - token: 19
+    color: {r: 0.96862745, g: 0.7254902, b: 0.15686275, a: 1}
+  - token: 20
+    color: {r: 0.84313726, g: 0.5882353, b: 0.101960786, a: 1}
+  - token: 21
+    color: {r: 0.8627451, g: 0.84705883, b: 0.8862745, a: 1}
+  - token: 22
+    color: {r: 0.7607843, g: 0.7411765, b: 0.7921569, a: 1}
+  - token: 23
+    color: {r: 0.9882353, g: 0.9843137, b: 0.99215686, a: 0.82}
+  - token: 24
+    color: {r: 0.16470589, g: 0.13333334, b: 0.21960784, a: 1}
+  - token: 25
+    color: {r: 0.13725491, g: 0.12941177, b: 0.16078432, a: 1}
+  - token: 26
+    color: {r: 0.8627451, g: 0.8392157, b: 0.8901961, a: 1}
+  fontWeights:
+  - {fileID: 11400000, guid: c05a5e479bcbfd542b4a2a9c41a266d2, type: 2}
+  - {fileID: 11400000, guid: 81f56c31f13b00345b5c5e111f3d751e, type: 2}
+  - {fileID: 11400000, guid: 47ff271cb3712354abfbac0567772edc, type: 2}
+  - {fileID: 11400000, guid: 31b43953fbad2c84ca1b3fc248e1d6ef, type: 2}
+  - {fileID: 11400000, guid: e82e24c874057ec479a9172953952572, type: 2}
+  - {fileID: 11400000, guid: 466ecb2359961924fae04fe6e10601af, type: 2}
+  textStyles:
+  - token: 0
+    weight: 0
+    size: 128
+    characterSpacing: 2
+    uppercase: 1
+  - token: 1
+    weight: 2
+    size: 76
+    characterSpacing: 6
+    uppercase: 1
+  - token: 2
+    weight: 5
+    size: 168
+    characterSpacing: -2
+    uppercase: 0
+  - token: 3
+    weight: 4
+    size: 92
+    characterSpacing: -1
+    uppercase: 0
+  - token: 4
+    weight: 5
+    size: 136
+    characterSpacing: -2
+    uppercase: 0
+  - token: 5
+    weight: 2
+    size: 38
+    characterSpacing: 0
+    uppercase: 0
+  - token: 6
+    weight: 3
+    size: 26
+    characterSpacing: 14
+    uppercase: 1
+  - token: 7
+    weight: 4
+    size: 46
+    characterSpacing: 6
+    uppercase: 1
+  - token: 8
+    weight: 4
+    size: 34
+    characterSpacing: 6
+    uppercase: 1
+  - token: 9
+    weight: 3
+    size: 24
+    characterSpacing: 10
+    uppercase: 1
+  - token: 10
+    weight: 5
+    size: 28
+    characterSpacing: 10
+    uppercase: 1
+  spaceXS: 8
+  spaceS: 16
+  spaceM: 24
+  spaceL: 32
+  spaceXL: 48
+  spaceXXL: 64
+  metrics:
+    primaryButtonSize: {x: 600, y: 136}
+    secondaryButtonSize: {x: 300, y: 112}
+    iconButtonSize: 120
+    primaryLedgeDepth: 10
+    secondaryLedgeDepth: 8
+    cardRadius: 40
+    buttonRadius: 64
+    primaryIconSize: 46
+    secondaryIconSize: 36
+    iconButtonGlyphSize: 52
+    contentSpacing: 18
+  motion:
+    panelFade: 0.24
+    panelStagger: 0.06
+    panelElementDuration: 0.36
+    buttonSpring: 20
+    scorePop: 0.22
+    countUpMin: 0.45
+    countUpMax: 1.1
+    medalReveal: 0.55
+    gameOverEntranceDelay: 0.4

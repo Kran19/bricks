@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c3be3fcefa5183489ce7563607a06d8, type: 3}
+  m_Name: BrickPatternConfig
+  m_EditorClassIdentifier: AmazingBricks::AmazingBricks.BrickPatternConfig
+  gridColumns: 8
+  gridRowsPerFormation: 3
+  playfieldWidth: 5.625
+  horizontalBrickThickness: 0.5
+  smallSquareSize: 0.42
+  minHorizontalWidthColumns: 2
+  maxHorizontalWidthColumns: 5
+  colliderInset: 0.04
+  pastelPurple: {r: 0.78, g: 0.576, b: 0.769, a: 1}
+  pastelMint: {r: 0.706, g: 0.941, b: 0.816, a: 1}
+  pastelBlue: {r: 0.541, g: 0.706, b: 0.973, a: 1}
+  formationsPerTheme: 2
+  minSafePassageWidth: 2
+  safetyMargin: 0.14
+  maxPathSlope: 0.68
+  minVerticalClearance: 0.78
+  minReactionTime: 0.52
+  maxObstacleLinearSpeed: 0.9
+  levelRules:
+  - label: "Level 1 \xB7 Easy Staggered"
+    minScore: 0
+    minPassageFraction: 0.62
+    maxPassageFraction: 0.72
+    verticalSpacing: 5.1
+    allowSmallSquares: 0
+    allowDualSquares: 0
+    allowCenterBricks: 0
+    allowAlternatingWidths: 0
+    allowMovingSquares: 0
+    allowMovingRectangles: 0
+    allowDisappearing: 0
+  - label: "Level 2\u20133 \xB7 Squares Introduced"
+    minScore: 3
+    minPassageFraction: 0.58
+    maxPassageFraction: 0.68
+    verticalSpacing: 5
+    allowSmallSquares: 1
+    allowDualSquares: 0
+    allowCenterBricks: 1
+    allowAlternatingWidths: 0
+    allowMovingSquares: 0
+    allowMovingRectangles: 0
+    allowDisappearing: 0
+  - label: "Level 4\u20136 \xB7 Alternating Widths"
+    minScore: 7
+    minPassageFraction: 0.54
+    maxPassageFraction: 0.64
+    verticalSpacing: 4.9
+    allowSmallSquares: 1
+    allowDualSquares: 0
+    allowCenterBricks: 1
+    allowAlternatingWidths: 1
+    allowMovingSquares: 0
+    allowMovingRectangles: 0
+    allowDisappearing: 0
+  - label: "Level 7\u201310 \xB7 Combined Formations"
+    minScore: 15
+    minPassageFraction: 0.48
+    maxPassageFraction: 0.58
+    verticalSpacing: 4.74
+    allowSmallSquares: 1
+    allowDualSquares: 1
+    allowCenterBricks: 1
+    allowAlternatingWidths: 1
+    allowMovingSquares: 0
+    allowMovingRectangles: 0
+    allowDisappearing: 0
+  - label: "Level 11+ \xB7 Progressive Challenge"
+    minScore: 25
+    minPassageFraction: 0.38
+    maxPassageFraction: 0.52
+    verticalSpacing: 4.55
+    allowSmallSquares: 1
+    allowDualSquares: 1
+    allowCenterBricks: 1
+    allowAlternatingWidths: 1
+    allowMovingSquares: 1
+    allowMovingRectangles: 1
+    allowDisappearing: 1

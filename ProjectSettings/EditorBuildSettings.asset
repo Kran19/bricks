@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/AmazingBricks.unity
+    guid: 0fb1720a47b34d3428954a07d2d9813f
+  - enabled: 0
+    path: Assets/Scenes/MainMenu.unity
+    guid: 7dbf0c0bd8647b043b11f80f74cf4414
+  - enabled: 0
+    path: Assets/Scenes/Tutorial.unity
+    guid: daee99b13378db44289aaf966d06d746
+  - enabled: 0
+    path: Assets/Scenes/Gameplay.unity
+    guid: 2b3a89e9f4e56ff458385b5cd7eb4fb4
+  - enabled: 0
+    path: Assets/Scenes/Pause.unity
+    guid: 7888dbf1e506a13479aac7052a77b550
+  - enabled: 0
+    path: Assets/Scenes/GameOver.unity
+    guid: fd543fc87a9bcf544b867e5404e45468
+  - enabled: 0
+    path: Assets/Scenes/Settings.unity
+    guid: 03b27111732ba68448dd6892d17bd2c7
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0

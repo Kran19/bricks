@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 849fa891c5c82ec4791ad6c41f6a4e44, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: AmazingBricks::AmazingBricks.GameConfig
+  backgroundColor: {r: 1, g: 1, b: 1, a: 1}
+  cardSurfaceColor: {r: 1, g: 1, b: 1, a: 1}
+  cardBorderColor: {r: 0.898, g: 0.886, b: 0.929, a: 1}
+  playerColor: {r: 0.137, g: 0.129, b: 0.161, a: 1}
+  pastelPurpleColor: {r: 0.78, g: 0.576, b: 0.769, a: 1}
+  lightMintGreenColor: {r: 0.706, g: 0.941, b: 0.816, a: 1}
+  smallBlueBrickColor: {r: 0.541, g: 0.706, b: 0.973, a: 1}
+  playButtonColor: {r: 0.471, g: 0.784, b: 0.392, a: 1}
+  playButtonShadowColor: {r: 0.333, g: 0.643, b: 0.267, a: 1}
+  rateButtonColor: {r: 0.933, g: 0.424, b: 0.231, a: 1}
+  rateButtonShadowColor: {r: 0.788, g: 0.302, b: 0.133, a: 1}
+  homeButtonColor: {r: 0.478, g: 0.608, b: 0.961, a: 1}
+  homeButtonShadowColor: {r: 0.345, g: 0.475, b: 0.824, a: 1}
+  shareButtonColor: {r: 0.369, g: 0.761, b: 0.949, a: 1}
+  shareButtonShadowColor: {r: 0.239, g: 0.616, b: 0.808, a: 1}
+  newBestBadgeColor: {r: 0.969, g: 0.725, b: 0.157, a: 1}
+  redAccentColor: {r: 0.929, g: 0.369, b: 0.329, a: 1}
+  primaryTextColor: {r: 0.137, g: 0.129, b: 0.161, a: 1}
+  subtleTextColor: {r: 0.478, g: 0.459, b: 0.529, a: 1}
+  playfieldWidth: 5.625
+  baseOrthographicSize: 5
+  cameraFollowOffsetY: 1.4
+  cameraSmoothTime: 0.14
+  fallOutBottomMargin: 0.65
+  playerSquareSize: 0.42
+  playerColliderScale: 0.78
+  jumpVerticalVelocity: 8.4
+  jumpHorizontalVelocity: 3.35
+  gravityScale: 2.95
+  maxFallSpeed: 13.5
+  playerStartPosition: {x: 0, y: -0.35}
+  firstGateY: 2.05
+  gateBarHeight: 0.5
+  smallBrickSize: 0.42
+  brickColliderInset: 0.04
+  baseVerticalGateSpacing: 5.1
+  minVerticalGateSpacing: 4.45
+  baseGapWidth: 3.82
+  minGapWidth: 2
+  minSideBarWidth: 0.48
+  minSpawnClearanceAbovePlayer: 2.25
+  gatesPerColorTheme: 2
+  spawnAheadBuffer: 12
+  despawnBelowBuffer: 7.5
+  maxDifficultyScore: 40
+  movingBrickUnlockScore: 12
+  maxSmallBrickDriftSpeed: 1.05
+  smallBrickDriftAmplitude: 0.55
+  corridorTolerance: 0.52
+  maxPathSlope: 0.68
+  onboardingOpenGates: 0
+  minReactionTime: 0.52
+  fastTapInterval: 0.12
+  obstacleSeed: 0
+  minInputInterval: 0.045
+  obstaclePoolPrewarm: 10
+  targetFrameRate: 60
+  hapticsDefaultEnabled: 1
+  sfxVolume: 0.85
+  musicVolume: 0.32
+  jumpPitchVariation: 0.06
+  hapticScoreMs: 12
+  hapticCollisionMs: 45
+  hapticRecordMs: 25
+  tutorialCompletionScore: 3
+  showReadyTutorialBeforeFirstTap: 1
+  rewardThresholds:
+  - medalType: 1
+    minScore: 5
+    displayName: Bronze
+  - medalType: 2
+    minScore: 10
+    displayName: Silver
+  - medalType: 3
+    minScore: 15
+    displayName: Gold
+  - medalType: 4
+    minScore: 30
+    displayName: Platinum
+  androidStoreUrl: https://play.google.com/store/apps/details?id=com.amazingbricks.game
+  iosStoreUrl: https://apps.apple.com/app/amazing-bricks
