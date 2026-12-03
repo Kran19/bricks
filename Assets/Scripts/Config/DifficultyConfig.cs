@@ -143,7 +143,7 @@ namespace AmazingBricks
     /// Score 0–5 Easy → Score 6–15 Easy-Medium → Score 16–30 Medium → Score 31+ Gradual Escalation (Hard / Very Hard / Master).
     /// Smoothly eases parameters while enforcing guaranteed minimum safe passage and reaction-time floors.
     /// </summary>
-    [CreateAssetMenu(fileName = "DifficultyConfig", menuName = "Amazing Bricks/Difficulty Config")]
+    [CreateAssetMenu(fileName = "DifficultyConfig", menuName = "Brick Rush/Difficulty Config")]
     public class DifficultyConfig : ScriptableObject
     {
         public const string ResourcePath = "DifficultyConfig";

@@ -11,7 +11,7 @@ namespace AmazingBricks.Editor
     public static class AmazingBricksThemeAutoApply
     {
         private const string ThemeVersionPrefKey = "AmazingBricks_ModernPastelUI_Version";
-        private const int TargetThemeVersion = 12;
+        private const int TargetThemeVersion = 14;
 
         static AmazingBricksThemeAutoApply()
         {

@@ -166,6 +166,7 @@ namespace AmazingBricks.Editor
             t.alignment = align;
             t.textWrappingMode = TextWrappingModes.NoWrap;
             t.overflowMode = TextOverflowModes.Overflow;
+            t.extraPadding = true;
             t.raycastTarget = false;
             t.richText = false;
             go.AddComponent<ThemedText>().Configure(Theme, style, color, bindColor);
@@ -204,12 +205,21 @@ namespace AmazingBricks.Editor
             return bg;
         }
 
-        public static Image Shadow(Transform parent, float spread = 48f, float drop = 14f, float alpha = 0.8f)
+        public static Image Shadow(Transform parent, float spread = 34f, float drop = 10f, float alpha = 0.85f)
         {
             Image sh = Sliced("Shadow", parent, Art.softCardShadow, ColorToken.Surface, alpha, false);
             sh.color = new Color(1f, 1f, 1f, alpha);
             Stretch(sh.rectTransform, -spread, -spread - drop, -spread, -spread + drop);
             return sh;
+        }
+
+        /// <summary>Crisp hairline pill rim behind light pills so white chips pop sharply against white backgrounds.</summary>
+        public static Image PillBorder(Transform parent, float height, float stroke = 3f)
+        {
+            Image border = Sliced("Border", parent, Art.badgePill, ColorToken.Hairline, 1f, true);
+            Stretch(border.rectTransform, -stroke, -stroke, -stroke, -stroke);
+            border.pixelsPerUnitMultiplier = 96f / Mathf.Max(1f, height + stroke * 2f);
+            return border;
         }
 
         /// <summary>Two-tone purple / mint capsule accent, the signature divider of the design system.</summary>
@@ -264,7 +274,7 @@ namespace AmazingBricks.Editor
             hit.color = new Color(1f, 1f, 1f, 0f);
             hit.raycastTarget = true;
 
-            Image shadow = Shadow(root.transform, 44f, depth + 10f);
+            Image shadow = Shadow(root.transform, 32f, depth + 6f, 0.82f);
 
             float faceHeight = size.y - depth;
             Image ledgeImg = Sliced("Ledge", root.transform, Art.tactilePillShadow, ledge, 1f, false);
@@ -370,15 +380,15 @@ namespace AmazingBricks.Editor
             RectTransform r = Rect(root);
             r.sizeDelta = size;
 
-            Shadow(root.transform, 48f, 16f, 0.9f);
+            Shadow(root.transform, 38f, 12f, 0.9f);
             Image surface = Sliced("Surface", root.transform, Art.softCardSurface, ColorToken.Surface);
             Stretch(surface.rectTransform);
 
-            RectTransform accents = AccentPair(root.transform, "Accents", 0f, 10f);
+            RectTransform accents = AccentPair(root.transform, "Accents", 0f, 12f);
             accents.anchorMin = new Vector2(0f, 1f);
             accents.anchorMax = new Vector2(1f, 1f);
             accents.pivot = new Vector2(0.5f, 1f);
-            accents.offsetMin = new Vector2(48f, -38f);
+            accents.offsetMin = new Vector2(48f, -40f);
             accents.offsetMax = new Vector2(-48f, -28f);
 
             labelText = Text("Label", root.transform, label, TextStyleToken.Label, ColorToken.TextSecondary);
@@ -428,6 +438,7 @@ namespace AmazingBricks.Editor
             RectTransform r = Rect(root);
             r.sizeDelta = new Vector2(300f, 66f);
 
+            Shadow(root.transform, 24f, 6f, 0.72f);
             Image ledge = Sliced("Ledge", root.transform, Art.badgePill, ColorToken.RewardShade);
             Stretch(ledge.rectTransform, 0f, -6f, 0f, 6f);
             ledge.pixelsPerUnitMultiplier = 96f / 66f;
@@ -524,7 +535,7 @@ namespace AmazingBricks.Editor
                 float u = 1f - t;
                 Vector2 pt = u * u * p0 + 2f * u * t * p1 + t * t * p2;
                 float size = Mathf.Lerp(minSize, maxSize, Mathf.Sin(t * Mathf.PI));
-                Image dot = Img($"{prefix}{i:00}", parent, Art.dot, color, 0.32f, false);
+                Image dot = Img($"{prefix}{i:00}", parent, Art.dot, color, 0.48f, false);
                 Place(dot.rectTransform, new Vector2(0.5f, 0.5f), pt, Vector2.one * size);
                 dots[i] = dot;
             }

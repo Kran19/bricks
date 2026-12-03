@@ -28,7 +28,7 @@ namespace AmazingBricks
     /// dark muted purple minimalist flat rectangular bars &amp; small squares, calibrated proportions,
     /// safe-passage fairness guards, and continuous per-score progression (0, 1, 2, 3, ...).
     /// </summary>
-    [CreateAssetMenu(fileName = "BrickPatternConfig", menuName = "Amazing Bricks/Brick Pattern Config")]
+    [CreateAssetMenu(fileName = "BrickPatternConfig", menuName = "Brick Rush/Brick Pattern Config")]
     public class BrickPatternConfig : ScriptableObject
     {
         public const string ResourcePath = "BrickPatternConfig";

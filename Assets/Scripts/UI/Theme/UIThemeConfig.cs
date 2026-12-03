@@ -129,7 +129,7 @@ namespace AmazingBricks
         public float gameOverEntranceDelay;
     }
 
-    [CreateAssetMenu(fileName = "UITheme", menuName = "Amazing Bricks/UI Theme")]
+    [CreateAssetMenu(fileName = "UITheme", menuName = "Brick Rush/UI Theme")]
     public class UIThemeConfig : ScriptableObject
     {
         public const string ResourcePath = "UITheme";
@@ -295,30 +295,30 @@ namespace AmazingBricks
                 new ColorTokenEntry(ColorToken.Background, "#FCFBFD"),
                 new ColorTokenEntry(ColorToken.BackgroundSecondary, "#F5F1F8"),
                 new ColorTokenEntry(ColorToken.Surface, "#FFFFFF"),
-                new ColorTokenEntry(ColorToken.Hairline, "#ECE8F1"),
+                new ColorTokenEntry(ColorToken.Hairline, "#DDD6E8"),
                 new ColorTokenEntry(ColorToken.TextPrimary, "#232129"),
                 new ColorTokenEntry(ColorToken.TextSecondary, "#888391"),
                 new ColorTokenEntry(ColorToken.TextOnAction, "#FFFFFF"),
                 new ColorTokenEntry(ColorToken.BrickPurple, "#C793C4"),
-                new ColorTokenEntry(ColorToken.BrickPurpleDeep, "#B07DAD"),
+                new ColorTokenEntry(ColorToken.BrickPurpleDeep, "#A56DA2"),
                 new ColorTokenEntry(ColorToken.BrickMint, "#B4F0D0"),
-                new ColorTokenEntry(ColorToken.BrickMintDeep, "#8FDDB6"),
+                new ColorTokenEntry(ColorToken.BrickMintDeep, "#6CCFA0"),
                 new ColorTokenEntry(ColorToken.Coral, "#F06462"),
-                new ColorTokenEntry(ColorToken.CoralShade, "#CF4B4A"),
+                new ColorTokenEntry(ColorToken.CoralShade, "#C83F3E"),
                 new ColorTokenEntry(ColorToken.ActionPrimary, "#78C864"),
-                new ColorTokenEntry(ColorToken.ActionPrimaryShade, "#5AA84A"),
+                new ColorTokenEntry(ColorToken.ActionPrimaryShade, "#4D9E3B"),
                 new ColorTokenEntry(ColorToken.ActionSecondary, "#7A9BF5"),
-                new ColorTokenEntry(ColorToken.ActionSecondaryShade, "#5A7AD8"),
+                new ColorTokenEntry(ColorToken.ActionSecondaryShade, "#4E6ED1"),
                 new ColorTokenEntry(ColorToken.ActionShare, "#5EC2F2"),
-                new ColorTokenEntry(ColorToken.ActionShareShade, "#3B9FD1"),
+                new ColorTokenEntry(ColorToken.ActionShareShade, "#2E92C9"),
                 new ColorTokenEntry(ColorToken.Reward, "#F7B928"),
-                new ColorTokenEntry(ColorToken.RewardShade, "#D7961A"),
-                new ColorTokenEntry(ColorToken.Disabled, "#DCD8E2"),
-                new ColorTokenEntry(ColorToken.DisabledShade, "#C2BDCA"),
-                new ColorTokenEntry(ColorToken.Scrim, "#FCFBFD", 0.82f),
+                new ColorTokenEntry(ColorToken.RewardShade, "#CF8B11"),
+                new ColorTokenEntry(ColorToken.Disabled, "#E4DFEC"),
+                new ColorTokenEntry(ColorToken.DisabledShade, "#C7C0D4"),
+                new ColorTokenEntry(ColorToken.Scrim, "#1B1726", 0.56f),
                 new ColorTokenEntry(ColorToken.Shadow, "#2A2238"),
                 new ColorTokenEntry(ColorToken.PlayerInk, "#232129"),
-                new ColorTokenEntry(ColorToken.SurfaceShade, "#DCD6E3")
+                new ColorTokenEntry(ColorToken.SurfaceShade, "#C8C0D6")
             };
         }
 
@@ -327,16 +327,16 @@ namespace AmazingBricks
             return new[]
             {
                 new TextStyleEntry(TextStyleToken.Display, FontWeightToken.Light, 128f, 2f, true),
-                new TextStyleEntry(TextStyleToken.ScreenTitle, FontWeightToken.Medium, 76f, 6f, true),
-                new TextStyleEntry(TextStyleToken.ScoreHero, FontWeightToken.ExtraBold, 168f, -2f, false),
-                new TextStyleEntry(TextStyleToken.Score, FontWeightToken.Bold, 92f, -1f, false),
-                new TextStyleEntry(TextStyleToken.HudScore, FontWeightToken.ExtraBold, 136f, -2f, false),
-                new TextStyleEntry(TextStyleToken.Body, FontWeightToken.Medium, 38f, 0f, false),
-                new TextStyleEntry(TextStyleToken.Label, FontWeightToken.SemiBold, 26f, 14f, true),
-                new TextStyleEntry(TextStyleToken.Button, FontWeightToken.Bold, 46f, 6f, true),
-                new TextStyleEntry(TextStyleToken.ButtonSmall, FontWeightToken.Bold, 34f, 6f, true),
-                new TextStyleEntry(TextStyleToken.Caption, FontWeightToken.SemiBold, 24f, 10f, true),
-                new TextStyleEntry(TextStyleToken.Badge, FontWeightToken.ExtraBold, 28f, 10f, true)
+                new TextStyleEntry(TextStyleToken.ScreenTitle, FontWeightToken.Bold, 80f, 5f, true),
+                new TextStyleEntry(TextStyleToken.ScoreHero, FontWeightToken.ExtraBold, 176f, -2f, false),
+                new TextStyleEntry(TextStyleToken.Score, FontWeightToken.ExtraBold, 96f, -1f, false),
+                new TextStyleEntry(TextStyleToken.HudScore, FontWeightToken.ExtraBold, 144f, -2f, false),
+                new TextStyleEntry(TextStyleToken.Body, FontWeightToken.SemiBold, 40f, 0f, false),
+                new TextStyleEntry(TextStyleToken.Label, FontWeightToken.Bold, 27f, 12f, true),
+                new TextStyleEntry(TextStyleToken.Button, FontWeightToken.ExtraBold, 48f, 5f, true),
+                new TextStyleEntry(TextStyleToken.ButtonSmall, FontWeightToken.ExtraBold, 36f, 5f, true),
+                new TextStyleEntry(TextStyleToken.Caption, FontWeightToken.Bold, 25f, 8f, true),
+                new TextStyleEntry(TextStyleToken.Badge, FontWeightToken.ExtraBold, 28f, 8f, true)
             };
         }
 
@@ -344,16 +344,16 @@ namespace AmazingBricks
         {
             return new ComponentMetrics
             {
-                primaryButtonSize = new Vector2(600f, 136f),
-                secondaryButtonSize = new Vector2(300f, 112f),
+                primaryButtonSize = new Vector2(600f, 138f),
+                secondaryButtonSize = new Vector2(300f, 114f),
                 iconButtonSize = 120f,
-                primaryLedgeDepth = 10f,
-                secondaryLedgeDepth = 8f,
+                primaryLedgeDepth = 12f,
+                secondaryLedgeDepth = 10f,
                 cardRadius = 40f,
                 buttonRadius = 64f,
-                primaryIconSize = 46f,
-                secondaryIconSize = 36f,
-                iconButtonGlyphSize = 52f,
+                primaryIconSize = 48f,
+                secondaryIconSize = 38f,
+                iconButtonGlyphSize = 54f,
                 contentSpacing = 18f
             };
         }

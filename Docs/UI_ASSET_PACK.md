@@ -1,10 +1,10 @@
-# Amazing Bricks — UI Asset Pack Manifest (v4)
+# Amazing Bricks — UI Asset Pack Manifest (v5 HD)
 
-Every visual asset is original vector artwork. Each PNG is rasterised 1:1 from its SVG master in `Assets/Art/Vectors/` (46 PNG + 46 SVG). PNGs have transparent backgrounds, except the opaque store icon `AppIcon_1024` and `AppIcon_Background`.
+Every visual asset is original vector artwork. Each PNG is rasterised natively at 2×–2.67× Ultra-HD from its SVG master in `Assets/Art/Vectors/` (50 PNG + 50 SVG). PNGs have transparent backgrounds, except the opaque store icon `AppIcon_1024` and `AppIcon_Background`.
 
-**Import settings** (applied automatically by *Amazing Bricks › Setup Complete Project*): Sprite (Single), Full Rect mesh, Clamp, no mipmaps, uncompressed, Bilinear (`WhiteSquare`: Point). App icons import as Default textures with mipmaps.
+**Import settings** (applied automatically by *Amazing Bricks › Setup Complete Project*): Sprite (Single), Full Rect mesh, Clamp, no mipmaps, `ignoreMipmapLimit = true`, `anisoLevel = 4`, uncompressed `RGBA32` on Desktop/Android/iOS (`ASTC_4x4` only on 4K brand lockups), Bilinear (`WhiteSquare`: Point). App icons import as Default textures with mipmaps.
 
-**PPU notes:** obstacle bricks use 384 PPU so 9-sliced world bricks (0.62-unit bars) keep crisp bevels. UI images that use the bricks set `pixelsPerUnitMultiplier = 0.45`. Capsule sprites set `pixelsPerUnitMultiplier = textureHeight / rectHeight`.
+**PPU notes:** UI sprites import at 200 PPU (2× Retina density with 2× 9-slice borders) so layout metrics stay identical while doubling sharpness. Obstacle bricks use 768 PPU (512×512) so 9-sliced world bricks keep crisp bevels. UI images that use the bricks set `pixelsPerUnitMultiplier = 0.45`. Capsule sprites set `pixelsPerUnitMultiplier = baseHeight / rectHeight`.
 ## Art
 
 ### UI
@@ -79,7 +79,7 @@ Every visual asset is original vector artwork. Each PNG is rasterised 1:1 from i
 | File | Purpose |
 |---|---|
 | `Fonts/Manrope/Manrope-{Light,Regular,Medium,SemiBold,Bold,ExtraBold}.ttf` | Source fonts (SIL Open Font License, `OFL.txt`) |
-| `Fonts/Manrope/SDF/Manrope-{weight} SDF.asset` | TMP dynamic SDF font assets (SDFAA, 90 pt, 1024² atlas) |
+| `Fonts/Manrope/SDF/Manrope-{weight} SDF.asset` | TMP dynamic SDF font assets (SDFAA, 128 pt, 2048² atlas, `_Sharpness = 0.28`) |
 
 ### Theme and configuration
 

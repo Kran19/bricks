@@ -32,7 +32,7 @@ namespace AmazingBricks.Editor
 
         public const string OutputDir = "Builds/Verification";
 
-        [MenuItem("Amazing Bricks/Capture Visual Verification Screenshots", priority = 20)]
+        [MenuItem("Brick Rush/Capture Visual Verification Screenshots", priority = 20)]
         public static void CaptureAllMenu()
         {
             List<string> files = CaptureAll();

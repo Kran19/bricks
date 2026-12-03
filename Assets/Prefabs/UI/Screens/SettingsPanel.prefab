@@ -1009,7 +1009,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "AMAZING BRICKS \xB7 v1.0.0"
+  m_text: "BRICK RUSH \xB7 v1.0.0"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 31b43953fbad2c84ca1b3fc248e1d6ef, type: 2}
   m_sharedMaterial: {fileID: -5094742798874649571, guid: 31b43953fbad2c84ca1b3fc248e1d6ef, type: 2}

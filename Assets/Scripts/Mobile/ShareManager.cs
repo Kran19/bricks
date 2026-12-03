@@ -17,10 +17,10 @@ namespace AmazingBricks
         {
             if (bestScore > currentScore)
             {
-                return $"I scored {currentScore} (Best: {bestScore}) in AMAZING BRICKS! Can you beat it?";
+                return $"I scored {currentScore} (Best: {bestScore}) in Brick Rush! Can you beat it?";
             }
 
-            return $"I scored {currentScore} in AMAZING BRICKS! Can you beat my score?";
+            return $"I scored {currentScore} in Brick Rush! Can you beat my score?";
         }
 
         public void ShareScore(int currentScore, int bestScore)
@@ -28,9 +28,9 @@ namespace AmazingBricks
             string message = BuildShareMessage(currentScore, bestScore);
 
 #if UNITY_ANDROID && !UNITY_EDITOR
-            ShareOnAndroid("AMAZING BRICKS", message);
+            ShareOnAndroid("Brick Rush", message);
 #elif UNITY_IOS && !UNITY_EDITOR
-            ShareOnIOS("AMAZING BRICKS", message);
+            ShareOnIOS("Brick Rush", message);
 #else
             GUIUtility.systemCopyBuffer = message;
             Debug.Log($"[ShareManager] Share text copied to clipboard: {message}");

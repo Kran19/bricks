@@ -10,7 +10,7 @@ namespace AmazingBricks.Editor
     {
         private static readonly string[] BuildScenes = { "Assets/Scenes/AmazingBricks.unity" };
 
-        [MenuItem("Amazing Bricks/Build/Android APK (Playable)")]
+        [MenuItem("Brick Rush/Build/Android APK (Playable)")]
         public static void BuildAndroidPlayableApk()
         {
             EnsureScenePrepared();
@@ -21,7 +21,7 @@ namespace AmazingBricks.Editor
 
             string outputDir = Path.GetFullPath("Builds/Android");
             Directory.CreateDirectory(outputDir);
-            string outputPath = Path.Combine(outputDir, "AmazingBricks.apk");
+            string outputPath = Path.Combine(outputDir, "BrickRush.apk");
 
             BuildPlayerOptions options = new BuildPlayerOptions
             {
@@ -34,7 +34,7 @@ namespace AmazingBricks.Editor
             ExecuteBuild(options, "Android Playable APK");
         }
 
-        [MenuItem("Amazing Bricks/Build/Android Development APK")]
+        [MenuItem("Brick Rush/Build/Android Development APK")]
         public static void BuildAndroidDevApk()
         {
             EnsureScenePrepared();
@@ -45,7 +45,7 @@ namespace AmazingBricks.Editor
 
             string outputDir = Path.GetFullPath("Builds/Android");
             Directory.CreateDirectory(outputDir);
-            string outputPath = Path.Combine(outputDir, "AmazingBricks-Dev.apk");
+            string outputPath = Path.Combine(outputDir, "BrickRush-Dev.apk");
 
             BuildPlayerOptions options = new BuildPlayerOptions
             {
@@ -58,7 +58,7 @@ namespace AmazingBricks.Editor
             ExecuteBuild(options, "Android Development APK");
         }
 
-        [MenuItem("Amazing Bricks/Build/Android Release AAB")]
+        [MenuItem("Brick Rush/Build/Android Release AAB")]
         public static void BuildAndroidReleaseAab()
         {
             EnsureScenePrepared();
@@ -69,7 +69,7 @@ namespace AmazingBricks.Editor
 
             string outputDir = Path.GetFullPath("Builds/Android");
             Directory.CreateDirectory(outputDir);
-            string outputPath = Path.Combine(outputDir, "AmazingBricks-Release.aab");
+            string outputPath = Path.Combine(outputDir, "BrickRush-Release.aab");
 
             BuildPlayerOptions options = new BuildPlayerOptions
             {
@@ -82,13 +82,13 @@ namespace AmazingBricks.Editor
             ExecuteBuild(options, "Android Release AAB");
         }
 
-        [MenuItem("Amazing Bricks/Build/iOS Xcode Project")]
+        [MenuItem("Brick Rush/Build/iOS Xcode Project")]
         public static void BuildIOSXcodeProject()
         {
             EnsureScenePrepared();
             AmazingBricksProjectSetup.ConfigureMobilePlayerSettings();
 
-            string outputPath = Path.GetFullPath("Builds/iOS/AmazingBricks-Xcode");
+            string outputPath = Path.GetFullPath("Builds/iOS/BrickRush-Xcode");
             Directory.CreateDirectory(outputPath);
 
             BuildPlayerOptions options = new BuildPlayerOptions
@@ -102,7 +102,7 @@ namespace AmazingBricks.Editor
             ExecuteBuild(options, "iOS Xcode Project");
         }
 
-        [MenuItem("Amazing Bricks/Build/WebGL (Chrome)")]
+        [MenuItem("Brick Rush/Build/WebGL (Chrome)")]
         public static void BuildWebGL()
         {
             EnsureScenePrepared();
@@ -129,20 +129,20 @@ namespace AmazingBricks.Editor
             ExecuteBuild(options, "WebGL (Chrome)");
         }
 
-        [MenuItem("Amazing Bricks/Build/Windows Profiling Player")]
+        [MenuItem("Brick Rush/Build/Windows Profiling Player")]
         public static void BuildWindowsProfilingPlayer()
         {
             EnsureScenePrepared();
             AmazingBricksProjectSetup.ConfigureMobilePlayerSettings();
 
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
-            PlayerSettings.defaultScreenWidth = 540;
-            PlayerSettings.defaultScreenHeight = 960;
+            PlayerSettings.defaultScreenWidth = 1080;
+            PlayerSettings.defaultScreenHeight = 1920;
             PlayerSettings.runInBackground = true;
 
             string outputDir = Path.GetFullPath("Builds/Performance/Player");
             Directory.CreateDirectory(outputDir);
-            string outputPath = Path.Combine(outputDir, "AmazingBricks.exe");
+            string outputPath = Path.Combine(outputDir, "BrickRush.exe");
 
             BuildPlayerOptions options = new BuildPlayerOptions
             {
@@ -155,7 +155,7 @@ namespace AmazingBricks.Editor
             ExecuteBuild(options, "Windows Profiling Player");
         }
 
-        [MenuItem("Amazing Bricks/Build/Validate Mobile Build Configuration")]
+        [MenuItem("Brick Rush/Build/Validate Mobile Build Configuration")]
         public static void ValidateMobileBuildConfiguration()
         {
             AmazingBricksProjectSetup.ConfigureMobilePlayerSettings();
@@ -174,8 +174,8 @@ namespace AmazingBricks.Editor
                 && iosPlugin.GetCompatibleWithPlatform(BuildTarget.iOS);
 
             bool ok = true;
-            if (string.IsNullOrEmpty(androidId) || androidId != "com.amazingbricks.game") { Debug.LogError($"[BuildValidation] Invalid Android application id: {androidId}"); ok = false; }
-            if (string.IsNullOrEmpty(iosId) || iosId != "com.amazingbricks.game") { Debug.LogError($"[BuildValidation] Invalid iOS bundle id: {iosId}"); ok = false; }
+            if (string.IsNullOrEmpty(androidId) || androidId != "com.brickrush.game") { Debug.LogError($"[BuildValidation] Invalid Android application id: {androidId}"); ok = false; }
+            if (string.IsNullOrEmpty(iosId) || iosId != "com.brickrush.game") { Debug.LogError($"[BuildValidation] Invalid iOS bundle id: {iosId}"); ok = false; }
             if (androidBackend != ScriptingImplementation.IL2CPP) { Debug.LogError($"[BuildValidation] Android scripting backend is {androidBackend}, expected IL2CPP."); ok = false; }
             if (iosBackend != ScriptingImplementation.IL2CPP) { Debug.LogError($"[BuildValidation] iOS scripting backend is {iosBackend}, expected IL2CPP."); ok = false; }
             if ((int)PlayerSettings.Android.minSdkVersion < 25) { Debug.LogError($"[BuildValidation] Android minSdkVersion is {(int)PlayerSettings.Android.minSdkVersion}, expected >= 25."); ok = false; }

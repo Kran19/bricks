@@ -252,7 +252,7 @@ namespace AmazingBricks.Tests.EditMode
                 string msg = share.BuildShareMessage(12, 16);
                 Assert.IsTrue(msg.Contains("12"));
                 Assert.IsTrue(msg.Contains("16"));
-                Assert.IsTrue(msg.Contains("AMAZING BRICKS"));
+                Assert.IsTrue(msg.Contains("Brick Rush"));
             }
             finally
             {

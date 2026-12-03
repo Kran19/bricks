@@ -92,5 +92,5 @@ MonoBehaviour:
   - medalType: 4
     minScore: 30
     displayName: Platinum
-  androidStoreUrl: https://play.google.com/store/apps/details?id=com.amazingbricks.game
+  androidStoreUrl: https://play.google.com/store/apps/details?id=com.brickrush.game
   iosStoreUrl: https://apps.apple.com/app/amazing-bricks

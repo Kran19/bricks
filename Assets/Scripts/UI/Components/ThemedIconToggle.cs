@@ -69,12 +69,12 @@ namespace AmazingBricks
             if (icon != null)
             {
                 icon.sprite = isOn ? onSprite : offSprite;
-                icon.color = isOn ? t.GetColor(ColorToken.TextPrimary) : t.GetColor(ColorToken.TextSecondary, 0.8f);
+                icon.color = isOn ? t.GetColor(ColorToken.TextPrimary) : t.GetColor(ColorToken.TextSecondary);
             }
 
             if (background != null)
             {
-                background.color = isOn ? t.GetColor(ColorToken.Surface) : t.GetColor(ColorToken.BackgroundSecondary);
+                background.color = isOn ? t.GetColor(ColorToken.Surface) : t.GetColor(ColorToken.Disabled);
             }
 
             if (stateLabel != null)

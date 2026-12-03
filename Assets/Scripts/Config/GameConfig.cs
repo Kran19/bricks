@@ -20,7 +20,7 @@ namespace AmazingBricks
         public string displayName;
     }
 
-    [CreateAssetMenu(fileName = "GameConfig", menuName = "Amazing Bricks/Game Config")]
+    [CreateAssetMenu(fileName = "GameConfig", menuName = "Brick Rush/Game Config")]
     public class GameConfig : ScriptableObject
     {
         [Header("Visual Palette (Pure Minimalist Pastel Theme)")]
@@ -140,7 +140,7 @@ namespace AmazingBricks
         };
 
         [Header("Mobile Store Links")]
-        public string androidStoreUrl = "https://play.google.com/store/apps/details?id=com.amazingbricks.game";
+        public string androidStoreUrl = "https://play.google.com/store/apps/details?id=com.brickrush.game";
         public string iosStoreUrl = "https://apps.apple.com/app/amazing-bricks";
 
         public float PlayfieldHalfWidth => playfieldWidth * 0.5f;

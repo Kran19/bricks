@@ -152,7 +152,7 @@ namespace AmazingBricks
 
             if (bestChipBackground != null && t != null)
             {
-                bestChipBackground.color = isNewBest ? t.GetColor(ColorToken.Reward) : t.GetColor(ColorToken.Surface, 0.92f);
+                bestChipBackground.color = isNewBest ? t.GetColor(ColorToken.Reward) : t.GetColor(ColorToken.Surface, 0.98f);
             }
 
             if (bestChipIcon != null && t != null)

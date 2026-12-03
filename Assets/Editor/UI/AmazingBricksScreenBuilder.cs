@@ -92,22 +92,22 @@ namespace AmazingBricks.Editor
         {
             RectTransform card = UIFactory.Card("RewardCard", parent, new Vector2(428f, 340f), "REWARD", out _);
             GameObject badge = Instance("MedalBadge", card, "MedalBadge");
-            UIFactory.Place(badge.GetComponent<RectTransform>(), new Vector2(0.5f, 0.5f), new Vector2(0f, 0f), new Vector2(100f, 100f));
+            UIFactory.Place(badge.GetComponent<RectTransform>(), new Vector2(0.5f, 0.5f), new Vector2(0f, 12f), new Vector2(118f, 118f));
 
             TextMeshProUGUI caption = UIFactory.Text("Caption", card, "GOLD", TextStyleToken.Caption, ColorToken.TextPrimary);
-            UIFactory.Place(caption.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 92f), new Vector2(380f, 34f));
+            UIFactory.Place(caption.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 94f), new Vector2(380f, 34f));
 
-            const float track = 260f;
+            const float track = 264f;
             Image trackImg = UIFactory.Sliced("ProgressTrack", card, Art.accentBar, ColorToken.BackgroundSecondary);
-            UIFactory.Place(trackImg.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 60f), new Vector2(track, 10f));
-            trackImg.pixelsPerUnitMultiplier = 2.4f;
+            UIFactory.Place(trackImg.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 62f), new Vector2(track, 12f));
+            trackImg.pixelsPerUnitMultiplier = 24f / 12f;
             Image fill = UIFactory.Sliced("Fill", trackImg.transform, Art.accentBar, ColorToken.Reward);
-            UIFactory.Place(fill.rectTransform, new Vector2(0f, 0.5f), Vector2.zero, new Vector2(track * 0.5f, 10f), new Vector2(0f, 0.5f));
-            fill.pixelsPerUnitMultiplier = 2.4f;
+            UIFactory.Place(fill.rectTransform, new Vector2(0f, 0.5f), Vector2.zero, new Vector2(track * 0.5f, 12f), new Vector2(0f, 0.5f));
+            fill.pixelsPerUnitMultiplier = 24f / 12f;
 
             TextMeshProUGUI next = UIFactory.Text("NextReward", card, "PLATINUM AT 30", TextStyleToken.Caption, ColorToken.TextSecondary);
-            next.fontSize = 20f;
-            UIFactory.Place(next.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 32f), new Vector2(380f, 28f));
+            next.fontSize = 22f;
+            UIFactory.Place(next.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 30f), new Vector2(380f, 28f));
             return card.gameObject;
         }
 
@@ -174,10 +174,10 @@ namespace AmazingBricks.Editor
             var floating = new List<FloatingDecorAnimator.FloatingItem>(UIFactory.DecorBricks(root.transform, true));
 
             // Hero: floating faceted diamond with a breathing ground shadow
-            Image heroShadow = UIFactory.Img("HeroShadow", root.transform, Art.circleDisc, ColorToken.Shadow, 0.10f);
-            UIFactory.Place(heroShadow.rectTransform, Center, new Vector2(0f, 468f), new Vector2(150f, 22f));
+            Image heroShadow = UIFactory.Img("HeroShadow", root.transform, Art.circleDisc, ColorToken.Shadow, 0.13f);
+            UIFactory.Place(heroShadow.rectTransform, Center, new Vector2(0f, 466f), new Vector2(156f, 22f));
             Image hero = UIFactory.Art_("HeroDiamond", root.transform, Art.diamond);
-            UIFactory.Place(hero.rectTransform, Center, new Vector2(0f, 600f), new Vector2(190f, 190f));
+            UIFactory.Place(hero.rectTransform, Center, new Vector2(0f, 604f), new Vector2(204f, 204f));
             floating.Add(new FloatingDecorAnimator.FloatingItem { target = hero.rectTransform, amplitudeY = 16f, speed = 2.1f, rotationAmplitude = 4f });
             floating.Add(new FloatingDecorAnimator.FloatingItem { target = heroShadow.rectTransform, speed = 2.1f, scaleAmplitude = -0.18f });
             root.AddComponent<FloatingDecorAnimator>().Configure(floating.ToArray());
@@ -216,7 +216,7 @@ namespace AmazingBricks.Editor
                 Find<TextMeshProUGUI>(reward, "Caption"),
                 Find<TextMeshProUGUI>(reward, "NextReward"),
                 Find<RectTransform>(reward, "ProgressTrack/Fill"),
-                260f);
+                264f);
             return ctrl;
         }
 
@@ -247,9 +247,9 @@ namespace AmazingBricks.Editor
             Brick(illus, "BrickA", Art.mintBrick, new Vector2(-350f, 30f), new Vector2(62f, 62f));
             Brick(illus, "BrickB", Art.mintBrick, new Vector2(370f, 120f), new Vector2(56f, 56f));
 
-            Image ghostL = UIFactory.Img("GhostLeft", illus, Art.diamondShape, ColorToken.TextSecondary, 0.28f);
+            Image ghostL = UIFactory.Img("GhostLeft", illus, Art.diamondShape, ColorToken.TextSecondary, 0.34f);
             UIFactory.Place(ghostL.rectTransform, Center, new Vector2(-280f, 150f), new Vector2(84f, 84f));
-            Image ghostR = UIFactory.Img("GhostRight", illus, Art.diamondShape, ColorToken.TextSecondary, 0.28f);
+            Image ghostR = UIFactory.Img("GhostRight", illus, Art.diamondShape, ColorToken.TextSecondary, 0.34f);
             UIFactory.Place(ghostR.rectTransform, Center, new Vector2(280f, 150f), new Vector2(84f, 84f));
 
             Image[] leftDots = UIFactory.DottedArc(illus, "LeftArc", ColorToken.BrickPurpleDeep, new Vector2(-26f, -64f), new Vector2(-150f, 330f), new Vector2(-276f, 206f), 15, 10f, 15f);
@@ -321,11 +321,12 @@ namespace AmazingBricks.Editor
 
             GameObject pill = UIFactory.Obj("TapPill", row);
             RectTransform pr = UIFactory.Rect(pill);
-            UIFactory.Place(pr, Center, Vector2.zero, new Vector2(230f, 88f));
-            UIFactory.Shadow(pill.transform, 40f, 10f, 0.85f);
+            UIFactory.Place(pr, Center, Vector2.zero, new Vector2(236f, 90f));
+            UIFactory.Shadow(pill.transform, 28f, 8f, 0.85f);
+            UIFactory.PillBorder(pill.transform, 90f, 3f);
             Image pillFace = UIFactory.Sliced("Surface", pill.transform, Art.badgePill, ColorToken.Surface);
             UIFactory.Stretch(pillFace.rectTransform);
-            pillFace.pixelsPerUnitMultiplier = 96f / 88f;
+            pillFace.pixelsPerUnitMultiplier = 96f / 90f;
             TextMeshProUGUI tap = UIFactory.Text("Label", pill.transform, "TAP", TextStyleToken.Button, ColorToken.TextPrimary);
             UIFactory.Stretch(tap.rectTransform);
             pill.AddComponent<PulseScale>().Configure(0.06f, Vector2.zero, 4.2f);
@@ -371,17 +372,18 @@ namespace AmazingBricks.Editor
 
             GameObject chip = UIFactory.Obj("BestChip", root.transform);
             RectTransform chipRect = UIFactory.Rect(chip);
-            UIFactory.Place(chipRect, TopCenter, new Vector2(0f, -264f), new Vector2(250f, 56f));
-            UIFactory.Shadow(chip.transform, 36f, 8f, 0.6f);
-            Image chipBg = UIFactory.Sliced("Surface", chip.transform, Art.badgePill, ColorToken.Surface, 0.92f, false);
+            UIFactory.Place(chipRect, TopCenter, new Vector2(0f, -268f), new Vector2(264f, 60f));
+            UIFactory.Shadow(chip.transform, 26f, 6f, 0.72f);
+            UIFactory.PillBorder(chip.transform, 60f, 2.5f);
+            Image chipBg = UIFactory.Sliced("Surface", chip.transform, Art.badgePill, ColorToken.Surface, 0.98f, false);
             UIFactory.Stretch(chipBg.rectTransform);
-            chipBg.pixelsPerUnitMultiplier = 96f / 56f;
+            chipBg.pixelsPerUnitMultiplier = 96f / 60f;
             GameObject chipRow = UIFactory.Obj("Content", chip.transform);
             UIFactory.Stretch(UIFactory.Rect(chipRow), 18f, 0f, 18f, 0f);
             UIFactory.Row(chipRow, 10f);
             Image crown = UIFactory.Img("Icon", chipRow.transform, Art.iconCrown, ColorToken.Reward, 1f, false);
             crown.preserveAspect = true;
-            UIFactory.Fixed(crown.gameObject, 26f, 26f);
+            UIFactory.Fixed(crown.gameObject, 28f, 28f);
             TextMeshProUGUI chipText = UIFactory.Text("Label", chipRow.transform, "BEST 0", TextStyleToken.Caption, ColorToken.TextSecondary, TextAlignmentOptions.Center, false);
 
             GameObject toast = UIFactory.Obj("Toast", root.transform);
@@ -404,8 +406,9 @@ namespace AmazingBricks.Editor
             hintGroup.alpha = 0f;
             hintGroup.blocksRaycasts = false;
             hintGroup.interactable = false;
-            UIFactory.Shadow(hint.transform, 36f, 8f, 0.5f);
-            Image hintBg = UIFactory.Sliced("Surface", hint.transform, Art.badgePill, ColorToken.Surface, 0.96f);
+            UIFactory.Shadow(hint.transform, 28f, 6f, 0.65f);
+            UIFactory.PillBorder(hint.transform, 84f, 2.5f);
+            Image hintBg = UIFactory.Sliced("Surface", hint.transform, Art.badgePill, ColorToken.Surface, 0.98f);
             UIFactory.Stretch(hintBg.rectTransform);
             hintBg.pixelsPerUnitMultiplier = 96f / 84f;
             hintBg.raycastTarget = false;
@@ -438,13 +441,13 @@ namespace AmazingBricks.Editor
             GameObject card = UIFactory.Obj("Card", root.transform);
             RectTransform cr = UIFactory.Rect(card);
             UIFactory.Place(cr, Center, Vector2.zero, new Vector2(800f, 860f));
-            UIFactory.Shadow(card.transform, 56f, 22f, 1f);
+            UIFactory.Shadow(card.transform, 44f, 16f, 0.92f);
             Image surface = UIFactory.Sliced("Surface", card.transform, Art.softCardSurface, ColorToken.Surface);
             UIFactory.Stretch(surface.rectTransform);
-            RectTransform accents = UIFactory.AccentPair(card.transform, "Accents", 0f, 10f);
+            RectTransform accents = UIFactory.AccentPair(card.transform, "Accents", 0f, 12f);
             accents.anchorMin = new Vector2(0f, 1f);
             accents.anchorMax = new Vector2(1f, 1f);
-            accents.offsetMin = new Vector2(56f, -40f);
+            accents.offsetMin = new Vector2(56f, -42f);
             accents.offsetMax = new Vector2(-56f, -30f);
             FitAccent(accents);
 
@@ -475,8 +478,8 @@ namespace AmazingBricks.Editor
             ThemedButton howTo = Btn("PrimaryButton", card.transform, "HowToPlayButton", Center, new Vector2(0f, -200f),
                 "HOW TO PLAY", Art.iconHelp, ColorToken.ActionSecondary, ColorToken.ActionSecondaryShade);
 
-            TextMeshProUGUI version = UIFactory.Text("Version", card.transform, "AMAZING BRICKS · v" + Application.version, TextStyleToken.Caption, ColorToken.TextSecondary);
-            version.fontSize = 20f;
+            TextMeshProUGUI version = UIFactory.Text("Version", card.transform, "BRICK RUSH · v" + Application.version, TextStyleToken.Caption, ColorToken.TextSecondary);
+            version.fontSize = 22f;
             UIFactory.Place(version.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 60f), new Vector2(600f, 30f));
 
             UIPanelAnimator animator = root.AddComponent<UIPanelAnimator>();
@@ -501,13 +504,13 @@ namespace AmazingBricks.Editor
             GameObject card = UIFactory.Obj("Card", root.transform);
             RectTransform cr = UIFactory.Rect(card);
             UIFactory.Place(cr, Center, new Vector2(0f, 0f), new Vector2(800f, 920f));
-            UIFactory.Shadow(card.transform, 56f, 22f, 1f);
+            UIFactory.Shadow(card.transform, 44f, 16f, 0.92f);
             Image surface = UIFactory.Sliced("Surface", card.transform, Art.softCardSurface, ColorToken.Surface);
             UIFactory.Stretch(surface.rectTransform);
-            RectTransform accents = UIFactory.AccentPair(card.transform, "Accents", 0f, 10f);
+            RectTransform accents = UIFactory.AccentPair(card.transform, "Accents", 0f, 12f);
             accents.anchorMin = new Vector2(0f, 1f);
             accents.anchorMax = new Vector2(1f, 1f);
-            accents.offsetMin = new Vector2(56f, -40f);
+            accents.offsetMin = new Vector2(56f, -42f);
             accents.offsetMax = new Vector2(-56f, -30f);
             FitAccent(accents);
 
@@ -577,10 +580,10 @@ namespace AmazingBricks.Editor
             reward.transform.Find("ProgressTrack").gameObject.SetActive(false);
             reward.transform.Find("NextReward").gameObject.SetActive(false);
             RectTransform caption = Find<RectTransform>(reward, "Caption");
-            caption.anchoredPosition = new Vector2(0f, 60f);
+            caption.anchoredPosition = new Vector2(0f, 54f);
             RectTransform badge = Find<RectTransform>(reward, "MedalBadge");
-            badge.anchoredPosition = new Vector2(0f, -2f);
-            badge.sizeDelta = new Vector2(120f, 120f);
+            badge.anchoredPosition = new Vector2(0f, 8f);
+            badge.sizeDelta = new Vector2(140f, 140f);
 
             ThemedButton again = Btn("PrimaryButton", root.transform, "PlayAgainButton", Center, new Vector2(0f, -372f),
                 "PLAY AGAIN", Art.iconRestart, ColorToken.ActionPrimary, ColorToken.ActionPrimaryShade);

@@ -37,9 +37,13 @@ namespace AmazingBricks.Editor
         public static readonly string[] ScreenSceneNames = { "MainMenu", "Tutorial", "Gameplay", "Pause", "GameOver", "Settings" };
 
         private static readonly string[] WeightNames = { "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold" };
-        private const string Charset = " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:;!?'\"-+/()&%#*@";
+        private const string Charset = " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:;!?'\"-+/()&%#*@·";
+        private const int FontSamplingPointSize = 128;
+        private const int FontAtlasPadding = 12;
+        private const int FontAtlasSize = 2048;
+        private const float FontMaterialSharpness = 0.28f;
 
-        [MenuItem("Amazing Bricks/Setup Complete Project", priority = 0)]
+        [MenuItem("Brick Rush/Setup Complete Project", priority = 0)]
         public static void SetupAll() => SetupAll(null);
 
         public static void SetupAll(Action onComplete)
@@ -139,9 +143,20 @@ namespace AmazingBricks.Editor
             TMP_FontAsset existing = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(path);
             if (existing != null)
             {
-                existing.TryAddCharacters(Charset);
-                EditorUtility.SetDirty(existing);
-                return existing;
+                bool needsUpgrade = existing.atlasWidth < FontAtlasSize
+                    || existing.atlasHeight < FontAtlasSize
+                    || existing.faceInfo.pointSize < FontSamplingPointSize
+                    || existing.atlasPadding < FontAtlasPadding;
+                if (!needsUpgrade)
+                {
+                    ConfigureFontAssetSharpness(existing);
+                    existing.TryAddCharacters(Charset);
+                    EditorUtility.SetDirty(existing);
+                    return existing;
+                }
+
+                // Rebuild low-res SDF atlas cleanly so text is razor-sharp at every DPI.
+                AssetDatabase.DeleteAsset(path);
             }
 
             Font font = AssetDatabase.LoadAssetAtPath<Font>($"{FontDir}/Manrope-{weight}.ttf");
@@ -152,7 +167,15 @@ namespace AmazingBricks.Editor
             }
 
             Directory.CreateDirectory(FontAssetDir);
-            TMP_FontAsset fa = TMP_FontAsset.CreateFontAsset(font, 90, 9, GlyphRenderMode.SDFAA, 1024, 1024, AtlasPopulationMode.Dynamic, true);
+            TMP_FontAsset fa = TMP_FontAsset.CreateFontAsset(
+                font,
+                FontSamplingPointSize,
+                FontAtlasPadding,
+                GlyphRenderMode.SDFAA,
+                FontAtlasSize,
+                FontAtlasSize,
+                AtlasPopulationMode.Dynamic,
+                true);
             fa.name = $"Manrope-{weight} SDF";
             AssetDatabase.CreateAsset(fa, path);
 
@@ -168,10 +191,35 @@ namespace AmazingBricks.Editor
                 AssetDatabase.AddObjectToAsset(fa.material, fa);
             }
 
+            ConfigureFontAssetSharpness(fa);
             fa.TryAddCharacters(Charset);
             EditorUtility.SetDirty(fa);
             AssetDatabase.SaveAssets();
             return fa;
+        }
+
+        private static void ConfigureFontAssetSharpness(TMP_FontAsset fa)
+        {
+            if (fa == null) return;
+            if (fa.atlasTextures != null)
+            {
+                foreach (Texture2D tex in fa.atlasTextures)
+                {
+                    if (tex == null) continue;
+                    tex.filterMode = FilterMode.Bilinear;
+                    tex.anisoLevel = 1;
+                    tex.mipMapBias = 0f;
+                }
+            }
+
+            if (fa.material != null)
+            {
+                if (fa.material.HasProperty("_Sharpness"))
+                {
+                    fa.material.SetFloat("_Sharpness", FontMaterialSharpness);
+                }
+                EditorUtility.SetDirty(fa.material);
+            }
         }
 
         private static UIThemeConfig CreateOrLoadTheme()
@@ -217,13 +265,13 @@ namespace AmazingBricks.Editor
 
         private static readonly Dictionary<string, Vector4> UiBorders = new Dictionary<string, Vector4>
         {
-            { "SoftCardSurface", new Vector4(56, 56, 56, 56) },
-            { "SoftCardShadow", new Vector4(100, 100, 100, 100) },
-            { "TactilePillFace", new Vector4(64, 0, 64, 0) },
-            { "TactilePillShadow", new Vector4(64, 0, 64, 0) },
-            { "AccentBar", new Vector4(12, 0, 12, 0) },
-            { "RoundedSquareBrick", new Vector4(28, 28, 28, 28) },
-            { "BadgePill", new Vector4(48, 0, 48, 0) }
+            { "SoftCardSurface", new Vector4(112, 112, 112, 112) },
+            { "SoftCardShadow", new Vector4(200, 200, 200, 200) },
+            { "TactilePillFace", new Vector4(128, 0, 128, 0) },
+            { "TactilePillShadow", new Vector4(128, 0, 128, 0) },
+            { "AccentBar", new Vector4(24, 0, 24, 0) },
+            { "RoundedSquareBrick", new Vector4(56, 56, 56, 56) },
+            { "BadgePill", new Vector4(96, 0, 96, 0) }
         };
 
         private static void ConfigureImports()
@@ -234,27 +282,27 @@ namespace AmazingBricks.Editor
                 string path = AssetDatabase.GUIDToAssetPath(guid);
                 string name = Path.GetFileNameWithoutExtension(path);
                 UiBorders.TryGetValue(name, out Vector4 border);
-                ConfigureSprite(path, 100f, border, FilterMode.Bilinear, 1024);
+                ConfigureSprite(path, 200f, border, FilterMode.Bilinear, 2048, uncompressedMobile: true);
             }
 
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { "Assets/Art/Medals" }))
             {
-                ConfigureSprite(AssetDatabase.GUIDToAssetPath(guid), 100f, Vector4.zero, FilterMode.Bilinear, 512);
+                ConfigureSprite(AssetDatabase.GUIDToAssetPath(guid), 200f, Vector4.zero, FilterMode.Bilinear, 1024, uncompressedMobile: true);
             }
 
             const string gp = "Assets/Art/Gameplay/";
-            ConfigureSprite(gp + "Diamond.png", 256f, Vector4.zero, FilterMode.Bilinear, 256);
-            ConfigureSprite(gp + "WhiteSquare.png", 128f, Vector4.zero, FilterMode.Point, 128);
-            ConfigureSprite(gp + "PurpleBrick.png", 384f, new Vector4(44, 44, 44, 44), FilterMode.Bilinear, 256);
-            ConfigureSprite(gp + "MintBrick.png", 384f, new Vector4(44, 44, 44, 44), FilterMode.Bilinear, 256);
-            ConfigureSprite(gp + "BlueBrick.png", 384f, new Vector4(44, 44, 44, 44), FilterMode.Bilinear, 256);
-            ConfigureSprite(gp + "Particle.png", 256f, Vector4.zero, FilterMode.Bilinear, 64);
-            ConfigureSprite(gp + "JumpTrail.png", 256f, Vector4.zero, FilterMode.Bilinear, 256);
+            ConfigureSprite(gp + "Diamond.png", 512f, Vector4.zero, FilterMode.Bilinear, 512, uncompressedMobile: true);
+            ConfigureSprite(gp + "WhiteSquare.png", 256f, Vector4.zero, FilterMode.Point, 256, uncompressedMobile: true);
+            ConfigureSprite(gp + "PurpleBrick.png", 768f, new Vector4(88, 88, 88, 88), FilterMode.Bilinear, 512, uncompressedMobile: true);
+            ConfigureSprite(gp + "MintBrick.png", 768f, new Vector4(88, 88, 88, 88), FilterMode.Bilinear, 512, uncompressedMobile: true);
+            ConfigureSprite(gp + "BlueBrick.png", 768f, new Vector4(88, 88, 88, 88), FilterMode.Bilinear, 512, uncompressedMobile: true);
+            ConfigureSprite(gp + "Particle.png", 512f, Vector4.zero, FilterMode.Bilinear, 128, uncompressedMobile: true);
+            ConfigureSprite(gp + "JumpTrail.png", 512f, Vector4.zero, FilterMode.Bilinear, 512, uncompressedMobile: true);
 
             const string br = "Assets/Art/Brand/";
-            ConfigureSprite(br + "Logo_Wordmark.png", 100f, Vector4.zero, FilterMode.Bilinear, 4096);
-            ConfigureSprite(br + "Logo_Lockup.png", 100f, Vector4.zero, FilterMode.Bilinear, 4096);
-            ConfigureSprite(br + "LogoMark.png", 100f, Vector4.zero, FilterMode.Bilinear, 1024);
+            ConfigureSprite(br + "Logo_Wordmark.png", 100f, Vector4.zero, FilterMode.Bilinear, 4096, uncompressedMobile: false);
+            ConfigureSprite(br + "Logo_Lockup.png", 100f, Vector4.zero, FilterMode.Bilinear, 4096, uncompressedMobile: false);
+            ConfigureSprite(br + "LogoMark.png", 100f, Vector4.zero, FilterMode.Bilinear, 1024, uncompressedMobile: true);
             ConfigureIcon(br + "AppIcon_1024.png");
             ConfigureIcon(br + "AppIcon_Foreground.png");
             ConfigureIcon(br + "AppIcon_Background.png");
@@ -280,7 +328,7 @@ namespace AmazingBricks.Editor
             importer.SaveAndReimport();
         }
 
-        private static void ConfigureSprite(string assetPath, float ppu, Vector4 border, FilterMode filter, int maxSize)
+        private static void ConfigureSprite(string assetPath, float ppu, Vector4 border, FilterMode filter, int maxSize, bool uncompressedMobile = true)
         {
             if (!(AssetImporter.GetAtPath(assetPath) is TextureImporter importer))
             {
@@ -293,7 +341,9 @@ namespace AmazingBricks.Editor
             importer.spritePixelsPerUnit = ppu;
             importer.spriteBorder = border;
             importer.filterMode = filter;
+            importer.anisoLevel = 4;
             importer.mipmapEnabled = false;
+            importer.ignoreMipmapLimit = true;
             importer.alphaIsTransparency = true;
             importer.sRGBTexture = true;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
@@ -307,19 +357,20 @@ namespace AmazingBricks.Editor
             settings.spriteAlignment = (int)SpriteAlignment.Center;
             importer.SetTextureSettings(settings);
 
-            // Mobile GPU compression: ASTC 4x4 keeps vector UI edges sharp at ~4:1 VRAM reduction on Android & iOS.
-            ConfigureMobileTextureOverride(importer, "Android", maxSize);
-            ConfigureMobileTextureOverride(importer, "iPhone", maxSize);
+            // Keep UI/gameplay crisp without block-compression blur; use ASTC 4x4 only on huge 4K brand lockups.
+            TextureImporterFormat mobileFormat = uncompressedMobile ? TextureImporterFormat.RGBA32 : TextureImporterFormat.ASTC_4x4;
+            ConfigureMobileTextureOverride(importer, "Android", maxSize, mobileFormat);
+            ConfigureMobileTextureOverride(importer, "iPhone", maxSize, mobileFormat);
             importer.SaveAndReimport();
         }
 
-        private static void ConfigureMobileTextureOverride(TextureImporter importer, string platformName, int maxSize)
+        private static void ConfigureMobileTextureOverride(TextureImporter importer, string platformName, int maxSize, TextureImporterFormat format)
         {
             TextureImporterPlatformSettings ps = importer.GetPlatformTextureSettings(platformName);
             ps.name = platformName;
             ps.overridden = true;
             ps.maxTextureSize = maxSize;
-            ps.format = TextureImporterFormat.ASTC_4x4;
+            ps.format = format;
             ps.compressionQuality = 100;
             importer.SetPlatformTextureSettings(ps);
         }
@@ -425,9 +476,14 @@ namespace AmazingBricks.Editor
 
         public static void ConfigureMobilePlayerSettings(GameConfig config = null)
         {
-            PlayerSettings.companyName = "AmazingBricksStudio";
-            PlayerSettings.productName = "AMAZING BRICKS";
+            PlayerSettings.companyName = "BrickRushStudio";
+            PlayerSettings.productName = "Brick Rush";
             PlayerSettings.bundleVersion = "1.0.0";
+
+            PlayerSettings.defaultScreenWidth = 1080;
+            PlayerSettings.defaultScreenHeight = 1920;
+            PlayerSettings.resizableWindow = true;
+            PlayerSettings.defaultIsNativeResolution = true;
 
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.Portrait;
             PlayerSettings.allowedAutorotateToPortrait = true;
@@ -435,7 +491,7 @@ namespace AmazingBricks.Editor
             PlayerSettings.allowedAutorotateToLandscapeLeft = false;
             PlayerSettings.allowedAutorotateToLandscapeRight = false;
 
-            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.amazingbricks.game");
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.brickrush.game");
             PlayerSettings.Android.bundleVersionCode = 1;
             PlayerSettings.Android.minSdkVersion = (AndroidSdkVersions)25;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
@@ -443,7 +499,7 @@ namespace AmazingBricks.Editor
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64 | AndroidArchitecture.ARMv7;
             PlayerSettings.Android.renderOutsideSafeArea = true;
 
-            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, "com.amazingbricks.game");
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, "com.brickrush.game");
             PlayerSettings.iOS.buildNumber = "1";
             PlayerSettings.iOS.targetOSVersionString = "13.0";
             PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneAndiPad;
