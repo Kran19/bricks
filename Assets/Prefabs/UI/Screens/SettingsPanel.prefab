@@ -771,11 +771,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: AmazingBricks::AmazingBricks.SettingsController
   panelRoot: {fileID: 3938220805425832259}
   panelAnimator: {fileID: 9075698365481358822}
-  closeButton: {fileID: 8010488194791503460}
+  closeButton: {fileID: 1714942474765231678}
   scrimButton: {fileID: 8139547741752131576}
   howToPlayButton: {fileID: 5044641880653022014}
-  soundToggle: {fileID: 8780164983291678677}
-  musicToggle: {fileID: 2599922870942445059}
+  soundToggle: {fileID: 9418678674866700}
+  musicToggle: {fileID: 3148403613776535152}
   hapticsToggle: {fileID: 8213688208206152749}
 --- !u!1 &6716555427852672727
 GameObject:
@@ -1512,9 +1512,9 @@ RectTransform:
   - {fileID: 466342875426543850}
   - {fileID: 2393054532798339857}
   - {fileID: 7880546398683189160}
-  - {fileID: 4728404089948834682}
-  - {fileID: 344184254718312017}
-  - {fileID: 7148633251797137812}
+  - {fileID: 4141308338094349088}
+  - {fileID: 9024886501179372424}
+  - {fileID: 7822933310193863143}
   - {fileID: 928658110939772329}
   - {fileID: 4120616495350996962}
   - {fileID: 6137807011674827817}
@@ -1529,7 +1529,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 800, y: 860}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1001 &291104449295013525
+--- !u!1001 &3724850673974677577
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1626,10 +1626,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 67f29d52acb1d7c41a4eb23dd1ca7fbc, type: 3}
---- !u!114 &2599922870942445059 stripped
+--- !u!114 &3148403613776535152 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1729438967911566905, guid: 67f29d52acb1d7c41a4eb23dd1ca7fbc, type: 3}
-  m_PrefabInstance: {fileID: 291104449295013525}
+  m_PrefabInstance: {fileID: 3724850673974677577}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -1637,10 +1637,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fb10c1b0b6defc40bf20cb7e71a2ba8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AmazingBricks::AmazingBricks.ThemedIconToggle
---- !u!224 &7148633251797137812 stripped
+--- !u!224 &7822933310193863143 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6855032332258089390, guid: 67f29d52acb1d7c41a4eb23dd1ca7fbc, type: 3}
-  m_PrefabInstance: {fileID: 291104449295013525}
+  m_PrefabInstance: {fileID: 3724850673974677577}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3832325618278725185
 PrefabInstance:
@@ -1767,7 +1767,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fb10c1b0b6defc40bf20cb7e71a2ba8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AmazingBricks::AmazingBricks.ThemedIconToggle
---- !u!1001 &4329361700976746554
+--- !u!1001 &4968226909503352928
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1880,15 +1880,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bbf3bbafe4f3c15449a685d04b9106d5, type: 3}
---- !u!224 &4728404089948834682 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 9046132896066300736, guid: bbf3bbafe4f3c15449a685d04b9106d5, type: 3}
-  m_PrefabInstance: {fileID: 4329361700976746554}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8010488194791503460 stripped
+--- !u!114 &1714942474765231678 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5998235142750443102, guid: bbf3bbafe4f3c15449a685d04b9106d5, type: 3}
-  m_PrefabInstance: {fileID: 4329361700976746554}
+  m_PrefabInstance: {fileID: 4968226909503352928}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -1896,7 +1891,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
---- !u!1001 &4398521192478948793
+--- !u!224 &4141308338094349088 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 9046132896066300736, guid: bbf3bbafe4f3c15449a685d04b9106d5, type: 3}
+  m_PrefabInstance: {fileID: 4968226909503352928}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7126002284784773198
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -1993,15 +1993,10 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a42022f3e45246143b09acfd068b7676, type: 3}
---- !u!224 &344184254718312017 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 4164816428802261992, guid: a42022f3e45246143b09acfd068b7676, type: 3}
-  m_PrefabInstance: {fileID: 4398521192478948793}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8780164983291678677 stripped
+--- !u!114 &9418678674866700 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4959525524877652588, guid: a42022f3e45246143b09acfd068b7676, type: 3}
-  m_PrefabInstance: {fileID: 4398521192478948793}
+  m_PrefabInstance: {fileID: 7126002284784773198}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -2009,6 +2004,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1fb10c1b0b6defc40bf20cb7e71a2ba8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: AmazingBricks::AmazingBricks.ThemedIconToggle
+--- !u!224 &9024886501179372424 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4164816428802261992, guid: a42022f3e45246143b09acfd068b7676, type: 3}
+  m_PrefabInstance: {fileID: 7126002284784773198}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7834890345788719287
 PrefabInstance:
   m_ObjectHideFlags: 0
