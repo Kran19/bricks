@@ -92,14 +92,14 @@ namespace AmazingBricks.Editor
         {
             RectTransform card = UIFactory.Card("RewardCard", parent, new Vector2(428f, 340f), "REWARD", out _);
             GameObject badge = Instance("MedalBadge", card, "MedalBadge");
-            UIFactory.Place(badge.GetComponent<RectTransform>(), new Vector2(0.5f, 0.5f), new Vector2(0f, 12f), new Vector2(118f, 118f));
+            UIFactory.Place(badge.GetComponent<RectTransform>(), new Vector2(0.5f, 0.5f), new Vector2(0f, -2f), new Vector2(108f, 108f));
 
             TextMeshProUGUI caption = UIFactory.Text("Caption", card, "GOLD", TextStyleToken.Caption, ColorToken.TextPrimary);
-            UIFactory.Place(caption.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 94f), new Vector2(380f, 34f));
+            UIFactory.Place(caption.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 88f), new Vector2(380f, 34f));
 
             const float track = 264f;
             Image trackImg = UIFactory.Sliced("ProgressTrack", card, Art.accentBar, ColorToken.BackgroundSecondary);
-            UIFactory.Place(trackImg.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 62f), new Vector2(track, 12f));
+            UIFactory.Place(trackImg.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 58f), new Vector2(track, 12f));
             trackImg.pixelsPerUnitMultiplier = 24f / 12f;
             Image fill = UIFactory.Sliced("Fill", trackImg.transform, Art.accentBar, ColorToken.Reward);
             UIFactory.Place(fill.rectTransform, new Vector2(0f, 0.5f), Vector2.zero, new Vector2(track * 0.5f, 12f), new Vector2(0f, 0.5f));
@@ -107,7 +107,7 @@ namespace AmazingBricks.Editor
 
             TextMeshProUGUI next = UIFactory.Text("NextReward", card, "PLATINUM AT 30", TextStyleToken.Caption, ColorToken.TextSecondary);
             next.fontSize = 22f;
-            UIFactory.Place(next.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 30f), new Vector2(380f, 28f));
+            UIFactory.Place(next.rectTransform, new Vector2(0.5f, 0f), new Vector2(0f, 28f), new Vector2(380f, 28f));
             return card.gameObject;
         }
 
@@ -580,10 +580,10 @@ namespace AmazingBricks.Editor
             reward.transform.Find("ProgressTrack").gameObject.SetActive(false);
             reward.transform.Find("NextReward").gameObject.SetActive(false);
             RectTransform caption = Find<RectTransform>(reward, "Caption");
-            caption.anchoredPosition = new Vector2(0f, 54f);
+            caption.anchoredPosition = new Vector2(0f, 48f);
             RectTransform badge = Find<RectTransform>(reward, "MedalBadge");
-            badge.anchoredPosition = new Vector2(0f, 8f);
-            badge.sizeDelta = new Vector2(140f, 140f);
+            badge.anchoredPosition = new Vector2(0f, -6f);
+            badge.sizeDelta = new Vector2(126f, 126f);
 
             ThemedButton again = Btn("PrimaryButton", root.transform, "PlayAgainButton", Center, new Vector2(0f, -372f),
                 "PLAY AGAIN", Art.iconRestart, ColorToken.ActionPrimary, ColorToken.ActionPrimaryShade);
