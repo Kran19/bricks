@@ -1,0 +1,12 @@
+# ninja log v5
+57	412	8179767939858601	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	c7e36c2fdd460195
+413	683	8179767941940578	D:/bricks/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6e6n3g3w/obj/arm64-v8a/libswappywrapper.so	325c92dd42fcf1b1
+23	1420	8179767949906328	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	50b2399d25afd1ad
+37	1425	8179767949936430	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	e98d4c566514e0df
+1	1458	8179767950256348	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	c016ad903116379f
+51	1464	8179767950366705	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	38ae691ffbabf7d9
+12	1538	8179767951069889	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	cad7397f66318f2e
+44	1711	8179767952841593	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	29d2744ce6026e0d
+30	1737	8179767953077973	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	4cfb439233b382be
+17	1868	8179767954380886	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	1095b12a78a4690a
+1869	1970	8179767955420194	D:/bricks/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6e6n3g3w/obj/arm64-v8a/libgame.so	a25d3739d9161e5c
