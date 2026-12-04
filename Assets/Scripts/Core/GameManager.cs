@@ -45,6 +45,8 @@ namespace AmazingBricks
         private int _lastRunStartFrame = -1;
         private TutorialCoach _coach;
         private int _forcedSeed;
+        private AdMobManager _adMob;
+        private bool _reviveUsedThisRun;
 
         public GameConfig Config => config;
         public GameStateManager StateManager => stateManager;
@@ -142,13 +144,27 @@ namespace AmazingBricks
             obstacleManager?.Initialize(config, obstacleSpawner, difficultyManager, cameraFollow, obstacleSquareSprite,
                 playerController != null ? playerController.transform : null);
             _coach = new TutorialCoach(config != null ? config.tutorialCompletionScore : 3);
+            InitializeAdMob();
 
             SubscribeEvents();
             EnterMainMenu();
         }
 
+        private void InitializeAdMob()
+        {
+            _adMob = AdMobManager.EnsureInstance();
+            if (_adMob == null) return;
+            _adMob.OnRewardedAvailabilityChangedEvent -= HandleRewardedAvailabilityChanged;
+            _adMob.OnRewardedAvailabilityChangedEvent += HandleRewardedAvailabilityChanged;
+            _adMob.Initialize(autoShowInitialAppOpen: true);
+        }
+
         private void OnDestroy()
         {
+            if (_adMob != null)
+            {
+                _adMob.OnRewardedAvailabilityChangedEvent -= HandleRewardedAvailabilityChanged;
+            }
             UnsubscribeEvents();
             Time.timeScale = 1f;
         }
@@ -198,6 +214,7 @@ namespace AmazingBricks
                 gameOverController.OnRestartClicked += HandleRestartClicked;
                 gameOverController.OnHomeClicked += HandleHomeClicked;
                 gameOverController.OnShareClicked += HandleShareClicked;
+                gameOverController.OnContinueAdClicked += HandleContinueAdClicked;
             }
 
             if (playerController != null)
@@ -261,6 +278,7 @@ namespace AmazingBricks
                 gameOverController.OnRestartClicked -= HandleRestartClicked;
                 gameOverController.OnHomeClicked -= HandleHomeClicked;
                 gameOverController.OnShareClicked -= HandleShareClicked;
+                gameOverController.OnContinueAdClicked -= HandleContinueAdClicked;
             }
 
             if (playerController != null)
@@ -309,6 +327,8 @@ namespace AmazingBricks
         private void OnApplicationPause(bool paused)
         {
             HandleApplicationPause(paused);
+            bool canShowAppOpen = stateManager == null || (!stateManager.IsPlaying && !stateManager.IsLoading);
+            _adMob?.NotifyApplicationPaused(paused, canShowAppOpen);
         }
 
         private void OnApplicationFocus(bool hasFocus)
@@ -406,6 +426,7 @@ namespace AmazingBricks
             settingsController?.Hide();
             RefreshMainMenuData();
             mainMenuController?.SetVisible(true);
+            _adMob?.SetBannerVisible(true);
         }
 
         public void StartNewRun() => StartNewRun(false);
@@ -420,6 +441,10 @@ namespace AmazingBricks
             if (Time.frameCount == _lastRunStartFrame) return;
             if (stateManager != null && !stateManager.TrySetState(GameState.Ready)) return;
             _lastRunStartFrame = Time.frameCount;
+            _reviveUsedThisRun = false;
+
+            _adMob?.CancelInitialAppOpen();
+            _adMob?.SetBannerVisible(false);
 
             Time.timeScale = 1f;
             scoreManager?.CommitBestScore();
@@ -518,6 +543,7 @@ namespace AmazingBricks
             bool soundOn = audioManager == null || audioManager.SoundEnabled;
             bool musicOn = audioManager == null || audioManager.MusicEnabled;
             pauseMenuController?.Show(soundOn, musicOn);
+            _adMob?.SetBannerVisible(true);
         }
 
         public void ResumeGame()
@@ -526,6 +552,7 @@ namespace AmazingBricks
             if (!stateManager.TrySetState(GameState.Playing)) return;
 
             pauseMenuController?.Hide();
+            _adMob?.SetBannerVisible(false);
             Time.timeScale = 1f;
             playerController?.SetInputEnabled(true);
             gameplayHudController?.SetPauseAvailable(true);
@@ -567,6 +594,78 @@ namespace AmazingBricks
             audioManager?.PlayGameOver();
             gameOverController?.Show(summary.score, summary.bestScore, summary.medal, summary.isNewBest);
             if (summary.isNewBest) audioManager?.PlayNewRecord();
+
+            _adMob?.NotifyGameOver();
+            _adMob?.SetBannerVisible(true);
+            UpdateRewardedContinueButton();
+        }
+
+        private bool CanOfferRewardedContinue =>
+            !_reviveUsedThisRun
+            && stateManager != null
+            && stateManager.IsGameOver
+            && scoreManager != null
+            && scoreManager.CurrentScore > 0
+            && _adMob != null
+            && _adMob.IsRewardedReady;
+
+        private void UpdateRewardedContinueButton()
+        {
+            gameOverController?.SetRewardedContinueAvailable(CanOfferRewardedContinue);
+        }
+
+        private void HandleRewardedAvailabilityChanged(bool available)
+        {
+            if (stateManager != null && stateManager.IsGameOver)
+            {
+                UpdateRewardedContinueButton();
+            }
+        }
+
+        /// <summary>Continues the current run after a rewarded ad without resetting score or difficulty.</summary>
+        public void ReviveCurrentRun()
+        {
+            if (stateManager != null && !stateManager.TrySetState(GameState.Ready)) return;
+
+            _reviveUsedThisRun = true;
+            _lastRunStartFrame = Time.frameCount;
+            Time.timeScale = 1f;
+
+            _adMob?.SetBannerVisible(false);
+            gameOverController?.Hide();
+            pauseMenuController?.Hide();
+            settingsController?.Hide();
+            audioManager?.SetMusicDucked(false);
+
+            if (cameraFollow != null)
+            {
+                cameraFollow.ResetPosition();
+                cameraFollow.SetFollowEnabled(false);
+            }
+
+            if (playerController != null)
+            {
+                playerController.PrepareForRun(true);
+                playerController.SetInputEnabled(false);
+                playerController.Physics.SetSpeedMultiplier(difficultyManager != null ? difficultyManager.SpeedMultiplier : 1f);
+            }
+
+            obstacleManager?.ResetAndPrimeObstacles(true, _forcedSeed, activateSpawning: false);
+
+            gameplayHudController?.SetVisible(true);
+            int keptScore = scoreManager != null ? scoreManager.CurrentScore : 0;
+            bool isNewBest = scoreManager != null && scoreManager.IsNewBestThisRun && keptScore > 0;
+            gameplayHudController?.UpdateDisplay(keptScore, CurrentBest, isNewBest);
+            gameplayHudController?.SetPauseAvailable(false);
+
+            if (tutorialController != null)
+            {
+                tutorialController.Show(false);
+            }
+            else
+            {
+                BeginActiveGameplay(0);
+            }
         }
 
         private int CurrentBest => scoreManager != null ? scoreManager.BestScore : (saveManager != null ? saveManager.BestScore : 0);
@@ -661,13 +760,33 @@ namespace AmazingBricks
         private void HandleRestartClicked()
         {
             audioManager?.PlayButtonClick();
+            if (stateManager != null && stateManager.IsGameOver && _adMob != null)
+            {
+                _adMob.TryShowInterstitialIfDue(() => StartNewRun());
+                return;
+            }
+
             StartNewRun();
         }
 
         private void HandleHomeClicked()
         {
             audioManager?.PlayButtonClick();
+            if (stateManager != null && stateManager.IsGameOver && _adMob != null)
+            {
+                _adMob.TryShowInterstitialIfDue(EnterMainMenu);
+                return;
+            }
+
             EnterMainMenu();
+        }
+
+        private void HandleContinueAdClicked()
+        {
+            audioManager?.PlayButtonClick();
+            if (!CanOfferRewardedContinue) return;
+            gameOverController?.SetRewardedContinueAvailable(false);
+            _adMob.TryShowRewarded(ReviveCurrentRun, UpdateRewardedContinueButton);
         }
 
         private void HandleShareClicked()

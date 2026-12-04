@@ -34,6 +34,7 @@ namespace AmazingBricks
         [SerializeField] private Button homeButton;
         [SerializeField] private ThemedButton shareButton;
 
+        private ThemedButton _continueAdButton;
         private float _shareFeedbackTimer;
         private float _clock = -1f;
         private float _revealAt;
@@ -46,6 +47,7 @@ namespace AmazingBricks
         public event Action OnRestartClicked;
         public event Action OnHomeClicked;
         public event Action OnShareClicked;
+        public event Action OnContinueAdClicked;
 
         public bool IsVisible => panelRoot != null && panelRoot.activeSelf;
 
@@ -92,6 +94,7 @@ namespace AmazingBricks
             if (restartButton != null) restartButton.onClick.AddListener(HandleRestart);
             if (homeButton != null) homeButton.onClick.AddListener(HandleHome);
             if (shareButton != null) shareButton.Button.onClick.AddListener(HandleShare);
+            if (_continueAdButton != null) _continueAdButton.Button.onClick.AddListener(HandleContinueAd);
         }
 
         private void Unbind()
@@ -99,6 +102,7 @@ namespace AmazingBricks
             if (restartButton != null) restartButton.onClick.RemoveListener(HandleRestart);
             if (homeButton != null) homeButton.onClick.RemoveListener(HandleHome);
             if (shareButton != null) shareButton.Button.onClick.RemoveListener(HandleShare);
+            if (_continueAdButton != null) _continueAdButton.Button.onClick.RemoveListener(HandleContinueAd);
         }
 
         public void Show(int currentScore, int bestScore, RewardMedalType medalType, bool isNewBest = false)
@@ -174,7 +178,56 @@ namespace AmazingBricks
         {
             _clock = -1f;
             if (celebration != null) celebration.Clear();
+            if (_continueAdButton != null) _continueAdButton.gameObject.SetActive(false);
             if (panelRoot != null) panelRoot.SetActive(false);
+        }
+
+        public void SetRewardedContinueAvailable(bool available)
+        {
+            if (!available)
+            {
+                if (_continueAdButton != null) _continueAdButton.gameObject.SetActive(false);
+                return;
+            }
+
+            EnsureContinueAdButton();
+            if (_continueAdButton != null)
+            {
+                _continueAdButton.gameObject.SetActive(true);
+            }
+        }
+
+        private void EnsureContinueAdButton()
+        {
+            if (_continueAdButton != null || restartButton == null || panelRoot == null) return;
+
+            GameObject clone = Instantiate(restartButton.gameObject, panelRoot.transform, false);
+            clone.name = "ContinueAdButton";
+
+            RectTransform rt = clone.GetComponent<RectTransform>();
+            if (rt != null)
+            {
+                rt.anchoredPosition = new Vector2(0f, -696f);
+                rt.sizeDelta = new Vector2(560f, 106f);
+            }
+
+            _continueAdButton = clone.GetComponent<ThemedButton>();
+            if (_continueAdButton != null)
+            {
+                _continueAdButton.Button.onClick.RemoveAllListeners();
+                _continueAdButton.Button.onClick.AddListener(HandleContinueAd);
+                _continueAdButton.SetTokens(ColorToken.Reward, ColorToken.RewardShade, ColorToken.TextOnAction);
+                _continueAdButton.SetLabel("CONTINUE (AD)");
+            }
+            else
+            {
+                Button btn = clone.GetComponent<Button>();
+                if (btn != null)
+                {
+                    btn.onClick.RemoveAllListeners();
+                    btn.onClick.AddListener(HandleContinueAd);
+                }
+            }
         }
 
         public void ShowShareFeedback(string feedbackLabel)
@@ -240,5 +293,6 @@ namespace AmazingBricks
         private void HandleRestart() => OnRestartClicked?.Invoke();
         private void HandleHome() => OnHomeClicked?.Invoke();
         private void HandleShare() => OnShareClicked?.Invoke();
+        private void HandleContinueAd() => OnContinueAdClicked?.Invoke();
     }
 }

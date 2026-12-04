@@ -478,8 +478,7 @@ namespace AmazingBricks.Editor
         {
             PlayerSettings.companyName = "BrickRushStudio";
             PlayerSettings.productName = "Brick Rush";
-            PlayerSettings.bundleVersion = "1.0.0";
-
+            PlayerSettings.bundleVersion = "1.0.1";
             PlayerSettings.defaultScreenWidth = 1080;
             PlayerSettings.defaultScreenHeight = 1920;
             PlayerSettings.resizableWindow = true;
@@ -492,7 +491,7 @@ namespace AmazingBricks.Editor
             PlayerSettings.allowedAutorotateToLandscapeRight = false;
 
             PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.brickrush.game");
-            PlayerSettings.Android.bundleVersionCode = 1;
+            PlayerSettings.Android.bundleVersionCode = 2;
             PlayerSettings.Android.minSdkVersion = (AndroidSdkVersions)26;
             PlayerSettings.Android.targetSdkVersion = AndroidSdkVersions.AndroidApiLevelAuto;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
